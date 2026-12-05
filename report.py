@@ -15,6 +15,7 @@ import json
 import os
 import re
 import sqlite3
+import zlib
 from collections import defaultdict
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -216,6 +217,70 @@ def load_senate(since: str) -> list[dict]:
                          "atype": t["atype"], "date": t["date"], "lo": t["lo"], "hi": t["hi"]})
     return rows
 
+
+
+def _person(name: str) -> str:
+    """'Trump, Donald J' -> 'Donald J Trump'."""
+    last, _, first = (name or "").partition(",")
+    return f"{first.strip()} {last.strip()}".strip()
+
+
+def load_executive(con, since: str = "2025-01-01") -> dict:
+    """Executive-branch trades and holdings from oge.py, plus the reports OGE
+    only releases on request (so the page can say who is missing)."""
+    con.row_factory = sqlite3.Row
+    try:
+        docs = list(con.execute("SELECT * FROM exec_docs"))
+        idx = list(con.execute("SELECT * FROM exec_index"))
+    except sqlite3.OperationalError:
+        return {"trades": [], "officials": {}, "requestOnly": [], "since": since}
+    meta = {}
+    for r in sorted(idx, key=lambda r: r["doc_date"]):
+        meta[r["name"]] = {"title": r["title"] or "", "agency": r["agency"] or "", "level": r["level"] or ""}
+    rows, officials = [], {}
+    tdocs = {d["url"]: d for d in docs if d["kind"].startswith("278 Transaction") and d["doc_date"] >= since}
+    for t in con.execute("SELECT * FROM exec_trades ORDER BY url, seq"):
+        d = tdocs.get(t["url"])
+        if not d:
+            continue
+        key = "x:" + d["name"]
+        rows.append({"id": f"X{zlib.crc32(t['url'].encode())}-{t['seq']}", "member": _person(d["name"]),
+                     "mkey": key, "chamber": "Executive", "state": "", "title": meta.get(d["name"], {}).get("title") or d["title"],
+                     "agency": d["agency"] or "", "filed": d["doc_date"], "url": d["url"], "paper": False,
+                     "tx": t["tx_type"], "asset": t["asset"], "ticker": t["ticker"] or "", "owner": "",
+                     "atype": "", "date": t["trade_date"], "lo": t["amount_min"], "hi": t["amount_max"],
+                     "scan": bool(d["ocr"])})
+    for d in docs:
+        key = "x:" + d["name"]
+        o = officials.setdefault(key, {"name": _person(d["name"]), **meta.get(d["name"], {"title": d["title"], "agency": d["agency"], "level": ""}),
+                                       "reports": 0, "holdings": [], "hdoc": None})
+        if d["kind"].startswith("278 Transaction"):
+            o["reports"] += 1
+        elif not o["hdoc"] or d["doc_date"] > o["hdoc"]["date"]:
+            o["hdoc"] = {"kind": d["kind"], "date": d["doc_date"], "url": d["url"]}
+    for key, o in officials.items():
+        if o["hdoc"]:
+            o["holdings"] = [{"asset": h["asset"], "ticker": h["ticker"], "lo": h["value_min"], "hi": h["value_max"]}
+                             for h in con.execute("SELECT * FROM exec_holdings WHERE url = ? ORDER BY seq", (o["hdoc"]["url"],))]
+    # Reports since `since` that OGE only releases on request.
+    public = {d["name"] for d in docs}
+    req = defaultdict(lambda: {"n": 0, "last": ""})
+    for r in idx:
+        if r["kind"].startswith("278 Transaction") and not r["url"] and r["doc_date"] >= since:
+            e = req[r["name"]]
+            e["n"] += 1
+            e["last"] = max(e["last"], r["doc_date"])
+    senior = re.compile(r"White House|Executive Office|Vice President|Office of Management and Budget|"
+                        r"Council of Economic|National Security|Trade Representative|Science and Technology", re.I)
+    request_only = [{"name": _person(n), "title": meta.get(n, {}).get("title", ""), "agency": meta.get(n, {}).get("agency", ""),
+                     "level": meta.get(n, {}).get("level", ""), "n": e["n"], "last": e["last"], "public": n in public,
+                     "wh": bool(senior.search(meta.get(n, {}).get("agency", "")))}
+                    for n, e in req.items()]
+    request_only.sort(key=lambda r: (not r["wh"], r["level"] != "Level I", -r["n"]))
+    rows.sort(key=lambda r: (r["filed"], r["date"] or ""), reverse=True)
+    return {"trades": rows, "officials": officials, "requestOnly": request_only, "since": since,
+            "requestCount": sum(e["n"] for e in req.values()),
+            "form201": "https://extapps2.oge.gov/201/Presiden.nsf/201%20Request?OpenForm"}
 
 # ------------------------------------------------------------ committee context
 
@@ -624,6 +689,7 @@ def main():
     ctx_stats = add_context(con, congress["trades"])
     congress["ctx"] = {**ctx_stats, "late_days": LATE_DAYS,
                        "window": [WINDOW_BEFORE, WINDOW_AFTER]}
+    executive = load_executive(con)
     signals = cross_signals(trades, holders, congress["trades"], days[-1])
     network = build_network(trades, holders, congress["trades"], load_donations(con))
     try:
@@ -634,7 +700,7 @@ def main():
         rule_study = None
     preview = {"days": pdays, "generated": generated, "byDay": {d: by_day[d] for d in pdays},
                "names": name_index([t for t in trades if t["filed"] in pdays], [h for h in holders if h["filed"] in pdays]),
-               "congress": congress, "signals": signals, "network": network, "rules": rule_study}
+               "congress": congress, "executive": executive, "signals": signals, "network": network, "rules": rule_study}
     blob = json.dumps(preview, separators=(",", ":")).replace("</", "<\\/")
     with open(os.path.join(OUT, "insider-alert.html"), "w", encoding="utf-8") as f:
         f.write(tpl.replace("/*__DATA__*/null", blob))
@@ -654,6 +720,8 @@ def main():
         json.dump({"days": days, "generated": generated, "signals": signals}, f, separators=(",", ":"))
     with open(os.path.join(site, "congress.json"), "w", encoding="utf-8") as f:
         json.dump({**congress, "generated": generated}, f, separators=(",", ":"))
+    with open(os.path.join(site, "executive.json"), "w", encoding="utf-8") as f:
+        json.dump({**executive, "generated": generated}, f, separators=(",", ":"))
     with open(os.path.join(site, "network.json"), "w", encoding="utf-8") as f:
         json.dump({**network, "generated": generated}, f, separators=(",", ":"))
     if rule_study:
@@ -680,6 +748,8 @@ def main():
           f"{sum(1 for r in congress['trades'] if r.get('flag') == 'overlap')} industry overlaps, "
           f"{sum(1 for r in congress['trades'] if r.get('late'))} late filings; {len(signals)} cross-signals; "
           f"network {len(network['nodes'])} nodes, {len(network['links'])} links, {network['overlaps']} overlaps, {network['donations']} donation links")
+    print(f"{len(executive['trades'])} executive-branch trade rows from {len(executive['officials'])} officials; "
+          f"{executive.get('requestCount', 0)} transaction reports available only by OGE request")
     print(f"{len(trades)} trades, {len(holders)} ownership filings across {len(days)} days "
           f"({days[0]} to {days[-1]}) -> {site}")
 

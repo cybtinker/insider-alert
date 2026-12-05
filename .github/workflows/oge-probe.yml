@@ -2,7 +2,7 @@ name: Temporary OGE access check
 on:
   push:
     branches: [claude/project-thread-1sk15j]
-    paths: [oge.py, .github/workflows/oge-probe.yml]
+    paths: [oge.py, oge_diag.py, .github/workflows/oge-probe.yml]
 jobs:
   probe:
     runs-on: ubuntu-latest
@@ -15,6 +15,4 @@ jobs:
           SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
           INSIDER_DB: ${{ github.workspace }}/probe.db
           OGE_DUMP: ${{ github.workspace }}/dump
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with: {name: oge-probe, path: "dump\nprobe.db", retention-days: 3}
+      - run: python oge_diag.py probe.db dump

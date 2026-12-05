@@ -125,7 +125,10 @@ def name_key(name: str) -> str:
     s = re.sub(r"[^A-Z0-9& ]", " ", (name or "").upper().replace(".", ""))
     s = " ".join(_ABBR.get(w, w) for w in s.split())
     s = _SUFFIX.sub(" ", s)
-    return re.sub(r"[^A-Z0-9]", "", s)
+    s = re.sub(r"[^A-Z0-9]", "", s)
+    # Scanned reports lose spaces ("COUPANGINC"), so also drop a suffix glued to the end.
+    t = re.sub(r"(INC|CORP|PLC|LTD|HLDGS?|HOLDINGS?|GROUP)$", "", s)
+    return t if len(t) >= 3 else s
 
 
 def ticker_names(con) -> tuple[dict, set]:
@@ -142,7 +145,7 @@ def ticker_names(con) -> tuple[dict, set]:
     by, dup = {}, set()
     for tk, nm in rows:
         k = name_key(nm)
-        if len(k) < 4:
+        if len(k) < 3:
             continue
         if k in by and by[k] != tk:
             dup.add(k)
@@ -159,7 +162,7 @@ NOT_TICKERS = {"LP", "LLC", "IRA", "US", "USA", "ETF", "FKA", "DBA", "ADR", "UK"
 def find_ticker(desc: str, names: dict, known: set, allow_name: bool = True) -> str:
     for m in reversed(re.findall(r"\(([A-Z][A-Z.\-]{0,5})\)", desc or "")):
         tk = m.replace(".", "-") if m.replace(".", "-") in known else m
-        if tk not in NOT_TICKERS and (tk in known or len(tk) <= 5):
+        if tk not in NOT_TICKERS and (tk in known or re.search(r"\b(ETF|Fund|Shares|Trust|ETN)\b", desc, re.I)):
             return tk
     if allow_name:
         base = re.split(r"\s+-\s+|\(|:|,\s*(?:common|class)", desc or "", maxsplit=1, flags=re.I)[0]

@@ -68,6 +68,13 @@ jobs:
           FEC_API_KEY: ${{ secrets.FEC_API_KEY }}
           INSIDER_DB: ${{ github.workspace }}/insider.db
         run: python fec.py
+      - name: Collect executive-branch officials' trades and holdings (OGE)
+        # Extra context: never let this step stop the report.
+        continue-on-error: true
+        env:
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+          INSIDER_DB: ${{ github.workspace }}/insider.db
+        run: python oge.py
       - name: Collect significant federal rules and sector fund prices
         # The Rules tab is extra context: never let this step stop the report.
         continue-on-error: true
