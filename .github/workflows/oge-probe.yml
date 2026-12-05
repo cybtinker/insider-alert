@@ -1,0 +1,13 @@
+name: Temporary OGE access check
+on:
+  push:
+    branches: [claude/project-thread-1sk15j]
+    paths: [oge_probe.py, .github/workflows/oge-probe.yml]
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install --quiet pdfplumber && python oge_probe.py
