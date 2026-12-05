@@ -1,0 +1,29 @@
+name: Temporary returns check
+on:
+  push:
+    branches: [claude/project-thread-qv7x4o]
+    paths: [performance.py, .github/workflows/returns-probe.yml]
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - uses: actions/cache/restore@v4
+        with:
+          path: insider.db
+          key: insider-db-${{ github.run_id }}
+          restore-keys: insider-db-
+      - name: House history speed
+        env:
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+          INSIDER_DB: ${{ github.workspace }}/insider.db
+        run: |
+          pip install --quiet pdfplumber
+          timeout 600 python congress.py --history-from 2024 --history-budget 240 || true
+      - name: Prices and returns
+        env:
+          INSIDER_DB: ${{ github.workspace }}/insider.db
+        run: python performance.py --budget 1500 --summary

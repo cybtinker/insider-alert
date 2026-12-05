@@ -258,7 +258,7 @@ footer { color: var(--muted); font-size: 12px; }
 <header>
   <div class="wrap">
     <div class="brand">Insider Alert <small id="gen"></small></div>
-    <nav class="tabs" aria-label="Sections"><a href="#insiders" data-view="insiders" aria-current="page">Company insiders</a><a href="#congress" data-view="congress">Congress</a><a href="#trades" data-view="trades">Buys &amp; sells</a><a href="#network" data-view="network">Network</a><a href="#rules" data-view="rules">Rules</a></nav>
+    <nav class="tabs" aria-label="Sections"><a href="#insiders" data-view="insiders" aria-current="page">Company insiders</a><a href="#congress" data-view="congress">Congress</a><a href="#trades" data-view="trades">Buys &amp; sells</a><a href="#network" data-view="network">Network</a><a href="#rules" data-view="rules">Rules</a><a href="#returns" data-view="returns">Returns</a></nav>
     <div class="actions">
       <button class="btn" id="exp-csv" type="button">Export CSV</button>
       <button class="btn primary" id="exp-pdf" type="button">Export PDF</button>
@@ -613,6 +613,43 @@ footer { color: var(--muted); font-size: 12px; }
     </table></div>
   </section>
   <p class="note">Sources: Federal Register API (significant proposed and final rules) and daily closing prices of SPY and the 11 SPDR sector funds. The agency-to-sector map is a fixed list in rules.py. Not investment advice.</p>
+</div>
+
+<div class="view" id="v-returns" hidden>
+  <section class="controls" aria-label="Return filters">
+    <div class="ctl">
+      <span class="label">Who</span>
+      <div class="seg" id="p-group" role="group" aria-label="Who">
+        <button type="button" data-pg="Congress" aria-pressed="true">Congress</button>
+        <button type="button" data-pg="Executive" aria-pressed="false">White House &amp; officials</button>
+        <button type="button" data-pg="Insider" aria-pressed="false">Company insiders</button>
+      </div>
+      <span class="label">Period</span>
+      <div class="seg" id="p-period" role="group" aria-label="Period"></div>
+    </div>
+    <div class="ctl filters">
+      <label class="label" for="p-q">Find a person</label>
+      <input id="p-q" type="search" autocomplete="off" placeholder="Name, state or company">
+      <div class="row">
+        <label class="label" for="p-min">At least</label>
+        <select id="p-min"><option value="1">1 purchase</option><option value="3" selected>3 purchases</option><option value="5">5 purchases</option><option value="10">10 purchases</option></select>
+        <select id="p-cap" aria-label="Minimum money at work"><option value="0">any amount</option><option value="15000" selected>$15K+ at work</option><option value="100000">$100K+ at work</option><option value="1000000">$1M+ at work</option></select>
+      </div>
+    </div>
+  </section>
+
+  <section id="p-detail" hidden></section>
+
+  <section id="p-rank-sec">
+    <div class="sec-head"><h1 id="p-head">Best investors</h1><span class="sub" id="p-line"></span></div>
+    <p class="caveat" id="p-method">Returns are <b>estimates</b>. Disclosures give a dollar range and a trade date, not an amount or a price. Each purchase is sized at the <b>midpoint</b> of its range (the likely estimate) and priced at that day's close; later sales of the same stock close the oldest purchases first, and anything not sold is valued at the latest close. <b>Worst</b> and <b>best</b> put every purchase at the low or high end of its range, whichever pulls the return down or up the most, so the true figure lies between them. The return is dollar-weighted: the gain divided by the money at work in the period. <b>vs S&amp;P 500</b> is the likely return minus what the same dollars would have made in SPY on the same days. Company insiders report exact shares and prices, so their figures have no range. Sales of shares we never saw bought, options and crypto are left out.</p>
+    <div class="seg" id="p-order" role="group" aria-label="Order"><button type="button" data-po="best" aria-pressed="true">Best first</button><button type="button" data-po="worst" aria-pressed="false">Worst first</button><button type="button" data-po="gain" aria-pressed="false">Biggest gain $</button></div>
+    <div class="tbl" style="margin-top:12px"><table>
+      <thead><tr><th class="r">#</th><th>Investor</th><th class="r">Likely return</th><th>Worst … best</th><th class="r">vs S&amp;P 500</th><th class="r">Likely gain</th><th class="r">Gain range</th><th class="r">Money at work</th><th class="r">Purchases</th></tr></thead>
+      <tbody id="p-rank"></tbody>
+    </table><div class="more" id="p-more"></div></div>
+  </section>
+  <p class="note" id="p-note"></p>
 </div>
 
   <footer id="foot"></footer>
@@ -1880,10 +1917,11 @@ function findNode(text) {
     || all.find(n => n.kind === "company" && n.label.toLowerCase() === q)
     || all.find(n => nlabel(n).toLowerCase().includes(q) || (n.name || "").toLowerCase().includes(q));
 }
-function view() { return location.hash === "#trades" ? "trades" : location.hash === "#congress" ? "congress" : location.hash === "#network" ? "network" : location.hash === "#rules" ? "rules" : "insiders"; }
+function view() { return location.hash === "#trades" ? "trades" : location.hash === "#congress" ? "congress" : location.hash === "#network" ? "network" : location.hash === "#rules" ? "rules" : location.hash === "#returns" ? "returns" : "insiders"; }
 function showView() {
   const v = view();
   $("#v-insiders").hidden = v !== "insiders"; $("#v-congress").hidden = v !== "congress"; $("#v-network").hidden = v !== "network"; $("#v-rules").hidden = v !== "rules"; $("#v-trades").hidden = v !== "trades";
+  $("#v-returns").hidden = v !== "returns"; if (v === "returns" && window.showReturns) showReturns();
   if (v === "rules") { renderRules(); loadRules().then(() => renderRules()); }
   if (v === "network") { loadNetwork().then(() => renderNetwork()); loadCongress(); }
   document.querySelectorAll("[data-view]").forEach(a => { if (a.dataset.view === v) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
@@ -1963,3 +2001,4 @@ else fetch("index.json", { cache: "no-cache" }).then(r => { if (!r.ok) throw new
   .catch(() => { $("#headline").textContent = "Couldn't load today's report"; $("#dayline").textContent = "Check your connection and reload the page."; });
 if ("serviceWorker" in navigator && !IN_CLAUDE && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
 </script>
+<script src="perf.js"></script>

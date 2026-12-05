@@ -17,6 +17,7 @@ import datetime as dt
 import io
 import re
 import sqlite3
+import time
 import zipfile
 
 from collector import connect, fetch
@@ -161,13 +162,16 @@ def house_index(year: int) -> list[dict]:
     return rows
 
 
-def collect_house(con, year: int, since: str | None = None) -> int:
+def collect_house(con, year: int, since: str | None = None, deadline: float | None = None) -> int:
     have = {r[0] for r in con.execute("SELECT filing_id FROM congress_filings WHERE chamber='House'")}
     todo = [r for r in house_index(year)
             if f"H{r['doc']}" not in have and r["filed"] and (not since or r["filed"] >= since)]
     print(f"House {year}: {len(todo)} new PTRs", flush=True)
     n = 0
     for r in todo:
+        if deadline and time.time() > deadline:
+            print(f"  time budget reached; {len(todo) - n} left for the next run", flush=True)
+            break
         url = f"{HOUSE}ptr-pdfs/{year}/{r['doc']}.pdf"
         try:
             raw = fetch(url)
@@ -200,6 +204,10 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--year", type=int, default=dt.date.today().year)
     ap.add_argument("--since", help="only filings on or after YYYY-MM-DD")
+    ap.add_argument("--history-from", type=int, metavar="YEAR",
+                    help="also backfill every House PTR filed from this year on (for multi-year returns)")
+    ap.add_argument("--history-budget", type=float, default=2400,
+                    help="seconds a run may spend on that backfill; the rest waits for the next run")
     a = ap.parse_args()
     con = connect()
     con.executescript(SCHEMA)
@@ -207,6 +215,17 @@ def main():
     # Keep about 13 months of history: last year's filings back to that point.
     floor = (dt.date.today() - dt.timedelta(days=400)).isoformat()
     collect_house(con, a.year - 1, max(a.since or floor, floor))
+    if a.history_from:
+        # Older years for the Returns tab; filings already read are skipped, so
+        # a long backfill spreads over several runs and then costs nothing.
+        deadline = time.time() + a.history_budget
+        for y in range(a.year - 1, a.history_from - 1, -1):
+            if time.time() > deadline:
+                break
+            try:
+                collect_house(con, y, deadline=deadline)
+            except Exception as e:  # history is extra: never let it stop the daily run
+                print(f"House {y} backfill stopped: {e}")
 
 
 if __name__ == "__main__":
