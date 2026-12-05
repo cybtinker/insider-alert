@@ -2,7 +2,7 @@
    per investor. Data: perf.json, built by performance.py. Each period figure is
    [worst, likely, best return, worst, likely, best gain $, money at work, S&P 500 return, purchases]. */
 (() => {
-const P = { data: null, loading: null, group: "Congress", period: "1y", order: "best", q: "", min: 3, cap: 15000, limit: 100, sel: null, open: new Set() };
+const P = { data: null, loading: null, hold: null, hloading: null, group: "Congress", period: "1y", order: "best", q: "", min: 3, cap: 15000, limit: 100, sel: null, open: new Set() };
 const $p = s => document.querySelector(s);
 const escp = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const GROUP = { Congress: "members of Congress", Executive: "executive-branch officials", Insider: "company insiders" };
@@ -39,6 +39,14 @@ function load() {
   return P.loading ||= fetch("perf.json", { cache: "no-cache" }).then(r => { if (!r.ok) throw 0; return r.json(); })
     .then(d => { P.data = d; if (!d.periods.some(p => p.key === P.period)) P.period = d.periods[0].key; return d; })
     .catch(() => { P.loading = null; return null; });
+}
+
+/* per-person holdings live in a second, larger file, fetched on the first drill-down */
+const H = r => (P.hold && P.hold[r.id]) || [];
+function loadHoldings() {
+  if (P.hold) return Promise.resolve(P.hold);
+  return P.hloading ||= fetch("perf-holdings.json", { cache: "no-cache" }).then(r => { if (!r.ok) throw 0; return r.json(); })
+    .then(d => P.hold = d).catch(() => { P.hloading = null; toast("Couldn't load the holdings. Check your connection."); return null; });
 }
 
 /* worst-to-best line with the likely estimate as a dot, on a scale shared by the visible rows */
@@ -94,8 +102,9 @@ function renderDetail() {
   const box = $p("#p-detail"), r = P.sel && P.data.investors.find(x => x.id === P.sel);
   box.hidden = !r;
   if (!r) { box.innerHTML = ""; return; }
+  if (!P.hold) loadHoldings().then(h => h && renderDetail());
   const d = P.data, k = P.period, s = r.p[k], per = d.periods.find(p => p.key === k);
-  const hs = r.h.filter(h => h.p[k]).sort((a, b) => b.p[k][4] - a.p[k][4]);
+  const hs = H(r).filter(h => h.p[k]).sort((a, b) => b.p[k][4] - a.p[k][4]);
   const dom = domain(hs.map(h => h.p[k]));
   const tile = (label, v, n) => `<div><span class="label">${label}</span><span class="v">${v}</span><span class="n">${n}</span></div>`;
   const sk = r.skip || {}, notes = [];
@@ -120,7 +129,7 @@ function renderDetail() {
         <td class="r"><b>${pcs(x[1])}</b></td><td>${bar(x, dom)}</td><td class="r">${pcs(x[1] - x[7])}</td><td class="r">${gain(x[4])}</td>
         <td class="r sub num">${x[3] === x[5] ? "" : usd(x[3]) + " … " + usd(x[5])}</td><td class="r num">${usd(x[6])}</td><td class="r num">${h.open > 0 ? "~" + usd(h.open) : "Sold"}</td></tr>`
         + (op ? `<tr class="trs"><td colspan="8">${h.tr.map(t => `<div><span class="num">${t[0]}</span> <span class="pill ${t[1]}">${t[1] === "b" ? "Buy" : "Sell"}</span> <span class="num">${t[2] === t[3] ? usd(t[2]) : usd(t[2]) + "–" + usd(t[3])}</span> ${t[4] ? `<a href="${escp(t[4])}" target="_blank" rel="noopener">filing</a>` : ""}</div>`).join("")}</td></tr>` : ""); }).join("")
-        || `<tr><td colspan="8" class="sub">No holdings in this period.</td></tr>`}
+        || `<tr><td colspan="8" class="sub">${P.hold ? "No holdings in this period." : "Loading holdings…"}</td></tr>`}
     </tbody></table></div>
     ${notes.length ? `<p class="note">Left out: ${notes.join("; ")}.</p>` : ""}`;
 }
@@ -130,7 +139,7 @@ function csv() {
   const f = x => x == null ? "" : (x * 100).toFixed(2), k = P.period;
   const r = P.sel && P.data.investors.find(x => x.id === P.sel);
   if (r) return ["investor,ticker,asset,period,worst_return_pct,likely_return_pct,best_return_pct,sp500_same_dollars_pct,worst_gain_usd,likely_gain_usd,best_gain_usd,money_at_work_usd,held_now_usd"]
-    .concat(r.h.filter(h => h.p[k]).map(h => { const s = h.p[k]; return [r.name, h.t, h.asset, k, f(s[0]), f(s[1]), f(s[2]), f(s[7]), s[3], s[4], s[5], s[6], h.open].map(q).join(","); })).join("\n");
+    .concat(H(r).filter(h => h.p[k]).map(h => { const s = h.p[k]; return [r.name, h.t, h.asset, k, f(s[0]), f(s[1]), f(s[2]), f(s[7]), s[3], s[4], s[5], s[6], h.open].map(q).join(","); })).join("\n");
   return ["rank,investor,detail,group,period,worst_return_pct,likely_return_pct,best_return_pct,sp500_same_dollars_pct,worst_gain_usd,likely_gain_usd,best_gain_usd,money_at_work_usd,purchases"]
     .concat(rows().map((r, i) => { const s = r.p[k]; return [i + 1, r.name, r.sub, r.group, k, f(s[0]), f(s[1]), f(s[2]), f(s[7]), s[3], s[4], s[5], s[6], s[8]].map(q).join(","); })).join("\n");
 }
@@ -142,7 +151,7 @@ function pdf() {
   doc.setFont("helvetica", "bold"); doc.setFontSize(18); doc.text("Insider Alert · Returns" + (r ? " · " + r.name : ""), 40, 46);
   doc.setFont("helvetica", "normal"); doc.setFontSize(9); doc.setTextColor(90);
   doc.text(doc.splitTextToSize(`${per.label}, ${per.start} to ${P.data.asOf}. Estimated from disclosed trades: purchases sized at the midpoint of their reported range (worst and best use the range ends) and priced at daily closes. Not investment advice.`, 710), 40, 62);
-  const body = r ? r.h.filter(h => h.p[k]).sort((a, b) => b.p[k][4] - a.p[k][4]).map(h => { const s = h.p[k]; return [h.t, h.asset, pc(s[0]), pc(s[1]), pc(s[2]), pc(s[1] - s[7]), usd(s[4]), usd(s[3]) + " to " + usd(s[5]), usd(s[6])]; })
+  const body = r ? H(r).filter(h => h.p[k]).sort((a, b) => b.p[k][4] - a.p[k][4]).map(h => { const s = h.p[k]; return [h.t, h.asset, pc(s[0]), pc(s[1]), pc(s[2]), pc(s[1] - s[7]), usd(s[4]), usd(s[3]) + " to " + usd(s[5]), usd(s[6])]; })
     : rows().map((x, i) => { const s = x.p[k]; return [i + 1, x.name + (x.sub ? " · " + x.sub : ""), pc(s[0]), pc(s[1]), pc(s[2]), pc(s[1] - s[7]), usd(s[4]), usd(s[3]) + " to " + usd(s[5]), usd(s[6])]; });
   doc.autoTable({ startY: 88, head: [[r ? "Ticker" : "#", r ? "Asset" : "Investor", "Worst", "Likely", "Best", "vs S&P 500", "Likely gain", "Gain range", "Money at work"]], body,
     styles: { fontSize: 8, cellPadding: 3 }, headStyles: { fillColor: [24, 32, 43] }, columnStyles: { 1: { cellWidth: 230 } } });

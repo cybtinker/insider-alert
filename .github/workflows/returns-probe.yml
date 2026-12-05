@@ -15,15 +15,15 @@ jobs:
         with:
           path: insider.db
           key: insider-db-${{ github.run_id }}
-          restore-keys: insider-db-
-      - name: House history speed
-        env:
-          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
-          INSIDER_DB: ${{ github.workspace }}/insider.db
-        run: |
-          pip install --quiet pdfplumber
-          timeout 600 python congress.py --history-from 2024 --history-budget 240 || true
+          restore-keys: |
+            returns-probe-db-
+            insider-db-
       - name: Prices and returns
         env:
           INSIDER_DB: ${{ github.workspace }}/insider.db
         run: python performance.py --budget 1500 --summary
+      - uses: actions/cache/save@v4
+        if: always()
+        with:
+          path: insider.db
+          key: returns-probe-db-${{ github.run_id }}

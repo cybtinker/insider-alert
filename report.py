@@ -741,6 +741,8 @@ def main():
         with open(os.path.join(site, "rules.json"), "w", encoding="utf-8") as f:
             json.dump({**rule_study, "generated": generated}, f, separators=(",", ":"))
     if perf:
+        with open(os.path.join(site, "perf-holdings.json"), "w", encoding="utf-8") as f:
+            json.dump(perf.pop("holdings"), f, separators=(",", ":"))
         with open(os.path.join(site, "perf.json"), "w", encoding="utf-8") as f:
             json.dump({**perf, "generated": generated}, f, separators=(",", ":"))
         print(f"Returns: {len(perf['investors'])} investors, {perf['tickersPriced']} tickers priced, as of {perf['asOf']}")

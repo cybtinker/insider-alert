@@ -119,7 +119,8 @@ def load_events(con) -> tuple[dict, dict, dict]:
                 "sub": "Senate" if r["chamber"] == "Senate" else f"House · {r['state']}".rstrip(" ·")}
         add(iid, meta, r["ticker"], r["date"], side(r["tx"]), r["lo"], r["hi"], atype=r.get("atype"),
             url=r["url"], asset=r.get("asset", ""))
-    dates = [r["date"] for r in cong if r.get("date")]
+    # Coverage = earliest disclosure we hold (trade dates can be years older or mistyped).
+    dates = [r["filed"] for r in cong if r.get("filed") and not r.get("paper")]
     if dates:
         coverage["Congress"] = min(dates)
 
@@ -132,7 +133,7 @@ def load_events(con) -> tuple[dict, dict, dict]:
                 "sub": ", ".join(x for x in (r.get("title"), r.get("agency")) if x)}
         add(r["mkey"], meta, r["ticker"], r["date"], side(r["tx"]), r["lo"], r["hi"], url=r["url"],
             asset=r.get("asset", ""))
-    dates = [r["date"] for r in ex["trades"] if r.get("date")]
+    dates = [r["filed"] for r in ex["trades"] if r.get("filed") and not r.get("paper")]
     if dates:
         coverage["Executive"] = min(dates)
 
@@ -158,7 +159,9 @@ def load_events(con) -> tuple[dict, dict, dict]:
             role = o[6] or ("Director" if o[3] else "10% owner" if o[5] else "Officer" if o[4] else "")
             meta = {"name": report.title_case(o[2]), "group": "Insider",
                     "sub": ", ".join(x for x in (role, issuer) if x)}
-            add("i:" + (o[1] or o[2]), meta, ticker, d, side(code), v, v, shares=sh, price=px, url=url)
+            # Sized by the exact dollar value but priced at the day's close like everyone
+            # else: Form 4 prices are not adjusted for later splits, our price history is.
+            add("i:" + (o[1] or o[2]), meta, ticker, d, side(code), v, v, url=url)
         first = con.execute("SELECT MIN(day) FROM index_days").fetchone()[0]
         if first:
             coverage["Insider"] = first
@@ -251,6 +254,10 @@ class Prices:
     def has(self, tk):
         return tk in self.days
 
+    def first_ok(self, tk) -> str:
+        """Trades more than 5 days before a ticker's first price are a different (renamed or reused) symbol."""
+        return (dt.date.fromisoformat(self.days[tk][0]) - dt.timedelta(days=5)).isoformat()
+
     def last_day(self, tk):
         return self.days[tk][-1] if tk in self.days else None
 
@@ -265,11 +272,15 @@ class Prices:
 
 # ---------------------------------------------------------------- lots
 
-def lots_for(evs: list[dict], prices: Prices, tk: str) -> tuple[list[dict], int, float]:
-    """FIFO lots for one person and ticker. Returns (lots, unmatched sales, unmatched $)."""
-    open_, closed, unmatched, unmatched_usd = [], [], 0, 0.0
+def lots_for(evs: list[dict], prices: Prices, tk: str) -> tuple[list[dict], int, float, int]:
+    """FIFO lots for one person and ticker. Returns (lots, unmatched sales, unmatched $, unpriced buys)."""
+    open_, closed, unmatched, unmatched_usd, unpriced = [], [], 0, 0.0, 0
     for e in sorted(evs, key=lambda e: (e["d"], e["s"] != "buy")):
         mid = (e["lo"] + e["hi"]) / 2
+        if e["d"] < prices.first_ok(tk):
+            if e["s"] == "buy":
+                unpriced += 1
+            continue
         px = e["px"] or prices.at(tk, e["d"])
         if not px:
             continue
@@ -290,7 +301,7 @@ def lots_for(evs: list[dict], prices: Prices, tk: str) -> tuple[list[dict], int,
         if left > sh * 0.05:
             unmatched += 1
             unmatched_usd += left * px
-    return closed + open_, unmatched, unmatched_usd
+    return closed + open_, unmatched, unmatched_usd, unpriced
 
 
 def period_parts(lots, prices: Prices, tk: str, start: str, end: str) -> list[tuple]:
@@ -341,13 +352,13 @@ def summarize(parts) -> list | None:
             round(cap), rnd(bench), len(parts)]
 
 
-def periods(as_of: dt.date, coverage_start: str) -> list[dict]:
+def periods(as_of: dt.date) -> list[dict]:
     y = lambda n: as_of.replace(year=as_of.year - n) if not (as_of.month == 2 and as_of.day == 29) \
         else as_of.replace(year=as_of.year - n, day=28)
     return [{"key": "ytd", "label": "Year to date", "start": dt.date(as_of.year, 1, 1).isoformat()},
             {"key": "1y", "label": "1 year", "start": y(1).isoformat()},
-            {"key": "3y", "label": "3 years", "start": y(3).isoformat()},
-            {"key": "all", "label": "All we have", "start": coverage_start}]
+            {"key": "2y", "label": "2 years", "start": y(2).isoformat()},
+            {"key": "3y", "label": "3 years", "start": y(3).isoformat()}]
 
 
 def build(con) -> dict | None:
@@ -358,12 +369,12 @@ def build(con) -> dict | None:
     as_of = prices.last_day(BENCH)
     investors, events, info = load_events(con)
     cov = info["coverage"]
-    pers = periods(dt.date.fromisoformat(as_of), min(cov.values()) if cov else as_of)
+    pers = periods(dt.date.fromisoformat(as_of))
     stale_cut = (dt.date.fromisoformat(as_of) - dt.timedelta(days=10)).isoformat()
     by_inv = defaultdict(dict)
     for (iid, tk), evs in events.items():
         by_inv[iid][tk] = evs
-    out = []
+    out, detail = [], {}
     for iid, tks in by_inv.items():
         meta = investors[iid]
         holdings, all_parts = [], {p["key"]: [] for p in pers}
@@ -375,7 +386,8 @@ def build(con) -> dict | None:
             if not prices.has(tk):
                 unpriced += sum(1 for e in evs if e["s"] == "buy")
                 continue
-            lots, um, um_usd = lots_for(evs, prices, tk)
+            lots, um, um_usd, up = lots_for(evs, prices, tk)
+            unpriced += up
             unmatched += um
             unmatched_usd += um_usd
             h = {"t": tk, "asset": next((e["asset"] for e in evs if e.get("asset")), ""),
@@ -395,13 +407,15 @@ def build(con) -> dict | None:
         if not res:
             continue
         sk = info["skipped"].get(iid, {})
-        out.append({"id": iid, **meta, "p": res, "h": holdings,
+        detail[iid] = holdings
+        out.append({"id": iid, **meta, "p": res,
                     "skip": {"unpriced": unpriced, "unmatched": unmatched, "unmatchedUsd": round(unmatched_usd),
                              **{k: v for k, v in sk.items()}}})
-    out.sort(key=lambda r: -(r["p"].get("1y") or r["p"].get("all"))[4])
+    out.sort(key=lambda r: -max(s[4] for s in r["p"].values()))
     bench = {p["key"]: round(prices.at(BENCH, as_of) / prices.at(BENCH, p["start"]) - 1, 4) for p in pers}
+    # Holdings go in a second file the page loads only when someone opens a person.
     return {"asOf": as_of, "periods": pers, "coverage": cov, "spy": bench, "investors": out,
-            "tickersPriced": len(prices.days)}
+            "tickersPriced": len(prices.days), "holdings": detail}
 
 
 def main():
@@ -419,7 +433,16 @@ def main():
             return
         print(f"as of {d['asOf']}; coverage {d['coverage']}; {len(d['investors'])} investors; "
               f"{d['tickersPriced']} tickers priced; SPY {d['spy']}")
-        print(f"perf.json would be {len(json.dumps(d, separators=(',', ':'))) / 1e6:.1f} MB")
+        h = d.pop("holdings")
+        print(f"perf.json {len(json.dumps(d, separators=(',', ':'))) / 1e6:.2f} MB, "
+              f"perf-holdings.json {len(json.dumps(h, separators=(',', ':'))) / 1e6:.2f} MB")
+        for g in ("Congress", "Executive", "Insider"):
+            rs = [r for r in d["investors"] if r["group"] == g]
+            sk = defaultdict(int)
+            for r in rs:
+                for k, v in r["skip"].items():
+                    sk[k] += v
+            print(f"{g}: {len(rs)} people, {sum(len(h[r['id']]) for r in rs)} holdings; left out {dict(sk)}")
         for g in ("Congress", "Executive", "Insider"):
             for k in ("ytd", "1y", "3y"):
                 rows = [r for r in d["investors"] if r["group"] == g and k in r["p"] and r["p"][k][8] >= 3]
