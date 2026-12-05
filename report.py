@@ -250,6 +250,13 @@ def load_executive(con, since: str = "2025-01-01") -> dict:
                      "tx": t["tx_type"], "asset": t["asset"], "ticker": t["ticker"] or "", "owner": "",
                      "atype": "", "date": t["trade_date"], "lo": t["amount_min"], "hi": t["amount_max"],
                      "scan": bool(d["ocr"])})
+    for d in tdocs.values():
+        if not d["rows"]:   # a scan with no readable text: link it so nothing is silently missing
+            rows.append({"id": f"X{zlib.crc32(d['url'].encode())}", "member": _person(d["name"]), "mkey": "x:" + d["name"],
+                         "chamber": "Executive", "state": "", "title": meta.get(d["name"], {}).get("title") or d["title"],
+                         "agency": d["agency"] or "", "filed": d["doc_date"], "url": d["url"], "paper": True,
+                         "tx": "Unread report", "asset": "Scanned report we couldn't read. Open the PDF.", "ticker": "",
+                         "owner": "", "atype": "", "date": None, "lo": None, "hi": None, "scan": True})
     for d in docs:
         key = "x:" + d["name"]
         o = officials.setdefault(key, {"name": _person(d["name"]), **meta.get(d["name"], {"title": d["title"], "agency": d["agency"], "level": ""}),

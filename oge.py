@@ -77,6 +77,7 @@ CREATE INDEX IF NOT EXISTS ix_eh_ticker ON exec_holdings(ticker);
 """
 
 HOLDING_KINDS = ("Annual", "Nominee 278", "New Entrant")
+PARSER_VERSION = "1"     # bump to re-read every PDF after changing a parser
 
 # ------------------------------------------------------------------ OGE index
 
@@ -112,17 +113,19 @@ def load_index() -> list[dict]:
 # ------------------------------------------------------------------ tickers by company name
 
 _SUFFIX = re.compile(r"\b(INCORPORATED|INC|CORPORATION|CORP|COMPANY|CO|LTD|LIMITED|PLC|NV|SA|AG|SE|LP|LLC|"
-                     r"HOLDINGS?|HLDGS?|GROUP|GRP|THE|CLASS [A-C]|CL [A-C]|COM|COMMON( STOCK)?|SHS|ORD|ADR|ADS|"
+                     r"HOLDINGS?|HLDGS?|GROUP|GRP|THE|CLASS [A-C]|CL [A-C]|CLASS|CL|COM|COMMON( STOCK)?|SHS|ORD|ADR|ADS|"
                      r"NEW|DEL|REIT|SPONSORED|SPON)\b")
 _ABBR = {"INTL": "INTERNATIONAL", "INSTRS": "INSTRUMENTS", "TECH": "TECHNOLOGIES", "TECHNOLOGY": "TECHNOLOGIES",
          "SYS": "SYSTEMS", "MNG": "MINING", "INDS": "INDUSTRIES", "NTNL": "NATIONAL", "NATL": "NATIONAL",
          "PHARMA": "PHARMACEUTICALS", "SVCS": "SERVICES", "FINL": "FINANCIAL", "MGMT": "MANAGEMENT",
          "COMMUNICATIONS": "COMMUNICATIONS", "COMMS": "COMMUNICATIONS", "LABS": "LABORATORIES",
-         "MFG": "MANUFACTURING", "PPTYS": "PROPERTIES", "BANCORPORATION": "BANCORP", "AND": "", "&": ""}
+         "MFG": "MANUFACTURING", "SVC": "SERVICE", "SVCS": "SERVICES", "BANCORP": "BANCORP", "OF": "", "PPTYS": "PROPERTIES", "BANCORPORATION": "BANCORP", "AND": "", "&": ""}
 
 
 def name_key(name: str) -> str:
-    s = re.sub(r"[^A-Z0-9& ]", " ", (name or "").upper().replace(".", ""))
+    s = re.sub(r"\s*/[A-Z ]{2,4}/?\s*$", "", (name or "").upper())     # "/DE/", "/MN"
+    s = re.sub(r"[^A-Z0-9& ]", " ", s.replace(".", ""))
+    s = re.sub(r"\s(I|IN|C|CO|COR|CORPO)$", "", s.strip())            # scans cut names at 24 characters
     s = " ".join(_ABBR.get(w, w) for w in s.split())
     s = _SUFFIX.sub(" ", s)
     s = re.sub(r"[^A-Z0-9]", "", s)
@@ -132,41 +135,52 @@ def name_key(name: str) -> str:
 
 
 def ticker_names(con) -> tuple[dict, set]:
-    """Company name key -> ticker (unique keys only), and the set of known tickers."""
+    """Company name key -> ticker, and the set of known tickers. One company can
+    list several tickers (preferreds, share classes): keep its plainest one.
+    A key shared by two different companies is dropped as ambiguous."""
     rows = []
-    try:
-        rows = list(con.execute("SELECT ticker, name FROM tickers"))
-    except Exception:
-        pass
-    if len(rows) < 1000:
-        raw = fetch("https://www.sec.gov/files/company_tickers.json")
-        if raw:
-            rows = [(v["ticker"], v["title"]) for v in json.loads(raw).values()]
-    by, dup = {}, set()
-    for tk, nm in rows:
+    raw = fetch("https://www.sec.gov/files/company_tickers.json")   # every ticker, not one per company
+    if raw:
+        rows = [(str(v["cik_str"]), v["ticker"], v["title"]) for v in json.loads(raw).values()]
+    else:
+        try:
+            rows = list(con.execute("SELECT cik, ticker, name FROM tickers"))
+        except Exception:
+            pass
+    best, dup = {}, set()
+    plain = lambda tk: ("-" in tk, len(tk), tk)
+    for cik, tk, nm in rows:
         k = name_key(nm)
         if len(k) < 3:
             continue
-        if k in by and by[k] != tk:
+        if k in best and best[k][0] != str(cik):
             dup.add(k)
-        by.setdefault(k, tk)
-    for k in dup:
-        by.pop(k, None)
-    return by, {tk for tk, _ in rows}
+        elif k not in best or plain(tk) < plain(best[k][1]):
+            best[k] = (str(cik), tk)
+    return {k: v[1] for k, v in best.items() if k not in dup}, {r[1] for r in rows}
 
 
+DUAL_CLASS = {"BRK-A": {"A": "BRK-A", "B": "BRK-B"}, "BRK-B": {"A": "BRK-A", "B": "BRK-B"},
+              "GOOG": {"A": "GOOGL", "C": "GOOG"}, "GOOGL": {"A": "GOOGL", "C": "GOOG"}}
 NOT_TICKERS = {"LP", "LLC", "IRA", "US", "USA", "ETF", "FKA", "DBA", "ADR", "UK", "PLC", "USD", "INC", "NA",
                "II", "III", "IV", "REIT", "EIF", "DC", "NY", "CA", "TX", "SEP", "UTMA", "UGMA", "TIPS", "CD"}
 
 
 def find_ticker(desc: str, names: dict, known: set, allow_name: bool = True) -> str:
-    for m in reversed(re.findall(r"\(([A-Z][A-Z.\-]{0,5})\)", desc or "")):
+    lead = re.match(r"^([A-Z]{1,5})\s+\(", desc or "")
+    if lead and lead.group(1) in known:
+        return lead.group(1)
+    for m in reversed(re.findall(r"(?<![0-9A-Za-z])\(([A-Z][A-Z.\-]{0,5})\)", desc or "")):
         tk = m.replace(".", "-") if m.replace(".", "-") in known else m
         if tk not in NOT_TICKERS and (tk in known or re.search(r"\b(ETF|Fund|Shares|Trust|ETN)\b", desc, re.I)):
             return tk
+    cls = re.search(r"\b(?:CL|CLASS)\s*([ABC])\b", desc or "", re.I)
     if allow_name:
         base = re.split(r"\s+-\s+|\(|:|,\s*(?:common|class)", desc or "", maxsplit=1, flags=re.I)[0]
-        return names.get(name_key(base), "")
+        tk = names.get(name_key(base), "")
+        if cls and tk in DUAL_CLASS:
+            tk = DUAL_CLASS[tk].get(cls.group(1).upper(), tk)
+        return tk
     return ""
 
 
@@ -180,7 +194,8 @@ def pdf_text(raw: bytes) -> str:
 
 def money_vals(s: str) -> list[int]:
     out = []
-    for m in re.finditer(r"\$\s*(\d[\d ,]*\d|\d)", s or ""):
+    s = re.sub(r"(?<![A-Za-z])S(?=\d)", "$", s or "")      # scans read "$" as "S"
+    for m in re.finditer(r"\$\s*(\d[\d ,.]*\d|\d)", s):
         digits = re.sub(r"\D", "", m.group(1))
         if digits:
             out.append(int(digits))
@@ -242,8 +257,11 @@ def parse_278t(text: str, names: dict, known: set) -> list[dict]:
 def _ocr_date(tok: str, latest: dt.date) -> str | None:
     """Scanned dates come through as e.g. '9110/2026' for 9/10/2026."""
     m = re.match(r"^(\d{1,2})/(\d{1,2})/(\d{4})$", tok)
+    m2 = re.match(r"^(\d{1,2})/(\d{1,2})(\d{4})$", tok)
     if m:
         cands = [(int(m.group(1)), int(m.group(2)), int(m.group(3)))]
+    elif m2:
+        cands = [(int(m2.group(1)), int(m2.group(2)), int(m2.group(3)))]
     else:
         m = re.match(r"^(\d{3,5})/(\d{4})$", tok)
         if not m:
@@ -261,27 +279,35 @@ def _ocr_date(tok: str, latest: dt.date) -> str | None:
     return best.isoformat() if best else None
 
 
+def _ocr_type(tok: str) -> str:
+    t = tok.lower()
+    if "exch" in t:
+        return "Exchange"
+    if re.search(r"sal|ale|alo|sol|^s|^\W*ulo", t):
+        return "Sell"
+    if re.search(r"rch|urc|cha|ase|aso|has|hos|oso|hoa|pur|pun|oun|our|nur|rdi|ulso|ourd", t):
+        return "Buy"
+    return "Unclear"
+
+
+OCR_ROW = re.compile(r"^(?:\S{1,4}\s+)?(.+?)\s+(\S+)\s+(\d{1,2}/\d{1,2}/\d{4}|\d{3,5}/\d{4}|\d{1,2}/\d{5,6})\s+"
+                     r"(?:[^\s\d$]{1,5}\s+){0,2}([$S]\s*\d.*)$")
+
+
 def parse_278t_ocr(text: str, latest: dt.date, names: dict, known: set) -> list[dict]:
-    """Rows of a scanned 278-T (the President's). Loose: number, NAME, type, date, Yes/No, amount."""
-    row_re = re.compile(r"^(\S{1,4})\s+(.+?)\s+(\S+)\s+(\d{1,2}/\d{1,2}/\d{4}|\d{3,5}/\d{4})\s+(Yes|No|N\S)\b\s*(.*)$")
+    """Rows of a scanned 278-T (the President's). Loose: [number] NAME type date [Yes/No] amount."""
+    if "AMENDMENT TO EXECUTIVE BRANCH" in text[:400]:
+        return []          # a letter changing a few amounts; the original report is listed separately
     rows = []
     for line in text.splitlines():
-        m = row_re.match(line.strip())
+        m = OCR_ROW.match(line.strip())
         if not m:
             continue
-        typ = m.group(3).lower()
-        asset = m.group(2).strip()
-        if re.search(r"sal|sa1|^s", typ):
-            tx = "Sell"
-        elif re.search(r"rch|urc|cha|ase|has", typ):
-            tx = "Buy"
-        elif re.search(r"exch", typ):
-            tx = "Exchange"
-        else:
-            tx = "Unclear"
-            asset = f"{asset} {m.group(3)}"
-        vals = [v for v in money_vals(m.group(6)) if v >= 1000]
-        rows.append({"seq": len(rows) + 1, "asset": asset, "tx": tx, "date": _ocr_date(m.group(4), latest),
+        asset, tx = m.group(1).strip(), _ocr_type(m.group(2))
+        if tx == "Unclear":
+            asset = f"{asset} {m.group(2)}"
+        vals = [v for v in money_vals(m.group(4)) if v >= 1000]
+        rows.append({"seq": len(rows) + 1, "asset": asset, "tx": tx, "date": _ocr_date(m.group(3), latest),
                      "lo": vals[0] if vals else None, "hi": vals[1] if len(vals) > 1 else None})
     for r in rows:
         r["ticker"] = find_ticker(r["asset"], names, known)
@@ -312,10 +338,12 @@ def parse_holdings(text: str, names: dict, known: set) -> list[dict]:
         if m:
             close()
             rest = m.group(4)
-            vals = money_vals(rest.split("None")[0]) if not rest.startswith("None") else []
-            cur = {"asset": m.group(2).replace("See Endnote", "").strip(),
-                   "lo": vals[0] if vals else None, "hi": vals[1] if len(vals) > 1 else None,
-                   "open": len(vals) == 1 and "Over" not in rest}
+            v2 = re.match(r"^\$([\d,]+)\s*-\s*\$([\d,]+)", rest)
+            v1 = re.match(r"^(Over )?\$([\d,]+)", rest)
+            lo = int((v2 or v1).groups()[-2 if v2 else -1].replace(",", "")) if (v2 or v1) else None
+            hi = int(v2.group(2).replace(",", "")) if v2 else None
+            cur = {"asset": m.group(2).replace("See Endnote", "").strip(), "lo": lo, "hi": hi,
+                   "open": bool(v1) and not v2 and not v1.group(1)}
             continue
         if cur is None:
             continue
@@ -324,7 +352,7 @@ def parse_holdings(text: str, names: dict, known: set) -> list[dict]:
             cur["hi"] = money_vals(lead.group(0))[0]
             cur["open"] = False
             line = line[lead.end():]
-        line = re.sub(r"\$[\d,]+|than \$?\d*|None \(or less|\(or less|Dividends|Capital Gains|Interest|"
+        line = re.sub(r",\d{3}\)|\$[\d,]+|than \$?\d*|None \(or less|\(or less|Dividends|Capital Gains|Interest|"
                       r"Rent or Royalties|Not Applicable|Excepted Investment Fund|over \$\d+", " ", line)
         line = re.sub(r"\s+", " ", line).strip(" -")
         if line and len(cur["asset"]) < 160:
@@ -333,6 +361,9 @@ def parse_holdings(text: str, names: dict, known: set) -> list[dict]:
     seen, uniq = set(), []
     for i, h in enumerate(out, 1):
         h.pop("open", None)
+        h["asset"] = re.sub(r"(\s*\))+\s*(AMOUNT)?$", ")", h["asset"]).replace("))", ")").strip()
+        if h["asset"].count("(") < h["asset"].count(")"):
+            h["asset"] = h["asset"].rstrip(")").strip()
         key = (h["ticker"], h["lo"])
         if key in seen:
             continue
@@ -350,6 +381,11 @@ def main():
     a = ap.parse_args()
     con = connect()
     con.executescript(SCHEMA)
+    con.execute("CREATE TABLE IF NOT EXISTS exec_meta (key TEXT PRIMARY KEY, value TEXT)")
+    if (con.execute("SELECT value FROM exec_meta WHERE key = 'parser'").fetchone() or [None])[0] != PARSER_VERSION:
+        con.execute("DELETE FROM exec_docs")
+        con.execute("INSERT OR REPLACE INTO exec_meta VALUES ('parser', ?)", (PARSER_VERSION,))
+        con.commit()
     t0 = time.time()
 
     idx = load_index()
