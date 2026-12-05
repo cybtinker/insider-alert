@@ -144,6 +144,15 @@ h2 { font: 700 17px/1.2 var(--f-display); margin: 0; }
 .item .why { overflow-wrap: anywhere; }
 .rowchips { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
 .rowchips .chip { font-size: 11px; padding: 1px 6px; }
+.chip.kind-crypto { background: color-mix(in srgb, var(--k-fund) 16%, transparent); color: var(--k-fund); }
+.chip.kind-realestate { background: color-mix(in srgb, var(--k-mem) 14%, transparent); color: var(--k-mem); }
+.chip.kind-other, .chip.kind-stock { background: var(--bg); color: var(--muted); border: 1px solid var(--line); font-weight: 500; }
+.mix { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.mix button { text-align: left; font: inherit; color: inherit; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; cursor: pointer; }
+.mix button[aria-pressed="true"] { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.mix .v { display: block; font-size: 22px; font-weight: 700; margin: 2px 0; }
+.mix .n { font-size: 12px; color: var(--muted); }
+@media (max-width: 640px) { .mix { grid-template-columns: repeat(2, minmax(0, 1fr)); } #g-cls { flex-wrap: wrap; } }
 .meta { font-size: 12px; color: var(--muted); display: flex; justify-content: space-between; gap: 8px; }
 .meta a { color: var(--muted); }
 .empty { background: var(--surface); border: 1px dashed var(--line); border-radius: 10px; padding: 20px; color: var(--muted); }
@@ -434,6 +443,16 @@ footer { color: var(--muted); font-size: 12px; }
           <button type="button" data-gb="exec" aria-pressed="false">Executive branch</button>
         </div>
       </div>
+      <span class="label" style="margin-top:6px">Investment type</span>
+      <div class="row">
+        <div class="seg" id="g-cls" role="group" aria-label="Investment type">
+          <button type="button" data-ga="all" aria-pressed="true">All</button>
+          <button type="button" data-ga="stock" aria-pressed="false">Stocks</button>
+          <button type="button" data-ga="crypto" aria-pressed="false">Crypto</button>
+          <button type="button" data-ga="realestate" aria-pressed="false">Real estate</button>
+          <button type="button" data-ga="other" aria-pressed="false">Other</button>
+        </div>
+      </div>
       <label class="check" id="g-mine-wrap" hidden><input type="checkbox" id="g-mine"> Only my symbols</label>
     </div>
     <div class="ctl">
@@ -459,6 +478,11 @@ footer { color: var(--muted); font-size: 12px; }
     <div class="tally" id="g-tally"></div>
   </section>
 
+  <section id="g-mix-sec">
+    <div class="sec-head"><h2>By investment type</h2><span class="sub">Trades in this period, before the type filter. Click one to show only that type.</span></div>
+    <div class="mix" id="g-mix"></div>
+  </section>
+
   <section>
     <div class="sec-head"><h2>What officials are buying and selling</h2><span class="sub">Ranked by how many different people traded the stock in this period</span></div>
     <div class="board">
@@ -480,6 +504,18 @@ footer { color: var(--muted); font-size: 12px; }
         <tbody id="g-rows"></tbody>
       </table>
       <div class="more" id="g-more"></div>
+    </div>
+  </section>
+
+  <section id="g-hold-sec" hidden>
+    <div class="sec-head"><h2 id="g-hold-title">Yearly holdings</h2><span class="sub" id="g-hold-line"></span></div>
+    <div class="tally" id="g-hold-tally"></div>
+    <div class="tbl">
+      <table class="gtrades">
+        <thead><tr><th>Member</th><th>Holding</th><th>Kind</th><th>Where</th><th class="r">Value</th><th>Owner</th><th>Report</th></tr></thead>
+        <tbody id="g-hold-rows"></tbody>
+      </table>
+      <div class="more" id="g-hold-more"></div>
     </div>
   </section>
 
@@ -1251,9 +1287,10 @@ function congressPdf() {
   save(`congress-trades-last-${C.days}-days.pdf`, doc.output("arraybuffer"));
 }
 /* ---------- Buys & sells: Congress + executive branch ---------- */
-const G = { days: 90, branch: "all", tx: "all", q: "", mine: false, limit: 150, rlimit: 12 };
+const G = { days: 90, branch: "all", tx: "all", cls: "all", q: "", mine: false, limit: 150, rlimit: 12, hlimit: 100 };
+const CLS = { stock: "Stocks", crypto: "Crypto", realestate: "Real estate", other: "Other" };
 const E = { data: null, loading: null };
-try { const d = +localStorage.getItem("ia-gdays"); if (d) G.days = d; const b = localStorage.getItem("ia-gbranch"); if (b) G.branch = b; } catch (e) {}
+try { const d = +localStorage.getItem("ia-gdays"); if (d) G.days = d; const b = localStorage.getItem("ia-gbranch"); if (b) G.branch = b; const c = localStorage.getItem("ia-gcls"); if (c && (c === "all" || CLS[c])) G.cls = c; } catch (e) {}
 function loadExec() {
   if (E.data) return Promise.resolve(E.data);
   if (DATA.executive) return Promise.resolve(E.data = DATA.executive);
@@ -1269,26 +1306,29 @@ function gAll() {
   const out = [];
   if (G.branch !== "exec") out.push(...(C.data?.trades || []));
   if (G.branch !== "congress") out.push(...(E.data?.trades || []));
-  return G.tx === "all" ? out : out.filter(t => !t.paper);
+  return G.tx === "all" && G.cls === "all" ? out : out.filter(t => !t.paper);
 }
-function gRows() {
-  const since = gSince(), q = G.q.trim().toLowerCase();
-  return gAll().filter(t => {
+function gMatch(t, since, q, skipCls) {
     if (t.filed < since) return false;
+    if (!skipCls && G.cls !== "all" && t.cls !== G.cls) return false;
     if (G.tx === "Buy" && !isBuy(t)) return false;
     if (G.tx === "Sell" && !isSell(t)) return false;
     if (G.mine && S.syms.length && !S.syms.includes(t.ticker)) return false;
     if (q && !(t.member.toLowerCase().includes(q) || (t.ticker || "").toLowerCase() === q || (t.asset || "").toLowerCase().includes(q) || (t.title || "").toLowerCase().includes(q) || (t.agency || "").toLowerCase().includes(q))) return false;
     return true;
-  }).sort((a, b) => b.filed.localeCompare(a.filed) || (b.date || "").localeCompare(a.date || ""));
+}
+function gRows() {
+  const since = gSince(), q = G.q.trim().toLowerCase();
+  return gAll().filter(t => gMatch(t, since, q)).sort((a, b) => b.filed.localeCompare(a.filed) || (b.date || "").localeCompare(a.date || ""));
 }
 const mid = t => t.lo == null ? 0 : t.hi ? (t.lo + t.hi) / 2 : t.lo;
 function gBoard(rows, pick) {
   const by = new Map();
   for (const t of rows) {
-    if (!t.ticker || !pick(t)) continue;
-    const e = by.get(t.ticker) || { tk: t.ticker, asset: t.asset, people: new Map(), n: 0, v: 0 };
-    e.people.set(t.mkey, plabel(t)); e.n++; e.v += mid(t); by.set(t.ticker, e);
+    const k = t.ticker || (t.cls === "crypto" || t.cls === "realestate" ? (t.asset || "").replace(/\s*\(.*$/, "").trim() : "");
+    if (!k || !pick(t)) continue;
+    const e = by.get(k) || { tk: k, real: !!t.ticker, asset: t.asset, people: new Map(), n: 0, v: 0 };
+    e.people.set(t.mkey, plabel(t)); e.n++; e.v += mid(t); by.set(k, e);
   }
   return [...by.values()].sort((a, b) => b.people.size - a.people.size || b.n - a.n || b.v - a.v);
 }
@@ -1297,7 +1337,7 @@ function rankHtml(list, cls) {
   const top = list[0].people.size;
   return list.slice(0, 10).map(e => {
     const ppl = [...e.people.values()];
-    return `<div><button class="tk" type="button" data-t="${esc(e.tk)}">${esc(e.tk)}</button>
+    return `<div>${e.real ? `<button class="tk" type="button" data-t="${esc(e.tk)}">${esc(e.tk)}</button>` : `<span class="tk" title="${esc(e.asset)}" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:110px">${esc(e.tk)}</span>`}
       <span style="min-width:0"><span class="who" title="${esc(ppl.join(", "))}">${esc(ppl.slice(0, 3).join(", "))}${ppl.length > 3 ? ` +${ppl.length - 3}` : ""}</span>
       <div class="bar" style="width:${Math.max(6, 100 * e.people.size / top)}%;background:var(--${cls})"></div></span>
       <span class="num" style="font-size:13px">${e.people.size} ${e.people.size === 1 ? "person" : "people"} · ~${money(e.v)}</span></div>`;
@@ -1307,6 +1347,7 @@ function gRowHtml(t, withWho = true) {
   const tk = t.ticker ? `<button class="link" type="button" data-t="${esc(t.ticker)}">${esc(t.ticker)}</button> ` : "";
   const who = t.chamber === "Executive" ? `<button class="link" type="button" data-x="${esc(t.mkey)}">${esc(t.member)}</button>` : `<button class="link" type="button" data-m="${esc(t.mkey)}">${esc(mlabel(t))}</button>`;
   const flags = [];
+  if (t.cls && (t.cls !== "stock" || t.kind)) flags.push(`<span class="chip kind-${esc(t.cls)}" title="${esc(CLS[t.cls] || "")}">${esc(t.kind || CLS[t.cls] || "")}</span>`);
   if (t.scan) flags.push(`<span class="chip src" title="This report is a scanned paper form. Names, dates and amounts were read by OCR, so check the PDF.">Read from scan</span>`);
   if (t.late) flags.push(`<span class="chip warn" title="Traded ${esc(t.date)}, disclosed ${esc(t.filed)}">Filed ${t.late} days later</span>`);
   return `<tr>
@@ -1322,11 +1363,15 @@ function renderTrades() {
   document.querySelectorAll("[data-gd]").forEach(b => b.setAttribute("aria-pressed", +b.dataset.gd === G.days));
   document.querySelectorAll("[data-gb]").forEach(b => b.setAttribute("aria-pressed", b.dataset.gb === G.branch));
   document.querySelectorAll("[data-gt]").forEach(b => b.setAttribute("aria-pressed", b.dataset.gt === G.tx));
+  document.querySelectorAll("[data-ga]").forEach(b => b.setAttribute("aria-pressed", b.dataset.ga === G.cls));
   $("#g-mine-wrap").hidden = !S.syms.length; $("#g-mine").checked = G.mine;
   if (!C.data && !E.data) { $("#g-line").textContent = "Loading…"; return; }
   const rows = gRows(), buys = rows.filter(isBuy), sells = rows.filter(isSell);
   const span = G.days >= 365 ? "year" : G.days >= 180 ? "6 months" : G.days + " days";
-  $("#g-headline").textContent = (G.branch === "congress" ? "Congress" : G.branch === "exec" ? "Executive branch" : "Officials'") + ` buys and sales, last ${span}`;
+  const clsWord = G.cls === "all" ? "" : ` ${G.cls === "stock" ? "stock" : CLS[G.cls].toLowerCase()}`;
+  $("#g-headline").textContent = (G.branch === "congress" ? "Congress" : G.branch === "exec" ? "Executive branch" : "Officials'") + `${clsWord} buys and sales, last ${span}`;
+  renderMix();
+  renderHoldings();
   $("#g-line").textContent = (G.branch === "exec" ? "President, Cabinet and senior officials (OGE Form 278-T)" : G.branch === "congress" ? "Members of Congress (STOCK Act reports)" : "Congress and the executive branch") + " · by disclosure date";
   const bv = buys.reduce((s, t) => s + mid(t), 0), sv = sells.reduce((s, t) => s + mid(t), 0);
   $("#g-tally").innerHTML = `
@@ -1364,7 +1409,53 @@ function renderTrades() {
       <div class="sub">${esc(r.title)}${r.agency ? ", " + esc(r.agency) : ""}</div><div class="note">Latest ${fmtD(r.last)} · request only</div></article>`).join("");
     $("#g-req-more").innerHTML = req.length > G.rlimit ? `<button class="btn" type="button" id="g-rmore">Show more</button>` : "";
   }
-  $("#g-note").textContent = "Members of Congress report trades within 45 days (STOCK Act). Executive-branch officials report on OGE Form 278-T within 30 days of being notified and no later than 45 days after the trade. Both report dollar ranges, so totals use range midpoints. Executive reports here are the ones OGE posts publicly: the President, the Vice President and many Senate-confirmed officials. The President's reports are scanned paper, so their rows are read by OCR and marked; check the PDF before relying on one. Not investment advice.";
+  $("#g-note").textContent = "Members of Congress report trades within 45 days (STOCK Act). Executive-branch officials report on OGE Form 278-T within 30 days of being notified and no later than 45 days after the trade. Both report dollar ranges, so totals use range midpoints. Executive reports here are the ones OGE posts publicly: the President, the Vice President and many Senate-confirmed officials. The President's reports are scanned paper, so their rows are read by OCR and marked; check the PDF before relying on one. Investment types come from the asset-type code a member picks (for example [CT] crypto, [RE] REIT, [RP] property), the company's SEC industry code (REITs) and the asset's name; executive reports have no type column, so they're sorted by name and ticker. Crypto company stocks such as Coinbase stay under Stocks. Not investment advice.";
+}
+function renderMix() {
+  const since = gSince(), q = G.q.trim().toLowerCase();
+  const all = gAll().filter(t => !t.paper && gMatch(t, since, q, true));
+  const by = { stock: [], crypto: [], realestate: [], other: [] };
+  for (const t of all) (by[t.cls] || by.other).push(t);
+  const what = { stock: "Shares, options, stock funds", crypto: "Coins and crypto funds", realestate: "REITs, real estate funds, property", other: "Bonds, private funds, other" };
+  $("#g-mix").innerHTML = Object.entries(by).map(([k, list]) => {
+    const b = list.filter(isBuy).length, s = list.filter(isSell).length;
+    return `<button type="button" data-ga="${k}" aria-pressed="${G.cls === k}"><span class="label">${CLS[k]}</span><span class="v">${fmtN(list.length)}</span>
+      <span class="n"><span style="color:var(--buy)">${fmtN(b)} buys</span> · <span style="color:var(--sell)">${fmtN(s)} sales</span></span><div class="n">${what[k]}</div></button>`;
+  }).join("");
+}
+function renderHoldings() {
+  const H = C.data?.holdings || [], show = (G.cls === "crypto" || G.cls === "realestate") && G.branch !== "exec" && H.length;
+  $("#g-hold-sec").hidden = !show;
+  if (!show) return;
+  const q = G.q.trim().toLowerCase();
+  const list = H.filter(h => h.cls === G.cls && (!q || h.member.toLowerCase().includes(q) || h.asset.toLowerCase().includes(q) || (h.location || "").toLowerCase().includes(q) || (h.ticker || "").toLowerCase() === q))
+    .sort((a, b) => (b.lo || 0) - (a.lo || 0) || a.member.localeCompare(b.member));
+  const re = G.cls === "realestate";
+  $("#g-hold-title").textContent = re ? "Property and real estate held (yearly reports)" : "Crypto held (yearly reports)";
+  const years = [...new Set(H.map(h => h.year))].sort();
+  $("#g-hold-line").textContent = `House members' latest annual Financial Disclosure (${years.join(" or ")}). Buying or selling a home or rental isn't reported as a trade, so this is the only view of it.`;
+  const people = new Set(list.map(h => h.mkey)), prop = list.filter(h => h.atype === "RP" || h.kind === "Property");
+  const val = list.reduce((s, h) => s + mid(h), 0);
+  $("#g-hold-tally").innerHTML = re ? `
+    <div><span class="label">Members</span><span class="v">${fmtN(people.size)}</span><span class="n">with real estate listed</span></div>
+    <div><span class="label">Properties</span><span class="v">${fmtN(prop.length)}</span><span class="n">${fmtN(prop.filter(h => h.rent).length)} earning rent</span></div>
+    <div><span class="label">REITs and funds</span><span class="v">${fmtN(list.length - prop.length)}</span><span class="n">listed and private</span></div>
+    <div><span class="label">Value</span><span class="v">~${money(val)}</span><span class="n">at range midpoints</span></div>` : `
+    <div><span class="label">Members</span><span class="v">${fmtN(people.size)}</span><span class="n">holding crypto</span></div>
+    <div><span class="label">Coins held directly</span><span class="v">${fmtN(list.filter(h => h.kind === "Crypto").length)}</span><span class="n">Bitcoin, Ether and others</span></div>
+    <div><span class="label">Crypto funds</span><span class="v">${fmtN(list.filter(h => h.kind !== "Crypto").length)}</span><span class="n">IBIT, FBTC, GBTC and others</span></div>
+    <div><span class="label">Value</span><span class="v">~${money(val)}</span><span class="n">at range midpoints</span></div>`;
+  const hv = h => h.lo == null ? "–" : h.hi ? money(h.lo) + "–" + money(h.hi) : "Over " + money(h.lo);
+  $("#g-hold-rows").innerHTML = list.slice(0, G.hlimit).map(h => `<tr>
+    <td><button class="link" type="button" data-m="${esc(h.mkey)}">${esc(h.member)}</button><div class="sub" style="font-size:12px">${esc(h.state)}</div></td>
+    <td>${h.ticker ? `<button class="link" type="button" data-t="${esc(h.ticker)}">${esc(h.ticker)}</button> ` : ""}<span class="issuer" style="display:inline" title="${esc(h.asset)}">${esc(h.asset)}</span></td>
+    <td><span class="chip kind-${esc(h.cls)}">${esc(h.kind || CLS[h.cls])}</span>${h.rent ? ` <span class="chip src">Rent</span>` : ""}</td>
+    <td>${esc(h.location || "")}</td>
+    <td class="r num">${hv(h)}</td>
+    <td>${esc(h.owner)}</td>
+    <td><a href="${esc(h.url)}" target="_blank" rel="noopener">${h.year} ↗</a></td></tr>`).join("") ||
+    `<tr><td colspan="7" class="sub">No holdings match.</td></tr>`;
+  $("#g-hold-more").innerHTML = list.length > G.hlimit ? `<span>Showing ${G.hlimit} of ${fmtN(list.length)}.</span><button class="btn" type="button" id="g-hmore">Show 200 more</button>` : "";
 }
 function openExec(key) {
   const o = E.data?.officials?.[key]; if (!o) return;
@@ -1389,9 +1480,9 @@ function openExec(key) {
   root.hidden = false; root.querySelector(".drawer button").focus();
 }
 function tradesCsv(rows) {
-  const head = ["disclosed","trade_date","person","branch","title_or_state","agency","ticker","asset","type","amount_min","amount_max","read_from_scan","filing_pdf"];
+  const head = ["disclosed","trade_date","person","branch","title_or_state","agency","ticker","asset","investment_type","kind","type","amount_min","amount_max","read_from_scan","filing_pdf"];
   const q = v => { const s = String(v ?? ""); return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
-  return [head.join(",")].concat(rows.map(t => [t.filed, t.date, t.member, t.chamber, t.chamber === "Executive" ? t.title : t.state, t.agency || "", t.ticker, t.asset, t.tx, t.lo, t.hi, t.scan ? "yes" : "", t.url].map(q).join(","))).join("\n");
+  return [head.join(",")].concat(rows.map(t => [t.filed, t.date, t.member, t.chamber, t.chamber === "Executive" ? t.title : t.state, t.agency || "", t.ticker, t.asset, CLS[t.cls] || "", t.kind || "", t.tx, t.lo, t.hi, t.scan ? "yes" : "", t.url].map(q).join(","))).join("\n");
 }
 function tradesPdf() {
   if (!window.jspdf) { toast("The PDF tool didn't load. Check your connection and try again."); return; }
@@ -1399,8 +1490,8 @@ function tradesPdf() {
   doc.setFont("helvetica", "bold"); doc.setFontSize(18); doc.text("Insider Alert · Officials' buys and sales", 40, 46);
   doc.setFont("helvetica", "normal"); doc.setFontSize(10); doc.setTextColor(90);
   doc.text(`${$("#g-headline").textContent}. STOCK Act and OGE 278-T reports. Generated ${DATA.generated}.`, 40, 64);
-  doc.autoTable({ startY: 80, head: [["Disclosed", "Who", "Branch", "Ticker", "Asset", "Type", "Amount", "Traded"]],
-    body: gRows().map(t => [t.filed, plabel(t), t.chamber, t.ticker, t.asset, t.tx, amt(t), t.date || ""]),
+  doc.autoTable({ startY: 80, head: [["Disclosed", "Who", "Branch", "Ticker", "Asset", "Kind", "Type", "Amount", "Traded"]],
+    body: gRows().map(t => [t.filed, plabel(t), t.chamber, t.ticker, t.asset, t.kind || CLS[t.cls] || "", t.tx, amt(t), t.date || ""]),
     styles: { fontSize: 8, cellPadding: 3 }, headStyles: { fillColor: [24, 32, 43] }, columnStyles: { 4: { cellWidth: 220 } } });
   save(`officials-buys-and-sales-last-${G.days}-days.pdf`, doc.output("arraybuffer"));
 }
@@ -1912,6 +2003,8 @@ document.addEventListener("click", e => {
   const gt = e.target.closest("[data-gt]"); if (gt) { G.tx = gt.dataset.gt; G.limit = 150; renderTrades(); return; }
   if (e.target.id === "g-showmore") { G.limit += 300; renderTrades(); return; }
   if (e.target.id === "g-rmore") { G.rlimit += 24; renderTrades(); return; }
+  if (e.target.id === "g-hmore") { G.hlimit += 200; renderTrades(); return; }
+  const ga = e.target.closest("[data-ga]"); if (ga) { G.cls = G.cls === ga.dataset.ga && ga.closest("#g-mix") ? "all" : ga.dataset.ga; G.limit = 150; G.hlimit = 100; try { localStorage.setItem("ia-gcls", G.cls); } catch (x) {} renderTrades(); return; }
   const mm = e.target.closest("[data-m]"); if (mm) { openMember(mm.dataset.m); return; }
   const cd = e.target.closest("[data-cd]"); if (cd) { C.days = +cd.dataset.cd; C.limit = 150; try { localStorage.setItem("ia-cdays", C.days); } catch (x) {} renderCongress(); return; }
   const cs = e.target.closest("[data-cs]"); if (cs) { C.show = cs.dataset.cs; C.limit = 150; renderCongress(); return; }

@@ -193,6 +193,11 @@ def load_industries(con) -> None:
     con.row_factory = None
     wanted = {r[0] for r in con.execute(
         "SELECT DISTINCT ticker FROM congress_trades WHERE ticker IS NOT NULL AND ticker != ''")}
+    for table in ("exec_trades", "congress_holdings"):   # filled by oge.py / congress.py, if they've run
+        try:
+            wanted |= {r[0] for r in con.execute(f"SELECT DISTINCT ticker FROM {table} WHERE ticker IS NOT NULL AND ticker != ''")}
+        except sqlite3.OperationalError:
+            pass
     senate = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "senate.json")
     if os.path.exists(senate):
         with open(senate, encoding="utf-8") as f:
