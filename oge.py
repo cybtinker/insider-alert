@@ -274,7 +274,7 @@ def _ocr_date(tok: str, latest: dt.date) -> str | None:
             day = dt.date(y, mo, d)
         except ValueError:
             continue
-        if day <= latest and (best is None or day > best):
+        if latest - dt.timedelta(days=400) <= day <= latest and (best is None or day > best):
             best = day
     return best.isoformat() if best else None
 
