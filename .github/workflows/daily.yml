@@ -74,7 +74,7 @@ jobs:
         env:
           SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
           INSIDER_DB: ${{ github.workspace }}/insider.db
-        run: python oge.py
+        run: python oge.py --budget 1800
       - name: Collect significant federal rules and sector fund prices
         # The Rules tab is extra context: never let this step stop the report.
         continue-on-error: true
