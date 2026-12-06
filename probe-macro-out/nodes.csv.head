@@ -1,0 +1,47 @@
+id,type,label,info
+ind:y2,Indicator,2y yield,
+ind:curve,Indicator,Curve 10y-2y,
+ind:real10,Indicator,Real yield,
+ind:be10,Indicator,Breakeven inflation,
+ind:wti,Indicator,Oil,
+ind:vix,Indicator,VIX,
+ind:hy,Indicator,Credit spread,
+ind:usd,Indicator,Dollar,
+sig:y2_d5,Signal,"2-year yield, 5-day change",Rates
+sig:y2_d20,Signal,"2-year yield, 20-day change",Rates
+sig:y2_d60,Signal,"2-year yield, 60-day change",Rates
+sig:path,Signal,Market-implied rate path (2y minus fed funds),Rates
+sig:bill_ff,Signal,Next-3-month path (3m bill minus fed funds),Rates
+sig:curve_d20,Signal,"Yield curve, 20-day change",Rates
+sig:real10_d20,Signal,"10-year real yield, 20-day change",Rates
+sig:be10_d20,Signal,"10-year breakeven inflation, 20-day change",Inflation
+sig:wti_r5,Signal,"WTI oil, 5-day change",Oil
+sig:wti_r20,Signal,"WTI oil, 20-day change",Oil
+sig:wti_r60,Signal,"WTI oil, 60-day change",Oil
+sig:gas_r4w,Signal,"Retail gasoline, 4-week change",Oil
+sig:vix_d5,Signal,"VIX, 5-day change",Risk
+sig:hy_d20,Signal,"High-yield credit spread, 20-day change",Risk
+sig:usd_r20,Signal,"Dollar, 20-day change",Risk
+sig:claims_4w,Signal,"Jobless claims, 4-week avg vs prior 4 weeks",Jobs
+sig:cpi_nowcast,Signal,CPI nowcast for the next report (m/m),Inflation
+sig:cpi_surprise,Signal,Last CPI surprise vs nowcast,Inflation
+sig:def_vs_growth,Signal,"Defensive minus growth sectors, 20-day",Rotation
+fund:XLK,Sector,Technology,
+fund:XLC,Sector,Communications,
+fund:XLY,Sector,Consumer discretionary,
+fund:XLP,Sector,Consumer staples,
+fund:XLV,Sector,Health care,
+fund:XLF,Sector,Financials,
+fund:XLE,Sector,Energy,
+fund:XLI,Sector,Industrials,
+fund:XLB,Sector,Materials,
+fund:XLU,Sector,Utilities,
+fund:XLRE,Sector,Real estate,
+fund:KRE,Industry,Regional banks,
+fund:XHB,Industry,Homebuilders,
+fund:JETS,Industry,Airlines,
+fund:XOP,Industry,Oil & gas producers,
+fund:SMH,Industry,Semiconductors,
+group:Defensive,SectorGroup,Defensive,XLU XLP XLV
+group:Growth,SectorGroup,Growth,XLK XLY XLC
+group:Value/cyclical,SectorGroup,Value/cyclical,XLE XLF XLB XLI
