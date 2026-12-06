@@ -1,0 +1,40 @@
+name: Probe (temporary, macro thread)
+on:
+  push:
+    branches: [claude/project-thread-phupyp]
+    paths: ["probe-macro/**", "macro.py", ".github/workflows/probe-macro.yml"]
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - uses: actions/cache/restore@v4
+        with:
+          path: insider.db
+          key: macro-probe-db-${{ github.run_id }}
+          restore-keys: |
+            macro-probe-db-
+      - name: Probe
+        env:
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
+          INSIDER_DB: ${{ github.workspace }}/insider.db
+        run: bash probe-macro/run.sh
+      - name: Save probe database (this branch only)
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: insider.db
+          key: macro-probe-db-${{ github.run_id }}
+      - name: Commit results
+        if: always()
+        run: |
+          git config user.name "probe"; git config user.email "probe@users.noreply.github.com"
+          git add -f probe-macro-out || true
+          git commit -m "macro probe results" || exit 0
+          git pull --rebase -q || true
+          git push
