@@ -6,9 +6,25 @@ on:
 permissions:
   contents: write
 jobs:
-  probe:
+  examples:
+    if: contains(github.event.head_commit.message, '[examples]')
     runs-on: ubuntu-latest
-    timeout-minutes: 200
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - uses: actions/cache/restore@v4
+        with:
+          path: insider.db
+          key: probe-db-none
+          restore-keys: probe-db-
+      - run: pip install --quiet numpy && mkdir -p probe-out && PYTHONPATH=. python probe/examples.py && PYTHONPATH=. python probe/dump.py
+        env:
+          INSIDER_DB: ${{ github.workspace }}/insider.db
+  probe:
+    if: "!contains(github.event.head_commit.message, '[examples]')"
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -23,6 +39,7 @@ jobs:
       - name: Probe
         env:
           CONGRESS_API_KEY: ${{ secrets.CONGRESS_API_KEY }}
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
           INSIDER_DB: ${{ github.workspace }}/insider.db
         run: bash probe/run.sh
       - name: Save probe database (this branch only)

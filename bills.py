@@ -22,6 +22,7 @@ from __future__ import annotations
 
 import argparse
 import html
+import http.client
 import json
 import os
 import re
@@ -35,6 +36,7 @@ DB_PATH = os.environ.get("INSIDER_DB", os.path.join(HERE, "insider.db"))
 API = "https://api.congress.gov/v3"
 KEY = os.environ.get("CONGRESS_API_KEY", "")
 TYPES = ("hr", "s", "hjres", "sjres")
+PAGE = 100                       # Congress.gov often times out on 250-row pages
 URL_KIND = {"hr": "house-bill", "s": "senate-bill", "hjres": "house-joint-resolution", "sjres": "senate-joint-resolution"}
 LABEL = {"hr": "H.R.", "s": "S.", "hjres": "H.J.Res.", "sjres": "S.J.Res."}
 
@@ -55,6 +57,12 @@ CREATE TABLE IF NOT EXISTS bills (
     detail_at   TEXT                -- latest_date when actions/subjects were last fetched
 );
 CREATE INDEX IF NOT EXISTS bills_stage ON bills(stage);
+CREATE TABLE IF NOT EXISTS bill_lists (     -- how far the first full listing of each congress and type got
+    congress INTEGER NOT NULL,
+    type     TEXT NOT NULL,
+    next_offset INTEGER NOT NULL,     -- -1 once every page has been read
+    PRIMARY KEY (congress, type)
+);
 CREATE TABLE IF NOT EXISTS bill_events (
     bill   TEXT NOT NULL,
     day    TEXT NOT NULL,
@@ -96,31 +104,37 @@ def step_of(action: dict) -> str | None:
 
 
 class Budget:
-    def __init__(self, n):
+    """Request and time budget. Congress.gov is often slow, so one failure never ends the run."""
+
+    def __init__(self, n, minutes):
         self.left = n
+        self.deadline = time.time() + 60 * minutes
+
+    def out(self) -> bool:
+        return self.left <= 0 or time.time() > self.deadline
 
     def get(self, url: str) -> dict | None:
-        if self.left <= 0:
+        if self.out():
             return None
         sep = "&" if "?" in url else "?"
         full = f"{url}{sep}format=json&api_key={KEY}"
-        for attempt in range(4):
+        for attempt in range(3):
             self.left -= 1
             try:
                 with urlopen(Request(full, headers={"User-Agent": "InsiderAlert/1.0", "Accept": "application/json"}),
-                             timeout=60) as r:
+                             timeout=90) as r:
                     time.sleep(0.75)          # stay under 5,000 requests an hour
                     return json.loads(r.read())
             except HTTPError as e:
                 if e.code == 404:
                     return {}
-                if e.code in (429, 500, 502, 503, 504) and attempt < 3:
+                if e.code in (429, 500, 502, 503, 504) and attempt < 2:
                     time.sleep(10 * 2 ** attempt)
                     continue
                 print(f"  {url[len(API):][:70]}: HTTP {e.code}")
                 return None
-            except (URLError, ConnectionError, TimeoutError, json.JSONDecodeError) as e:
-                if attempt < 3:
+            except (URLError, ConnectionError, TimeoutError, OSError, http.client.HTTPException, json.JSONDecodeError) as e:
+                if attempt < 2:
                     time.sleep(5 * 2 ** attempt)
                     continue
                 print(f"  {url[len(API):][:70]}: {e}")
@@ -134,15 +148,19 @@ def connect():
     return con
 
 
-def list_bills(con, b: Budget, congress: int, typ: str, full: bool) -> int:
-    """Page through every bill of one type (newest updates first). Stops early once
-    a page holds nothing updated since the last run, unless this is the first pass."""
+def list_bills(con, b: Budget, congress: int, typ: str) -> int:
+    """First pass: read every page (oldest first, resuming where the last run stopped).
+    Later passes: newest updates first, stopping at the first page with nothing new."""
+    row = con.execute("SELECT next_offset FROM bill_lists WHERE congress=? AND type=?", (congress, typ)).fetchone()
+    full = row is None or row[0] >= 0
+    offset = row[0] if row and row[0] >= 0 else 0
     seen = dict(con.execute("SELECT id, latest_date FROM bills WHERE congress = ? AND type = ?", (congress, typ)))
-    n, offset = 0, 0
-    while True:
-        page = b.get(f"{API}/bill/{congress}/{typ}?limit=250&offset={offset}&sort=updateDate+desc")
-        if not page:
-            break
+    n = 0
+    while not b.out():
+        order = "updateDate+asc" if full else "updateDate+desc"
+        page = b.get(f"{API}/bill/{congress}/{typ}?limit={PAGE}&offset={offset}&sort={order}")
+        if page is None:
+            break                      # slow or failing: try again next run from the same page
         rows = page.get("bills") or []
         changed = 0
         for r in rows:
@@ -158,10 +176,39 @@ def list_bills(con, b: Budget, congress: int, typ: str, full: bool) -> int:
                         (bid, congress, typ, str(r.get("number")), (r.get("title") or "").strip(), r.get("introducedDate"),
                          la.get("actionDate"), la.get("text"), stage_of(la.get("text"))))
             n += 1
+        last = len(rows) < PAGE
+        if full:
+            con.execute("INSERT OR REPLACE INTO bill_lists VALUES (?,?,?)", (congress, typ, -1 if last else offset + PAGE))
         con.commit()
-        if not rows or len(rows) < 250 or (not full and changed == 0):
+        if last or (not full and changed == 0):
             break
-        offset += 250
+        offset += PAGE
+    return n
+
+
+def list_laws(con, b: Budget, congress: int) -> int:
+    """Enacted bills first: a short list, so laws get their details even when the long listings are slow."""
+    n, offset = 0, 0
+    while not b.out():
+        page = b.get(f"{API}/law/{congress}?limit={PAGE}&offset={offset}")
+        if page is None:
+            break
+        rows = page.get("bills") or []
+        for r in rows:
+            typ = (r.get("type") or "").lower()
+            if typ not in TYPES:
+                continue
+            la = r.get("latestAction") or {}
+            con.execute("""INSERT INTO bills (id, congress, type, number, title, latest_date, latest_text, stage)
+                           VALUES (?,?,?,?,?,?,?,3)
+                           ON CONFLICT(id) DO UPDATE SET latest_date=excluded.latest_date, latest_text=excluded.latest_text, stage=3""",
+                        (f"{congress}-{typ}-{r.get('number')}", congress, typ, str(r.get("number")),
+                         (r.get("title") or "").strip(), la.get("actionDate"), la.get("text")))
+            n += 1
+        con.commit()
+        if len(rows) < PAGE:
+            break
+        offset += PAGE
     return n
 
 
@@ -199,25 +246,33 @@ def fetch_detail(con, b: Budget, bid: str) -> bool:
     return True
 
 
-def collect(congresses, budget: int) -> None:
+def collect(congresses, budget: int, minutes: float = 40) -> None:
     if not KEY:
         print("CONGRESS_API_KEY not set: skipping bills")
         return
     con = connect()
-    b = Budget(budget)
+    b = Budget(budget, minutes)
+    for c in congresses:
+        print(f"  {c} laws: {list_laws(con, b, c)}", flush=True)
     for c in congresses:
         for typ in TYPES:
-            full = not con.execute("SELECT 1 FROM bills WHERE congress=? AND type=? LIMIT 1", (c, typ)).fetchone()
-            n = list_bills(con, b, c, typ, full)
-            print(f"  {c} {typ}: {n} new or changed bills ({b.left} requests left)")
+            n = list_bills(con, b, c, typ)
+            print(f"  {c} {typ}: {n} new or changed bills ({b.left} requests left)", flush=True)
     todo = [r[0] for r in con.execute(
         """SELECT id FROM bills WHERE stage != 0 AND (detail_at IS NULL OR detail_at != latest_date)
            ORDER BY ABS(stage) DESC, latest_date DESC""")]
-    done = 0
+    done = fails = 0
     for bid in todo:
-        if b.left < 4 or not fetch_detail(con, b, bid):
+        if b.left < 4 or b.out():
             break
-        done += 1
+        if fetch_detail(con, b, bid):
+            done += 1
+            fails = 0
+        else:
+            fails += 1                 # skip it this run; it stays on the list
+            if fails >= 8:
+                print("  Congress.gov keeps failing: stopping until the next run")
+                break
     left = len(todo) - done
     print(f"Bills: details for {done} advanced bills; {left} still to fetch"
           f"{' (next run continues)' if left else ''}")
@@ -243,8 +298,9 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--congresses", type=int, nargs="+", default=[117, 118, 119])
     ap.add_argument("--budget", type=int, default=2400, help="most Congress.gov requests this run")
+    ap.add_argument("--minutes", type=float, default=40, help="stop after this many minutes")
     a = ap.parse_args()
-    collect(a.congresses, a.budget)
+    collect(a.congresses, a.budget, a.minutes)
 
 
 if __name__ == "__main__":

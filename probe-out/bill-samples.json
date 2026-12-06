@@ -1,0 +1,454 @@
+[
+ {
+  "title": "Bipartisan American Affordability and Jobs Act of 2026",
+  "step": "Reported",
+  "area": "Environmental Protection",
+  "summary": "Bipartisan American Affordability and Jobs Act of 2026 This bill modifies federal permitting processes to expedite a wide range of projects. It also excludes from federal income tax certain damages from lawsuits relating to sexual acts. The bill limits the scope of the National Environmental Policy ",
+  "c": {
+   "dir": "Mixed",
+   "base": "Mixed",
+   "conf": "Low",
+   "split": false,
+   "cues": {
+    "s": [
+     "accelerat",
+     "exempt",
+     "expand"
+    ],
+    "r": [
+     "limit",
+     "pollut",
+     "require"
+    ]
+   },
+   "targets": [
+    {
+     "ind": "cleanenergy",
+     "fund": "ICLN",
+     "dir": "Mixed"
+    },
+    {
+     "ind": "nuclear",
+     "fund": "NLR",
+     "dir": "Mixed"
+    },
+    {
+     "ind": "utilities",
+     "fund": "XLU",
+     "dir": "Mixed"
+    },
+    {
+     "ind": "oilgas",
+     "fund": "XOP",
+     "dir": "Mixed"
+    },
+    {
+     "ind": "coal",
+     "fund": "XME",
+     "dir": "Mixed"
+    }
+   ]
+  }
+ },
+ {
+  "title": "Bipartisan American Affordability and Jobs Act of 2026",
+  "step": "Passed House",
+  "area": "Environmental Protection",
+  "summary": "Bipartisan American Affordability and Jobs Act of 2026 This bill modifies federal permitting processes to expedite a wide range of projects. It also excludes from federal income tax certain damages from lawsuits relating to sexual acts. The bill limits the scope of the National Environmental Policy ",
+  "c": {
+   "dir": "Mixed",
+   "base": "Mixed",
+   "conf": "Low",
+   "split": false,
+   "cues": {
+    "s": [
+     "accelerat",
+     "exempt",
+     "expand"
+    ],
+    "r": [
+     "limit",
+     "pollut",
+     "require"
+    ]
+   },
+   "targets": [
+    {
+     "ind": "cleanenergy",
+     "fund": "ICLN",
+     "dir": "Mixed"
+    },
+    {
+     "ind": "nuclear",
+     "fund": "NLR",
+     "dir": "Mixed"
+    },
+    {
+     "ind": "utilities",
+     "fund": "XLU",
+     "dir": "Mixed"
+    },
+    {
+     "ind": "oilgas",
+     "fund": "XOP",
+     "dir": "Mixed"
+    },
+    {
+     "ind": "coal",
+     "fund": "XME",
+     "dir": "Mixed"
+    }
+   ]
+  }
+ },
+ {
+  "title": "Safe Cloud Storage Act",
+  "step": "Law",
+  "area": "Crime and Law Enforcement",
+  "summary": "Safe Cloud Storage Act This bill limits the civil and criminal liability of vendors that contract with law enforcement agencies to provide digital storage services (e.g., cloud-based storage) for storing, maintaining, and processing child sexual abuse material (CSAM) in investigations of online chil",
+  "c": {
+   "dir": "Restrictive",
+   "base": "Restrictive",
+   "conf": "High",
+   "split": false,
+   "cues": {
+    "s": [],
+    "r": [
+     "enforcement",
+     "investigat",
+     "limit",
+     "prohibit",
+     "require"
+    ]
+   },
+   "targets": [
+    {
+     "ind": "software",
+     "fund": "IGV",
+     "dir": "Restrictive"
+    },
+    {
+     "ind": "internet",
+     "fund": "FDN",
+     "dir": "Restrictive"
+    }
+   ]
+  }
+ },
+ {
+  "title": "Safe Cloud Storage Act",
+  "step": "Passed House",
+  "area": "Crime and Law Enforcement",
+  "summary": "Safe Cloud Storage Act This bill limits the civil and criminal liability of vendors that contract with law enforcement agencies to provide digital storage services (e.g., cloud-based storage) for storing, maintaining, and processing child sexual abuse material (CSAM) in investigations of online chil",
+  "c": {
+   "dir": "Restrictive",
+   "base": "Restrictive",
+   "conf": "High",
+   "split": false,
+   "cues": {
+    "s": [],
+    "r": [
+     "enforcement",
+     "investigat",
+     "limit",
+     "prohibit",
+     "require"
+    ]
+   },
+   "targets": [
+    {
+     "ind": "software",
+     "fund": "IGV",
+     "dir": "Restrictive"
+    },
+    {
+     "ind": "internet",
+     "fund": "FDN",
+     "dir": "Restrictive"
+    }
+   ]
+  }
+ },
+ {
+  "title": "Safe Cloud Storage Act",
+  "step": "Reported",
+  "area": "Crime and Law Enforcement",
+  "summary": "Safe Cloud Storage Act This bill limits the civil and criminal liability of vendors that contract with law enforcement agencies to provide digital storage services (e.g., cloud-based storage) for storing, maintaining, and processing child sexual abuse material (CSAM) in investigations of online chil",
+  "c": {
+   "dir": "Restrictive",
+   "base": "Restrictive",
+   "conf": "High",
+   "split": false,
+   "cues": {
+    "s": [],
+    "r": [
+     "enforcement",
+     "investigat",
+     "limit",
+     "prohibit",
+     "require"
+    ]
+   },
+   "targets": [
+    {
+     "ind": "software",
+     "fund": "IGV",
+     "dir": "Restrictive"
+    },
+    {
+     "ind": "internet",
+     "fund": "FDN",
+     "dir": "Restrictive"
+    }
+   ]
+  }
+ },
+ {
+  "title": "Bipartisan American Affordability and Jobs Act of 2026",
+  "step": "Passed Senate",
+  "area": "Environmental Protection",
+  "summary": "Bipartisan American Affordability and Jobs Act of 2026 This bill modifies federal permitting processes to expedite a wide range of projects. It also excludes from federal income tax certain damages from lawsuits relating to sexual acts. The bill limits the scope of the National Environmental Policy ",
+  "c": {
+   "dir": "Mixed",
+   "base": "Mixed",
+   "conf": "Low",
+   "split": false,
+   "cues": {
+    "s": [
+     "accelerat",
+     "exempt",
+     "expand"
+    ],
+    "r": [
+     "limit",
+     "pollut",
+     "require"
+    ]
+   },
+   "targets": [
+    {
+     "ind": "cleanenergy",
+     "fund": "ICLN",
+     "dir": "Mixed"
+    },
+    {
+     "ind": "nuclear",
+     "fund": "NLR",
+     "dir": "Mixed"
+    },
+    {
+     "ind": "utilities",
+     "fund": "XLU",
+     "dir": "Mixed"
+    },
+    {
+     "ind": "oilgas",
+     "fund": "XOP",
+     "dir": "Mixed"
+    },
+    {
+     "ind": "coal",
+     "fund": "XME",
+     "dir": "Mixed"
+    }
+   ]
+  }
+ },
+ {
+  "title": "Safe Cloud Storage Act",
+  "step": "Passed Senate",
+  "area": "Crime and Law Enforcement",
+  "summary": "Safe Cloud Storage Act This bill limits the civil and criminal liability of vendors that contract with law enforcement agencies to provide digital storage services (e.g., cloud-based storage) for storing, maintaining, and processing child sexual abuse material (CSAM) in investigations of online chil",
+  "c": {
+   "dir": "Restrictive",
+   "base": "Restrictive",
+   "conf": "High",
+   "split": false,
+   "cues": {
+    "s": [],
+    "r": [
+     "enforcement",
+     "investigat",
+     "limit",
+     "prohibit",
+     "require"
+    ]
+   },
+   "targets": [
+    {
+     "ind": "software",
+     "fund": "IGV",
+     "dir": "Restrictive"
+    },
+    {
+     "ind": "internet",
+     "fund": "FDN",
+     "dir": "Restrictive"
+    }
+   ]
+  }
+ },
+ {
+  "title": "To provide for the transfer of administrative jurisdiction over certain Federal land in the State of California, and for other purposes.",
+  "step": "Passed Senate",
+  "area": "Public Lands and Natural Resources",
+  "summary": "This bill exchanges administrative jurisdiction over specified parcels of federal land between Yosemite National Park and Stanislaus National Forest in California. By way of background, cattle are grazing on the land currently managed by the National Park Service. However, grazing on federal lands p",
+  "c": {
+   "dir": "Unclear",
+   "base": "Unclear",
+   "conf": "Low",
+   "split": false,
+   "cues": {
+    "s": [],
+    "r": []
+   },
+   "targets": [
+    {
+     "ind": "chemicals",
+     "fund": "XLB",
+     "dir": "Unclear"
+    },
+    {
+     "ind": "brokers",
+     "fund": "IAI",
+     "dir": "Unclear"
+    }
+   ]
+  }
+ },
+ {
+  "title": "To provide for the transfer of administrative jurisdiction over certain Federal land in the State of California, and for other purposes.",
+  "step": "Passed House",
+  "area": "Public Lands and Natural Resources",
+  "summary": "This bill exchanges administrative jurisdiction over specified parcels of federal land between Yosemite National Park and Stanislaus National Forest in California. By way of background, cattle are grazing on the land currently managed by the National Park Service. However, grazing on federal lands p",
+  "c": {
+   "dir": "Unclear",
+   "base": "Unclear",
+   "conf": "Low",
+   "split": false,
+   "cues": {
+    "s": [],
+    "r": []
+   },
+   "targets": [
+    {
+     "ind": "chemicals",
+     "fund": "XLB",
+     "dir": "Unclear"
+    },
+    {
+     "ind": "brokers",
+     "fund": "IAI",
+     "dir": "Unclear"
+    }
+   ]
+  }
+ },
+ {
+  "title": "To provide for the transfer of administrative jurisdiction over certain Federal land in the State of California, and for other purposes.",
+  "step": "Reported",
+  "area": "Public Lands and Natural Resources",
+  "summary": "This bill exchanges administrative jurisdiction over specified parcels of federal land between Yosemite National Park and Stanislaus National Forest in California. By way of background, cattle are grazing on the land currently managed by the National Park Service. However, grazing on federal lands p",
+  "c": {
+   "dir": "Unclear",
+   "base": "Unclear",
+   "conf": "Low",
+   "split": false,
+   "cues": {
+    "s": [],
+    "r": []
+   },
+   "targets": [
+    {
+     "ind": "chemicals",
+     "fund": "XLB",
+     "dir": "Unclear"
+    },
+    {
+     "ind": "brokers",
+     "fund": "IAI",
+     "dir": "Unclear"
+    }
+   ]
+  }
+ },
+ {
+  "title": "Bipartisan American Affordability and Jobs Act of 2026",
+  "step": "Law",
+  "area": "Environmental Protection",
+  "summary": "Bipartisan American Affordability and Jobs Act of 2026 This bill modifies federal permitting processes to expedite a wide range of projects. It also excludes from federal income tax certain damages from lawsuits relating to sexual acts. The bill limits the scope of the National Environmental Policy ",
+  "c": {
+   "dir": "Mixed",
+   "base": "Mixed",
+   "conf": "Low",
+   "split": false,
+   "cues": {
+    "s": [
+     "accelerat",
+     "exempt",
+     "expand"
+    ],
+    "r": [
+     "limit",
+     "pollut",
+     "require"
+    ]
+   },
+   "targets": [
+    {
+     "ind": "cleanenergy",
+     "fund": "ICLN",
+     "dir": "Mixed"
+    },
+    {
+     "ind": "nuclear",
+     "fund": "NLR",
+     "dir": "Mixed"
+    },
+    {
+     "ind": "utilities",
+     "fund": "XLU",
+     "dir": "Mixed"
+    },
+    {
+     "ind": "oilgas",
+     "fund": "XOP",
+     "dir": "Mixed"
+    },
+    {
+     "ind": "coal",
+     "fund": "XME",
+     "dir": "Mixed"
+    }
+   ]
+  }
+ },
+ {
+  "title": "To provide for the transfer of administrative jurisdiction over certain Federal land in the State of California, and for other purposes.",
+  "step": "Law",
+  "area": "Public Lands and Natural Resources",
+  "summary": "This bill exchanges administrative jurisdiction over specified parcels of federal land between Yosemite National Park and Stanislaus National Forest in California. By way of background, cattle are grazing on the land currently managed by the National Park Service. However, grazing on federal lands p",
+  "c": {
+   "dir": "Unclear",
+   "base": "Unclear",
+   "conf": "Low",
+   "split": false,
+   "cues": {
+    "s": [],
+    "r": []
+   },
+   "targets": [
+    {
+     "ind": "chemicals",
+     "fund": "XLB",
+     "dir": "Unclear"
+    },
+    {
+     "ind": "brokers",
+     "fund": "IAI",
+     "dir": "Unclear"
+    }
+   ]
+  }
+ }
+]

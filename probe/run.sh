@@ -1,6 +1,7 @@
 set -x
-pip install --quiet numpy
-python rules.py --years 5
-python bills.py --budget 7000
+export PYTHONPATH=.
+pip install --quiet numpy pyyaml
+python bills.py --budget 9000 --minutes 150
+python committees.py || true
 mkdir -p probe-out
 python probe/dump.py
