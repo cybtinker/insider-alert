@@ -20,7 +20,7 @@ sig:wti_r20,Signal,"WTI oil, 20-day change",Oil
 sig:wti_r60,Signal,"WTI oil, 60-day change",Oil
 sig:gas_r4w,Signal,"Retail gasoline, 4-week change",Oil
 sig:vix_d5,Signal,"VIX, 5-day change",Risk
-sig:hy_d20,Signal,"High-yield credit spread, 20-day change",Risk
+sig:hy_d20,Signal,"Corporate credit spread, 20-day change",Risk
 sig:usd_r20,Signal,"Dollar, 20-day change",Risk
 sig:claims_4w,Signal,"Jobless claims, 4-week avg vs prior 4 weeks",Jobs
 sig:cpi_nowcast,Signal,CPI nowcast for the next report (m/m),Inflation
