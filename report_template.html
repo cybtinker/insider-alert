@@ -1637,9 +1637,9 @@ function renderPolicy() {
   // Did anyone get ahead of it?
   const ah = p.ahead, card = (g, x) => {
     if (!x || !x.by) return `<div class="person"><div class="top"><b>${g === "Insiders" ? "Company insiders" : "Members of Congress and officials"}</b></div><div class="sub">${x ? `Only ${x.n} events fall inside the trade history we have (${x.from} to ${x.to}). The answer appears as history builds up.` : "No trade history for this group yet."}</div></div>`;
-    const rows = ["all", "Restrictive", "Stimulus"].filter(k => x.by[k]).map(k => { const b = x.by[k]; const sig = b.p_share < 0.05 || b.p < 0.05;
-      return `<tr><td>${k === "all" ? "All labeled" : dirChip(k)}</td><td class="r num">${b.n}</td><td class="r num">${sig ? "<b>" : ""}${pctp(b.share)}${sig ? "</b>" : ""}</td><td class="r num">${pctp(b.normal_share)}</td><td class="r num">${Math.min(b.p, b.p_share)}</td></tr>`; }).join("");
-    const a = x.by.all, verdict = a && (a.p_share < 0.05 || a.p < 0.05) ? `<b>More of their trades pointed the right way before events than in ordinary weeks.</b>` : `No sign they traded the right way ahead of events more than usual.`;
+    const rows = ["all", "Restrictive", "Stimulus"].filter(k => x.by[k]).map(k => { const b = x.by[k]; const sig = b.p_share < 0.05;
+      return `<tr><td>${k === "all" ? "All labeled" : dirChip(k)}</td><td class="r num">${b.n}</td><td class="r num">${sig ? "<b>" : ""}${pctp(b.share)}${sig ? "</b>" : ""}</td><td class="r num">${pctp(b.normal_share)}</td><td class="r num">${b.p_share}</td></tr>`; }).join("");
+    const a = x.by.all, verdict = a && a.p_share < 0.05 ? `<b>More of their trades pointed the right way before events than in ordinary weeks.</b>` : `No sign they traded the right way ahead of events more than usual.`;
     return `<div class="person"><div class="top"><b>${g === "Insiders" ? "Company insiders" : "Members of Congress and officials"}</b><span class="sub">${x.from} to ${x.to}</span></div><div class="sub">${verdict}</div>`
       + `<div class="tbl"><table><thead><tr><th></th><th class="r">Events</th><th class="r">Right way</th><th class="r">Normal</th><th class="r">p</th></tr></thead><tbody>${rows}</tbody></table></div></div>`;
   };

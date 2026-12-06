@@ -106,7 +106,9 @@ def study(events: list[dict], trades: list[dict], today: str) -> dict | None:
     ii = {k: i for i, k in enumerate(ind_keys)}
     for g in groups:
         tg = [t for t in trades if t["g"] == g]
-        d0 = min(t["d"] for t in tg)
+        # Start where the history gets dense (a few old filings shouldn't stretch the baseline).
+        ds = sorted(t["d"] for t in tg)
+        d0 = ds[len(ds) // 50]
         d1 = min(max(t["d"] for t in tg), dt.date.fromisoformat(today))
         span = (d1 - d0).days + 1
         if span < 120:

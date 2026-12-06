@@ -22,6 +22,7 @@ from __future__ import annotations
 
 import argparse
 import html
+import http.client
 import json
 import os
 import re
@@ -35,6 +36,7 @@ DB_PATH = os.environ.get("INSIDER_DB", os.path.join(HERE, "insider.db"))
 API = "https://api.congress.gov/v3"
 KEY = os.environ.get("CONGRESS_API_KEY", "")
 TYPES = ("hr", "s", "hjres", "sjres")
+PAGE = 100                       # Congress.gov often times out on 250-row pages
 URL_KIND = {"hr": "house-bill", "s": "senate-bill", "hjres": "house-joint-resolution", "sjres": "senate-joint-resolution"}
 LABEL = {"hr": "H.R.", "s": "S.", "hjres": "H.J.Res.", "sjres": "S.J.Res."}
 
@@ -131,7 +133,7 @@ class Budget:
                     continue
                 print(f"  {url[len(API):][:70]}: HTTP {e.code}")
                 return None
-            except (URLError, ConnectionError, TimeoutError, OSError, json.JSONDecodeError) as e:
+            except (URLError, ConnectionError, TimeoutError, OSError, http.client.HTTPException, json.JSONDecodeError) as e:
                 if attempt < 2:
                     time.sleep(5 * 2 ** attempt)
                     continue
@@ -156,7 +158,7 @@ def list_bills(con, b: Budget, congress: int, typ: str) -> int:
     n = 0
     while not b.out():
         order = "updateDate+asc" if full else "updateDate+desc"
-        page = b.get(f"{API}/bill/{congress}/{typ}?limit=250&offset={offset}&sort={order}")
+        page = b.get(f"{API}/bill/{congress}/{typ}?limit={PAGE}&offset={offset}&sort={order}")
         if page is None:
             break                      # slow or failing: try again next run from the same page
         rows = page.get("bills") or []
@@ -174,13 +176,39 @@ def list_bills(con, b: Budget, congress: int, typ: str) -> int:
                         (bid, congress, typ, str(r.get("number")), (r.get("title") or "").strip(), r.get("introducedDate"),
                          la.get("actionDate"), la.get("text"), stage_of(la.get("text"))))
             n += 1
-        last = len(rows) < 250
+        last = len(rows) < PAGE
         if full:
-            con.execute("INSERT OR REPLACE INTO bill_lists VALUES (?,?,?)", (congress, typ, -1 if last else offset + 250))
+            con.execute("INSERT OR REPLACE INTO bill_lists VALUES (?,?,?)", (congress, typ, -1 if last else offset + PAGE))
         con.commit()
         if last or (not full and changed == 0):
             break
-        offset += 250
+        offset += PAGE
+    return n
+
+
+def list_laws(con, b: Budget, congress: int) -> int:
+    """Enacted bills first: a short list, so laws get their details even when the long listings are slow."""
+    n, offset = 0, 0
+    while not b.out():
+        page = b.get(f"{API}/law/{congress}?limit={PAGE}&offset={offset}")
+        if page is None:
+            break
+        rows = page.get("bills") or []
+        for r in rows:
+            typ = (r.get("type") or "").lower()
+            if typ not in TYPES:
+                continue
+            la = r.get("latestAction") or {}
+            con.execute("""INSERT INTO bills (id, congress, type, number, title, latest_date, latest_text, stage)
+                           VALUES (?,?,?,?,?,?,?,3)
+                           ON CONFLICT(id) DO UPDATE SET latest_date=excluded.latest_date, latest_text=excluded.latest_text, stage=3""",
+                        (f"{congress}-{typ}-{r.get('number')}", congress, typ, str(r.get("number")),
+                         (r.get("title") or "").strip(), la.get("actionDate"), la.get("text")))
+            n += 1
+        con.commit()
+        if len(rows) < PAGE:
+            break
+        offset += PAGE
     return n
 
 
@@ -224,6 +252,8 @@ def collect(congresses, budget: int, minutes: float = 40) -> None:
         return
     con = connect()
     b = Budget(budget, minutes)
+    for c in congresses:
+        print(f"  {c} laws: {list_laws(con, b, c)}", flush=True)
     for c in congresses:
         for typ in TYPES:
             n = list_bills(con, b, c, typ)
