@@ -12,9 +12,10 @@ then stores the dates of the steps markets can react to:
 Each bill also gets its policy area, CRS subject terms and latest summary,
 which policy.py uses to tag industries and direction.
 
-Needs CONGRESS_API_KEY (free, api.data.gov). Congress.gov allows 5,000
-requests an hour; each run spends at most --budget requests, newest and most
-advanced bills first, and picks up where the last run stopped.
+Data comes from GovInfo's bulk Bill Status XML (one zip per congress and
+bill type the first time, then only the files that changed). No key needed.
+The Congress.gov API code below is kept as a fallback: from cloud servers it
+was taking minutes per request.
 
 Usage: python bills.py [--congresses 117 118 119] [--budget 2400]
 """
@@ -246,36 +247,151 @@ def fetch_detail(con, b: Budget, bid: str) -> bool:
     return True
 
 
+# ---------------------------------------------------------------- GovInfo bulk Bill Status (fast, static files)
+
+GOVINFO = "https://www.govinfo.gov/bulkdata"
+
+
+def _g(url: str, timeout: int = 120) -> bytes | None:
+    for attempt in range(3):
+        try:
+            with urlopen(Request(url, headers={"User-Agent": "InsiderAlert/1.0", "Accept": "*/*"}), timeout=timeout) as r:
+                return r.read()
+        except HTTPError as e:
+            if e.code == 404:
+                return None
+            time.sleep(5 * 2 ** attempt)
+        except (URLError, ConnectionError, TimeoutError, OSError, http.client.HTTPException):
+            time.sleep(5 * 2 ** attempt)
+    print(f"  {url[len(GOVINFO):][:80]}: failed")
+    return None
+
+
+def _text(el, path):
+    x = el.find(path)
+    return (x.text or "").strip() if x is not None and x.text else ""
+
+
+def parse_status(xml: bytes) -> dict | None:
+    """One BILLSTATUS XML file -> bill fields, dated steps, subjects and latest summary."""
+    import xml.etree.ElementTree as ET
+    try:
+        root = ET.fromstring(xml)
+    except ET.ParseError:
+        return None
+    bill = root.find("bill")
+    if bill is None:
+        return None
+    num = _text(bill, "number") or _text(bill, "billNumber")
+    typ = (_text(bill, "type") or _text(bill, "billType")).lower()
+    congress = _text(bill, "congress")
+    if not (num and typ and congress):
+        return None
+    acts = []
+    for it in bill.findall("actions/item"):
+        acts.append({"actionDate": _text(it, "actionDate"), "text": _text(it, "text"), "type": _text(it, "type")})
+    steps = {}
+    for a in acts:
+        st, day = step_of(a), a["actionDate"]
+        if st and day and (st not in steps or day < steps[st]):
+            steps[st] = day
+    la = bill.find("latestAction")
+    latest_date, latest_text = (_text(la, "actionDate"), _text(la, "text")) if la is not None else ("", "")
+    if not latest_date and acts:
+        latest_date, latest_text = max((a["actionDate"], a["text"]) for a in acts)
+    subjects = [_text(i, "name") for i in bill.findall("subjects/legislativeSubjects/item")] or \
+               [_text(i, "name") for i in bill.findall("subjects/billSubjects/legislativeSubjects/item")]
+    area = _text(bill, "policyArea/name") or _text(bill, "subjects/billSubjects/policyArea/name")
+    sums = bill.findall("summaries/summary") or bill.findall("summaries/billSummaries/item")
+    summary = ""
+    if sums:
+        last = max(sums, key=lambda x: _text(x, "updateDate") or _text(x, "actionDate"))
+        summary = _strip(_text(last, "text") or _text(last, "cdata/summary"))
+    stage = max([stage_of(latest_text)] + [{"Reported": 1, "Passed House": 2, "Passed Senate": 2, "Law": 3}.get(k, 0) for k in steps])
+    if "Vetoed" in steps and "Law" not in steps:
+        stage = -1
+    return {"id": f"{congress}-{typ}-{num}", "congress": int(congress), "type": typ, "number": num,
+            "title": _text(bill, "title"), "introduced": _text(bill, "introducedDate"), "latest_date": latest_date,
+            "latest_text": latest_text, "stage": stage, "area": area, "subjects": [x for x in subjects if x],
+            "summary": summary, "steps": steps}
+
+
+def store_status(con, b: dict) -> None:
+    advanced = b["stage"] != 0
+    con.execute("""INSERT OR REPLACE INTO bills (id, congress, type, number, title, introduced, latest_date, latest_text, stage,
+                   policy_area, subjects, summary, detail_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)""",
+                (b["id"], b["congress"], b["type"], b["number"], b["title"], b["introduced"], b["latest_date"], b["latest_text"],
+                 b["stage"], b["area"], json.dumps(b["subjects"][:300]) if advanced else "[]",
+                 b["summary"][:4000] if advanced else "", b["latest_date"]))
+    con.execute("DELETE FROM bill_events WHERE bill = ?", (b["id"],))
+    for st, day in b["steps"].items():
+        con.execute("INSERT OR REPLACE INTO bill_events VALUES (?,?,?)", (b["id"], day, st))
+
+
+def collect_govinfo(con, congress: int, typ: str, deadline: float) -> tuple[int, int]:
+    """First time: the whole zip for this congress and bill type. After that: only files changed since."""
+    con.execute("CREATE TABLE IF NOT EXISTS bill_files (name TEXT PRIMARY KEY, modified TEXT)")
+    have = dict(con.execute("SELECT name, modified FROM bill_files WHERE name LIKE ?", (f"BILLSTATUS-{congress}{typ}%",)))
+    if not have:
+        raw = _g(f"{GOVINFO}/BILLSTATUS/{congress}/{typ}/BILLSTATUS-{congress}-{typ}.zip", timeout=600)
+        if not raw:
+            return 0, 0
+        import io
+        import zipfile
+        n = 0
+        with zipfile.ZipFile(io.BytesIO(raw)) as z:
+            for name in z.namelist():
+                if not name.endswith(".xml"):
+                    continue
+                b = parse_status(z.read(name))
+                if b:
+                    store_status(con, b)
+                    n += 1
+                con.execute("INSERT OR REPLACE INTO bill_files VALUES (?,?)", (os.path.basename(name), ""))
+        con.commit()
+        return n, 0
+    listing = _g(f"{GOVINFO}/json/BILLSTATUS/{congress}/{typ}")
+    if not listing:
+        return 0, 0
+    files = json.loads(listing).get("files") or []
+    todo = []
+    for f in files:
+        name = f.get("justFileName") or os.path.basename(f.get("link") or "")
+        mod = f.get("formattedLastModifiedTime") or f.get("lastModified") or ""
+        if name.endswith(".xml") and have.get(name) != mod:
+            todo.append((name, mod, f.get("link") or f"{GOVINFO}/BILLSTATUS/{congress}/{typ}/{name}"))
+    n = 0
+    for name, mod, link in todo:
+        if time.time() > deadline:
+            break
+        raw = _g(link)
+        if raw:
+            b = parse_status(raw)
+            if b:
+                store_status(con, b)
+                n += 1
+            con.execute("INSERT OR REPLACE INTO bill_files VALUES (?,?)", (name, mod))
+        if n % 200 == 0:
+            con.commit()
+    con.commit()
+    return n, len(todo) - n
+
+
 def collect(congresses, budget: int, minutes: float = 40) -> None:
-    if not KEY:
-        print("CONGRESS_API_KEY not set: skipping bills")
-        return
+    """Bill status from GovInfo's bulk files (fast). Congress.gov's API is only a fallback: from cloud
+    servers it can take minutes per request."""
     con = connect()
-    b = Budget(budget, minutes)
-    for c in congresses:
-        print(f"  {c} laws: {list_laws(con, b, c)}", flush=True)
+    deadline = time.time() + 60 * minutes
     for c in congresses:
         for typ in TYPES:
-            n = list_bills(con, b, c, typ)
-            print(f"  {c} {typ}: {n} new or changed bills ({b.left} requests left)", flush=True)
-    todo = [r[0] for r in con.execute(
-        """SELECT id FROM bills WHERE stage != 0 AND (detail_at IS NULL OR detail_at != latest_date)
-           ORDER BY ABS(stage) DESC, latest_date DESC""")]
-    done = fails = 0
-    for bid in todo:
-        if b.left < 4 or b.out():
-            break
-        if fetch_detail(con, b, bid):
-            done += 1
-            fails = 0
-        else:
-            fails += 1                 # skip it this run; it stays on the list
-            if fails >= 8:
-                print("  Congress.gov keeps failing: stopping until the next run")
+            if time.time() > deadline:
                 break
-    left = len(todo) - done
-    print(f"Bills: details for {done} advanced bills; {left} still to fetch"
-          f"{' (next run continues)' if left else ''}")
+            got, left = collect_govinfo(con, c, typ, deadline)
+            print(f"  {c} {typ}: {got} bills read from GovInfo" + (f", {left} changed files left for next run" if left else ""),
+                  flush=True)
+    adv = con.execute("SELECT COUNT(*) FROM bills WHERE stage != 0").fetchone()[0]
+    ev = con.execute("SELECT step, COUNT(*) FROM bill_events GROUP BY step").fetchall()
+    print(f"Bills: {adv} advanced bills; steps: " + ", ".join(f"{s} {n}" for s, n in ev))
 
 
 def events(con) -> list[dict]:
