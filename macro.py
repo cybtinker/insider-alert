@@ -98,7 +98,7 @@ SERIES = {
     "DCOILWTICO": ("WTI crude oil", "d", 0),
     "DCOILBRENTEU": ("Brent crude oil", "d", 0),
     "VIXCLS": ("VIX volatility index", "d", 0),
-    "BAMLH0A0HYM2": ("High-yield credit spread", "d", 0),
+    "BAA10Y": ("Corporate credit spread (Baa minus 10-year)", "d", 0),
     "DTWEXBGS": ("Broad dollar index", "d", 0),
     "GASREGW": ("Retail gasoline, regular", "w", 1),
     "ICSA": ("Initial jobless claims", "w", 5),
@@ -109,6 +109,14 @@ SERIES = {
     "CPIUFDSL": ("CPI food", "m", 13),
     "CPIENGSL": ("CPI energy", "m", 13),
     "PPIFIS": ("PPI final demand", "m", 14),
+    "CUSR0000SACL1E": ("CPI core goods (goods less food and energy)", "m", 13),
+    "INDPRO": ("Industrial production", "m", 16),
+    "TCU": ("Capacity utilization", "m", 16),
+    "IR": ("Import prices, all", "m", 15),
+    "IREXFUELS": ("Import prices excluding fuels", "m", 15),
+    "PPCDFSA066MSFRBPHI": ("Philadelphia Fed factories: prices paid", "m", 0),
+    "PPIIDC": ("PPI industrial commodities", "m", 14),
+    "TSIFRGHT": ("Freight transportation index", "m", 45),
     "PAYEMS": ("Nonfarm payrolls", "m", 7),
     "UNRATE": ("Unemployment rate", "m", 7),
 }
@@ -277,6 +285,18 @@ def collect_fomc(con) -> int:
             note = "unscheduled" if "unscheduled" in days.lower() else ("projections" if "*" in days else "")
             con.execute("INSERT OR REPLACE INTO macro_events VALUES (?,?,?)", (d.isoformat(), "FOMC", note))
             n += 1
+    # Older decisions: every FOMC statement's link carries its date.
+    years = [int(r[0][:4]) for r in con.execute("SELECT MIN(day) FROM macro_events WHERE kind = 'FOMC'") if r[0]]
+    for y in range(START.year, (years[0] if years else dt.date.today().year - 5)):
+        raw = get(f"https://www.federalreserve.gov/monetarypolicy/fomchistorical{y}.htm", retries=2)
+        if not raw:
+            continue
+        page = raw.decode("utf-8", "replace")
+        for d in set(re.findall(r"monetary(\d{8})a\d?\.htm", page)) | set(re.findall(r"press/monetary/\d{4}/(\d{8})/", page)):
+            if d[:4] == str(y):
+                con.execute("INSERT OR IGNORE INTO macro_events VALUES (?,?,?)", (f"{d[:4]}-{d[4:6]}-{d[6:]}", "FOMC", "statement"))
+                n += 1
+        time.sleep(0.5)
     con.commit()
     return n
 
@@ -510,7 +530,12 @@ def nowcast(P: Panel) -> dict | None:
         rows[nm] = x
 
     out = {}
-    for target, series, use in (("headline", cpi, feats), ("core", core, ["core_3m", "shelter_1m", "used_cars_1m", "ppi_1m", "gasoline"])):
+    # Market rents 9 months back (Zillow, from 2016): CPI shelter follows them with a lag.
+    for m, x in rows.items():
+        zm, zp = zori.get(_prev(m, 9)), zori.get(_prev(m, 21))
+        x["rents_9m_ago"] = 100 * (zm / zp - 1) / 12 if zm and zp else None
+    for target, series, use in (("headline", cpi, feats + ["rents_9m_ago"]),
+                                ("core", core, ["core_3m", "shelter_1m", "used_cars_1m", "ppi_1m", "gasoline", "rents_9m_ago"])):
         hist = []
         for m in sorted(rows):
             # PPI final demand starts late 2009; the model uses it only where present via a has-flag-free fit from 2010.
@@ -534,8 +559,86 @@ def nowcast(P: Panel) -> dict | None:
         if len(xs) >= 24:
             lead.append({"lag": lag, "n": len(xs), "corr": round(float(np.corrcoef(xs, ys)[0, 1]), 2)})
     out["shelter_lead"] = lead
+    out["goods_leads"] = goods_leads(P, mm)
     out["pending"] = pending
     return out
+
+
+GOODS_CANDIDATES = {
+    # key: (label, series, transform) - "mm" = month-over-month %, "lvl" = level, "d" = change in level
+    "imports_xfuel": ("Import prices excluding fuels", "IREXFUELS", "mm"),
+    "imports": ("Import prices, all", "IR", "mm"),
+    "ppi_ind": ("PPI industrial commodities", "PPIIDC", "mm"),
+    "philly_paid": ("Philadelphia Fed factories: prices paid", "PPCDFSA066MSFRBPHI", "lvl"),
+    "indpro": ("Industrial production", "INDPRO", "mm"),
+    "tcu": ("Capacity utilization", "TCU", "d"),
+    "freight": ("Freight transportation index", "TSIFRGHT", "mm"),
+    "dollar": ("Dollar (monthly average)", "DTWEXBGS", "avg_mm"),
+    "used_cars": ("CPI used cars", "CUSR0000SETA02", "mm"),
+}
+
+
+def goods_leads(P: Panel, mm) -> list[dict]:
+    """Do manufacturing, production and import figures lead CPI core goods (month-over-month)?
+    Correlation at 1-6 month leads, and whether adding the figure (lagged 1-2 months, so it was
+    public in time) to a goods nowcast that uses goods' own last 3 months lowers the out-of-sample error."""
+    goods = P.monthly("CUSR0000SACL1E")
+    if len(goods) < 60:
+        return []
+    months = sorted(goods)
+    tgt = {m: mm(goods, m) for m in months}
+    out = []
+    for key, (label, sid, tf) in GOODS_CANDIDATES.items():
+        if tf == "avg_mm":
+            avg = _mavg(P, sid)
+            val = {m: 100 * (avg[m] / avg[_prev(m)] - 1) for m in avg if avg.get(_prev(m))}
+        else:
+            ser = P.monthly(sid)
+            if not ser:
+                continue
+            if tf == "mm":
+                val = {m: mm(ser, m) for m in ser}
+            elif tf == "lvl":
+                val = {m: v[0] for m, v in ser.items()}
+            else:
+                val = {m: ser[m][0] - ser[_prev(m)][0] for m in ser if _prev(m) in ser}
+        val = {m: v for m, v in val.items() if v is not None}
+        if len(val) < 48:
+            continue
+        cors = {}
+        for lag in (1, 2, 3, 6):
+            pairs = [(val[_prev(m, lag)], tgt[m]) for m in months if tgt.get(m) is not None and _prev(m, lag) in val]
+            if len(pairs) >= 36:
+                a = np.array(pairs)
+                cors[lag] = round(float(np.corrcoef(a[:, 0], a[:, 1])[0, 1]), 2)
+        # Walk-forward: goods' own last 3 months vs that plus this figure 1 and 2 months back.
+        rows = []
+        for m in months:
+            y = tgt.get(m)
+            own = [tgt.get(_prev(m, k)) for k in (1, 2, 3)]
+            f1, f2 = val.get(_prev(m, 1)), val.get(_prev(m, 2))
+            if y is None or None in own or f1 is None or f2 is None:
+                continue
+            rows.append((m, y, sum(own) / 3, f1, f2))
+        e0, e1 = [], []
+        for i in range(48, len(rows)):
+            tr = rows[max(0, i - 180):i]
+            Y = np.array([r[1] for r in tr])
+            for cols, errs in (((2,), e0), ((2, 3, 4), e1)):
+                X = np.array([[1.0] + [r[c] for c in cols] for r in tr])
+                lam = 0.5 * np.eye(X.shape[1])
+                lam[0, 0] = 0
+                b = np.linalg.solve(X.T @ X + lam, X.T @ Y)
+                errs.append(rows[i][1] - float(np.array([1.0] + [rows[i][c] for c in cols]) @ b))
+        if len(e0) < 24:
+            continue
+        r0, r1 = math.sqrt(np.mean(np.square(e0))), math.sqrt(np.mean(np.square(e1)))
+        # Is the gain more than luck? Paired test on squared errors (Diebold-Mariano style).
+        dlt = np.square(e0) - np.square(e1)
+        tstat = float(dlt.mean() / (dlt.std(ddof=1) / math.sqrt(len(dlt)))) if dlt.std() > 0 else 0.0
+        out.append({"k": key, "label": label, "from": rows[0][0], "n": len(e0), "corr": cors,
+                    "rmse_base": round(r0, 3), "rmse_with": round(r1, 3), "gain": round(1 - r1 / r0, 3), "t": round(tstat, 1)})
+    return sorted(out, key=lambda r: -r["gain"])
 
 
 def _walk_forward(hist, use, series, P):
@@ -544,16 +647,17 @@ def _walk_forward(hist, use, series, P):
     for i, (m, y, x) in enumerate(hist):
         if m < "2003-01":
             continue
-        # Train on months that were already released before this one (y known), with every feature present.
-        tr = [(xx, yy) for mm_, yy, xx in hist[:i] if yy is not None and all(xx.get(k) is not None for k in names) and mm_ >= "1999-06"]
-        feat_ok = all(x.get(k) is not None for k in names)
-        cols = names
-        if not feat_ok or len(tr) < 48:
-            # Fall back to the features this month has.
-            cols = [k for k in names if x.get(k) is not None]
-            tr = [(xx, yy) for mm_, yy, xx in hist[:i] if yy is not None and all(xx.get(k) is not None for k in cols)]
-            if len(tr) < 48 or not cols:
-                continue
+        # Train on months released before this one, using the features this month has; drop the
+        # sparsest feature (e.g. rents before 2016) until there are 4+ years of training months.
+        past = [(xx, yy) for mm_, yy, xx in hist[:i] if yy is not None]
+        cols = [k for k in names if x.get(k) is not None]
+        while cols:
+            tr = [(xx, yy) for xx, yy in past if all(xx.get(k) is not None for k in cols)]
+            if len(tr) >= 48:
+                break
+            cols.remove(min(cols, key=lambda k: sum(1 for xx, _ in past if xx.get(k) is not None)))
+        if not cols:
+            continue
         tr = tr[-180:]          # last 15 years: weights drift (shelter, energy shares)
         X = np.array([[1.0] + [xx[k] for k in cols] for xx, _ in tr])
         Y = np.array([yy for _, yy in tr])
@@ -584,7 +688,8 @@ def _walk_forward(hist, use, series, P):
         prev_y = y if y is not None else prev_y
     rmse = lambda e: round(math.sqrt(sum(v * v for v in e) / len(e)), 3) if e else None
     recent_e = [r["surprise"] for r in hist_out if r.get("surprise") is not None][-60:]
-    last_m = hist_out[-1]["m"]
+    pend = [r["m"] for r in hist_out if r["actual"] is None]
+    last_m = pend[0] if pend else hist_out[-1]["m"]
     return {"hist": hist_out[-240:], "rmse": rmse(errs), "rmse_naive": rmse(naive), "rmse_5y": rmse(recent_e),
             "n": len(errs), "latest": {"m": last_m, **{k: v for k, v in zip(("nowcast", "contrib", "coef"), pred[last_m])}}}
 
@@ -609,7 +714,7 @@ FEATURES = {
     "gas_r4w": ("Retail gasoline, 4-week change", "Oil", "%"),
     "vix": ("VIX", "Risk", "pts"),
     "vix_d5": ("VIX, 5-day change", "Risk", "pts"),
-    "hy_d20": ("High-yield credit spread, 20-day change", "Risk", "bp"),
+    "hy_d20": ("Corporate credit spread, 20-day change", "Risk", "bp"),
     "usd_r20": ("Dollar, 20-day change", "Risk", "%"),
     "claims_4w": ("Jobless claims, 4-week avg vs prior 4 weeks", "Jobs", "%"),
     "cpi_nowcast": ("CPI nowcast for the next report (m/m)", "Inflation", "%"),
@@ -684,7 +789,7 @@ def back(x: np.ndarray, h: int) -> np.ndarray:
 
 def features(P: Panel, M: dict, nc: dict | None) -> dict[str, np.ndarray]:
     y2, y10, y3m, ff = P.asof("DGS2"), P.asof("DGS10"), P.asof("DGS3MO"), P.asof("DFF")
-    wti, gas, vix, hy, usd = P.asof("DCOILWTICO"), P.asof("GASREGW"), P.asof("VIXCLS"), P.asof("BAMLH0A0HYM2"), P.asof("DTWEXBGS")
+    wti, gas, vix, hy, usd = P.asof("DCOILWTICO"), P.asof("GASREGW"), P.asof("VIXCLS"), P.asof("BAA10Y"), P.asof("DTWEXBGS")
     real, be, claims = P.asof("DFII10"), P.asof("T10YIE"), P.asof("ICSA")
     F = {
         "y2": y2, "y2_d5": 100 * change(y2, 5), "y2_d20": 100 * change(y2, 20), "y2_d60": 100 * change(y2, 60),
@@ -821,7 +926,7 @@ def lead_tests(P: Panel, F: dict, M: dict, shifts: int = 200, seed: int = 2026) 
                     continue
                 null = _corr_masked(S, y)
                 null = null[~np.isnan(null)]
-                p = (1 + np.sum(np.abs(null) >= abs(ic))) / (1 + len(null))
+                p = _p_from_null(ic, null)
                 e = _corr_masked(zr[None, :third], y[:third])[0]
                 l = _corr_masked(zr[None, third:], y[third:])[0]
                 dn, up, ok = big[(t, h)]
@@ -843,7 +948,10 @@ def lead_tests(P: Panel, F: dict, M: dict, shifts: int = 200, seed: int = 2026) 
                         mm = (row >= 1.65 if side == "hi" else row <= -1.65) & ok
                         if mm.sum() >= 20:
                             nulls.append(float(sd[mm].mean()))
-                    tail[side]["p"] = round((1 + sum(1 for v in nulls if v >= wd)) / (1 + len(nulls)), 3)
+                    # Extreme days come in clusters, so count independent episodes, not days: a binomial
+                    # on episodes with the placebo's own big-move rate (at least the 5% chance level).
+                    p0 = max(0.05, float(np.mean(nulls))) if nulls else 0.05
+                    tail[side]["p"] = round(_binom_sf(round(wd * eps), eps, p0), 5)
                 tests.append({"sig": k, "fund": t, "h": h, "ic": round(float(ic), 4), "p": round(float(p), 4),
                               "early": None if np.isnan(e) else round(float(e), 4),
                               "late": None if np.isnan(l) else round(float(l), 4), "tail": tail})
@@ -866,6 +974,26 @@ def lead_tests(P: Panel, F: dict, M: dict, shifts: int = 200, seed: int = 2026) 
                "tail_pass": sum(1 for x in tests for v in x["tail"].values() if v.get("q", 1) < 0.10),
                "tail_tests": len(tp), "shifts": shifts}
     return {"tests": tests, "summary": summary}
+
+
+def _p_from_null(x: float, null: np.ndarray, two_sided: bool = True) -> float:
+    """p-value from the spread of the time-shifted copies. The shifts keep each series' own
+    autocorrelation (overlapping windows, slow-moving signals), so their spread is an honest
+    standard error; a normal tail gives p-values finer than 1 / number of shifts."""
+    if len(null) < 20:
+        return 1.0
+    sd = float(np.std(null))
+    if sd <= 0:
+        return 1.0
+    z = (x - float(np.mean(null))) / sd
+    return math.erfc(abs(z) / math.sqrt(2)) if two_sided else 0.5 * math.erfc(z / math.sqrt(2))
+
+
+def _binom_sf(k: int, n: int, p: float) -> float:
+    """P(X >= k) for X ~ Binomial(n, p)."""
+    if k <= 0:
+        return 1.0
+    return float(min(1.0, sum(math.comb(n, i) * p ** i * (1 - p) ** (n - i) for i in range(k, n + 1))))
 
 
 def _episodes(mask: np.ndarray, gap: int) -> int:
@@ -898,7 +1026,7 @@ def _driver_changes(P: Panel, k: int = 5) -> dict[str, np.ndarray]:
     return {"y2": 100 * change(P.asof("DGS2"), k), "curve": 100 * change(P.asof("DGS10") - P.asof("DGS2"), k),
             "real10": 100 * change(P.asof("DFII10"), k), "be10": 100 * change(P.asof("T10YIE"), k),
             "wti": 100 * logret(P.asof("DCOILWTICO"), k), "vix": change(P.asof("VIXCLS"), k),
-            "hy": 100 * change(P.asof("BAMLH0A0HYM2"), k), "usd": 100 * logret(P.asof("DTWEXBGS"), k)}
+            "hy": 100 * change(P.asof("BAA10Y"), k), "usd": 100 * logret(P.asof("DTWEXBGS"), k)}
 
 
 def sensitivities(P: Panel, M: dict, a: int, b: int, D: dict | None = None) -> dict:

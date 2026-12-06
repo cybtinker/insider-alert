@@ -851,6 +851,14 @@ def main():
         print(f"Returns: {len(perf['investors'])} investors, {perf['tickersPriced']} tickers priced, as of {perf['asOf']}")
     with open(os.path.join(site, "names.json"), "w", encoding="utf-8") as f:
         json.dump(name_index(trades, holders), f, separators=(",", ":"))
+    try:
+        import macro
+        mac = macro.build(con, site)
+        if mac:
+            print(f"Macro: {mac['lead']['summary']['tests']} lead tests, {mac['lead']['summary']['held']} held up, "
+                  f"{mac['edges']} graph edges")
+    except Exception as e:  # the Macro tab is extra: never let it stop the report
+        print(f"Macro skipped: {e}")
     for d, payload in by_day.items():
         with open(os.path.join(site, "days", f"{d}.json"), "w", encoding="utf-8") as f:
             json.dump(payload, f, separators=(",", ":"))
