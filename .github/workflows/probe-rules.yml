@@ -18,7 +18,7 @@ jobs:
           path: insider.db
           key: probe-db-none
           restore-keys: probe-db-
-      - run: pip install --quiet numpy && PYTHONPATH=. python probe/examples.py
+      - run: pip install --quiet numpy && mkdir -p probe-out && PYTHONPATH=. python probe/examples.py && PYTHONPATH=. python probe/dump.py
         env:
           INSIDER_DB: ${{ github.workspace }}/insider.db
   probe:
