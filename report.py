@@ -808,6 +808,12 @@ def main():
     except Exception as e:  # the Rules tab is extra: never let it stop the report
         print(f"Rules study skipped: {e}")
         rule_study = None
+    try:
+        import performance
+        perf = performance.build(con)
+    except Exception as e:  # the Returns tab is extra: never let it stop the report
+        print(f"Returns skipped: {e}")
+        perf = None
     preview = {"days": pdays, "generated": generated, "byDay": {d: by_day[d] for d in pdays},
                "names": name_index([t for t in trades if t["filed"] in pdays], [h for h in holders if h["filed"] in pdays]),
                "congress": congress, "executive": executive, "signals": signals, "network": network, "rules": rule_study}
@@ -837,6 +843,12 @@ def main():
     if rule_study:
         with open(os.path.join(site, "rules.json"), "w", encoding="utf-8") as f:
             json.dump({**rule_study, "generated": generated}, f, separators=(",", ":"))
+    if perf:
+        with open(os.path.join(site, "perf-holdings.json"), "w", encoding="utf-8") as f:
+            json.dump(perf.pop("holdings"), f, separators=(",", ":"))
+        with open(os.path.join(site, "perf.json"), "w", encoding="utf-8") as f:
+            json.dump({**perf, "generated": generated}, f, separators=(",", ":"))
+        print(f"Returns: {len(perf['investors'])} investors, {perf['tickersPriced']} tickers priced, as of {perf['asOf']}")
     with open(os.path.join(site, "names.json"), "w", encoding="utf-8") as f:
         json.dump(name_index(trades, holders), f, separators=(",", ":"))
     for d, payload in by_day.items():
