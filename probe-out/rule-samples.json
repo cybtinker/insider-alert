@@ -1,0 +1,3090 @@
+[
+ {
+  "title": "2020 Annual Updates to List of Bioengineered Foods",
+  "abstract": "The Agricultural Marketing Service (AMS) of the United States Department of Agriculture (USDA) is soliciting comments and feedback on an update to the List of Bioengineered Foods (List) as it pertains to the National Bioengineered Food Disclosure Standard (the Standard or NBFDS).",
+  "prio": "Other Significant",
+  "dir": "Restrictive",
+  "conf": "Medium",
+  "cues": {
+   "s": [],
+   "r": [
+    "disclos",
+    "standard"
+   ]
+  },
+  "t": [
+   [
+    "agri",
+    "Restrictive"
+   ],
+   [
+    "food",
+    "Restrictive"
+   ]
+  ]
+ },
+ {
+  "title": "Bar to Appointment of Persons Who Fail To Register Under Selective Service Law",
+  "abstract": "The Office of Personnel Management (OPM) withdraws a proposed rule published on February 7, 2024. The notice of proposed rulemaking proposed to revise the procedures for determining whether an individual's failure to register with the Selective Service System (SSS) was knowing and willful.",
+  "prio": "Other Significant",
+  "dir": "Stimulus",
+  "conf": "Medium",
+  "cues": {
+   "s": [
+    "withdraw"
+   ],
+   "r": []
+  },
+  "t": []
+ },
+ {
+  "title": "Safety Program for Surface Mobile Equipment",
+  "abstract": "In response to a public request, the Mine Safety and Health Administration (MSHA) is reopening the rulemaking record for public comments and holding a virtual public hearing on the Agency's proposed rule addressing Safety Program for Surface Mobile Equipment.",
+  "prio": "Other Significant",
+  "dir": "Stimulus",
+  "conf": "Medium",
+  "cues": {
+   "s": [
+    "opening"
+   ],
+   "r": []
+  },
+  "t": [
+   [
+    "coal",
+    "Stimulus"
+   ]
+  ]
+ },
+ {
+  "title": "Registered Offering Reform",
+  "abstract": "The Securities and Exchange Commission (\"Commission\") is proposing amendments that are intended to facilitate capital formation in the public securities markets. Specifically, the proposed amendments would make Form S-3 and the ability to conduct shelf offerings available to significantly more issue",
+  "prio": "Economically Significant",
+  "dir": "Stimulus",
+  "conf": "Medium",
+  "cues": {
+   "s": [
+    "expand",
+    "investment",
+    "moderniz"
+   ],
+   "r": [
+    "require"
+   ]
+  },
+  "t": [
+   [
+    "brokers",
+    "Stimulus"
+   ],
+   [
+    "oilgas",
+    "Stimulus"
+   ],
+   [
+    "banks",
+    "Stimulus"
+   ],
+   [
+    "insurance",
+    "Stimulus"
+   ]
+  ]
+ },
+ {
+  "title": "Emergent Suicide Care",
+  "abstract": "",
+  "prio": "Other Significant",
+  "dir": "Unclear",
+  "conf": "Low",
+  "cues": {
+   "s": [],
+   "r": []
+  },
+  "t": []
+ },
+ {
+  "title": "Weighted Selection Process for Registrants and Petitioners Seeking To File Cap-Subject H-1B Petitions",
+  "abstract": "The U.S. Department of Homeland Security (DHS) proposes to amend its regulations governing the process by which U.S. Citizenship and Immigration Services (USCIS) selects H-1B registrations for unique beneficiaries for filing of H-1B cap-subject petitions (or H-1B petitions for any year in which the ",
+  "prio": "Economically Significant",
+  "dir": "Restrictive",
+  "conf": "High",
+  "cues": {
+   "s": [],
+   "r": [
+    "cap",
+    "require",
+    "suspend"
+   ]
+  },
+  "t": [
+   [
+    "brokers",
+    "Restrictive"
+   ]
+  ]
+ },
+ {
+  "title": "General Services Administration Acquisition Regulation; Reduction of Single-Use Plastic Packaging; Correction",
+  "abstract": "GSA is issuing a correction to GSAR Case 2022-G517, \"Reduction of Single-use Plastic Packaging,\" which published in the Federal Register on June 6, 2024. This correction makes an update to the definition \"Packaging\".",
+  "prio": "Other Significant",
+  "dir": "Unclear",
+  "conf": "Low",
+  "cues": {
+   "s": [],
+   "r": []
+  },
+  "t": [
+   [
+    "defense",
+    "Unclear"
+   ]
+  ]
+ },
+ {
+  "title": "Employee Indemnification Regulations",
+  "abstract": "The Corporation for National and Community Service (operating as AmeriCorps), is finalizing regulations to indemnify AmeriCorps employees who, because of conduct taken within the scope of employment with AmeriCorps, have a verdict, judgment, monetary award, or personal damages claim issued against t",
+  "prio": "Other Significant",
+  "dir": "Stimulus",
+  "conf": "Medium",
+  "cues": {
+   "s": [
+    "approv"
+   ],
+   "r": []
+  },
+  "t": []
+ },
+ {
+  "title": "Patient Protection and Affordable Care Act, HHS Notice of Benefit and Payment Parameters for 2027; and Basic Health Program",
+  "abstract": "This final rule contains provisions to improve implementation of the Patient Protection and Affordable Care Act, including payment parameters and provisions related to the HHS-operated risk adjustment and risk adjustment data validation (HHS-RADV) programs, as well as 2027 user fee rates for issuers",
+  "prio": "Economically Significant",
+  "dir": "Mixed",
+  "conf": "Low",
+  "cues": {
+   "s": [
+    "exempt",
+    "expansion",
+    "flexib",
+    "tax cut"
+   ],
+   "r": [
+    "fee",
+    "penalt",
+    "prohibit",
+    "require",
+    "standards"
+   ]
+  },
+  "t": [
+   [
+    "brokers",
+    "Mixed"
+   ],
+   [
+    "providers",
+    "Mixed"
+   ]
+  ]
+ },
+ {
+  "title": "Rescission of Floodplain Management and Protection of Wetlands; Minimum Property Standards for Flood Hazard Exposure; Building to the Federal Flood Risk Management Standard",
+  "abstract": "This proposed rule would revise HUD's regulations governing floodplain management and the protection of wetlands in accordance with Executive Order 14148, entitled \"Initial Rescissions of Harmful Executive Orders and Actions.\" Executive Order 14148 revoked an earlier executive order that formed a ba",
+  "prio": "Other Significant",
+  "dir": "Stimulus",
+  "conf": "Medium",
+  "cues": {
+   "s": [
+    "exempt",
+    "flexib",
+    "rescission"
+   ],
+   "r": [
+    "revok",
+    "standards"
+   ]
+  },
+  "t": [
+   [
+    "mortgage",
+    "Stimulus"
+   ]
+  ]
+ },
+ {
+  "title": "Proposal of Special Measure Against ABLV Bank, AS as a Financial Institution of Primary Money Laundering Concern; Withdrawal",
+  "abstract": "This document withdraws FinCEN's finding that ABLV Bank AS (ABLV) is a financial institution of primary money laundering concern and the related notice of proposed rulemaking seeking to impose the fifth special measure regarding ABLV, pursuant to section 311 of the USA PATRIOT Act (section 311). Bec",
+  "prio": "Other Significant",
+  "dir": "Stimulus",
+  "conf": "High",
+  "cues": {
+   "s": [
+    "withdraw"
+   ],
+   "r": []
+  },
+  "t": [
+   [
+    "banks",
+    "Stimulus"
+   ]
+  ]
+ },
+ {
+  "title": "Sunset of the Pathways Presidential Management Fellows Program",
+  "abstract": "As directed by the Executive Order \"Commencing the Reduction of the Federal Bureaucracy\" issued February 19, 2025, the Office of Personnel Management (OPM) is rescinding the regulations on the Pathways Presidential Management Fellows Program and making conforming amendments.",
+  "prio": "Other Significant",
+  "dir": "Stimulus",
+  "conf": "High",
+  "cues": {
+   "s": [
+    "rescind"
+   ],
+   "r": []
+  },
+  "t": []
+ },
+ {
+  "title": "Nondisplacement of Qualified Workers Under Service Contracts; Rescission of Regulations",
+  "abstract": "On January 20, 2025, President Trump issued an Executive order rescinding certain Executive orders and actions, which revoked an Executive order concerning nondisplacement of qualified workers under Federal service contracts and directed the heads of each agency to take immediate steps to effectuate",
+  "prio": "Economically Significant",
+  "dir": "Stimulus",
+  "conf": "Medium",
+  "cues": {
+   "s": [
+    "rescind",
+    "rescission"
+   ],
+   "r": [
+    "revok"
+   ]
+  },
+  "t": []
+ },
+ {
+  "title": "Loan Policies and Operations",
+  "abstract": "The Farm Credit Administration (FCA, we, or our) is amending regulations governing young, beginning, and small farmers and ranchers (YBS). The final rule clarifies the responsibilities of funding banks in the review and approval of direct lender association YBS programs, strengthens funding bank int",
+  "prio": "Other Significant",
+  "dir": "Stimulus",
+  "conf": "Medium",
+  "cues": {
+   "s": [
+    "approv",
+    "credit",
+    "funding",
+    "loan"
+   ],
+   "r": [
+    "controls"
+   ]
+  },
+  "t": [
+   [
+    "agri",
+    "Stimulus"
+   ],
+   [
+    "banks",
+    "Stimulus"
+   ]
+  ]
+ },
+ {
+  "title": "Efficient Case and Docket Management in Immigration Proceedings",
+  "abstract": "On September 8, 2023, the Department of Justice (\"Department\") published a notice of proposed rulemaking (\"NPRM\") proposing to rescind an enjoined December 2020 rule (the \"AA96 Final Rule\") that imposed novel limits on the authority of immigration judges and the Board of Immigration Appeals (\"BIA\" o",
+  "prio": "Other Significant",
+  "dir": "Stimulus",
+  "conf": "Medium",
+  "cues": {
+   "s": [
+    "flexib",
+    "promot",
+    "rescind"
+   ],
+   "r": [
+    "limit"
+   ]
+  },
+  "t": []
+ },
+ {
+  "title": "Corporate Average Fuel Economy (CAFE) Preemption",
+  "abstract": "This document finalizes NHTSA's proposal to repeal in full \"The Safer Affordable Fuel-Efficient (SAFE) Vehicles Rule Part One: One National Program,\" published September 27, 2019 (SAFE I Rule), in which NHTSA codified regulatory text and made additional pronouncements regarding the preemption of sta",
+  "prio": "Other Significant",
+  "dir": "Mixed",
+  "conf": "Low",
+  "cues": {
+   "s": [
+    "repeal"
+   ],
+   "r": [
+    "standards"
+   ]
+  },
+  "t": [
+   [
+    "autos",
+    "Mixed"
+   ],
+   [
+    "cleanenergy",
+    "Mixed"
+   ]
+  ]
+ },
+ {
+  "title": "Small Business Investment Company (SBIC) Regulatory Amendments",
+  "abstract": "The U.S. Small Business Administration (\"SBA\" or \"Agency\") is correcting a final rule that appeared in the Federal Register on January 2, 2026. The document revised regulations for the Small Business Investment Company (\"SBIC\") program to modify or remove from the Code of Federal Regulations (\"CFR\")",
+  "prio": "Other Significant",
+  "dir": "Stimulus",
+  "conf": "Medium",
+  "cues": {
+   "s": [
+    "investment"
+   ],
+   "r": []
+  },
+  "t": [
+   [
+    "coal",
+    "Stimulus"
+   ]
+  ]
+ },
+ {
+  "title": "General Schedule Locality Pay Areas; Correction",
+  "abstract": "This document corrects the preamble to a final rule published in the Federal Register of December 5, 2022, regarding General Schedule Locality Pay Areas. This correction clarifies the effective date of the rule.",
+  "prio": "Other Significant",
+  "dir": "Unclear",
+  "conf": "Low",
+  "cues": {
+   "s": [],
+   "r": []
+  },
+  "t": []
+ },
+ {
+  "title": "Federal Management Regulation; Physical Security",
+  "abstract": "GSA is issuing a final rule amending the Federal Management Regulation (FMR) to clarify the responsibilities of agencies for maintaining physical security standards in and at federally owned and leased facilities and grounds under the jurisdiction, custody, or control of GSA, including those facilit",
+  "prio": "Other Significant",
+  "dir": "Restrictive",
+  "conf": "Medium",
+  "cues": {
+   "s": [],
+   "r": [
+    "control",
+    "standards"
+   ]
+  },
+  "t": []
+ },
+ {
+  "title": "Anti-Fraud System",
+  "abstract": "We previously published a notice of a modified system of records entitled Anti-Fraud (AF) System. Because this system contains some investigatory material compiled for law enforcement purposes, this rule exempts those records within this system of records from specific provisions of the Privacy Act.",
+  "prio": "Other Significant",
+  "dir": "Restrictive",
+  "conf": "Medium",
+  "cues": {
+   "s": [
+    "exempt"
+   ],
+   "r": [
+    "enforcement",
+    "investigat"
+   ]
+  },
+  "t": [
+   [
+    "software",
+    "Restrictive"
+   ]
+  ]
+ },
+ {
+  "title": "Migratory Bird Hunting; Proposed 2025-26 Frameworks for Migratory Bird Hunting Regulations",
+  "abstract": "The U.S. Fish and Wildlife Service (Service or we) is proposing to establish the frameworks from which States may select season dates, limits, and other options for the 2025-26 migratory game bird hunting season. We annually prescribe outside limits (which we call frameworks) within which States may",
+  "prio": "Economically Significant",
+  "dir": "Restrictive",
+  "conf": "Medium",
+  "cues": {
+   "s": [],
+   "r": [
+    "limit"
+   ]
+  },
+  "t": []
+ },
+ {
+  "title": "Revisions to Business Conduct and Swap Documentation Requirements for Swap Dealers and Major Swap Participants",
+  "abstract": "The Commodity Futures Trading Commission (\"CFTC\" or \"Commission\") is proposing amendments to certain of the Commission's business conduct and documentation requirements applicable to swap dealers and major swap participants. These amendments would provide exceptions to compliance with such requireme",
+  "prio": "Other Significant",
+  "dir": "Restrictive",
+  "conf": "Medium",
+  "cues": {
+   "s": [],
+   "r": [
+    "require"
+   ]
+  },
+  "t": [
+   [
+    "brokers",
+    "Restrictive"
+   ]
+  ]
+ },
+ {
+  "title": "Migratory Bird Hunting; Final 2025-26 Frameworks for Migratory Bird Hunting Regulations",
+  "abstract": "The U.S. Fish and Wildlife Service (Service or we) is establishing the final frameworks from which States may select season dates, limits, and other options for the 2025-26 migratory game bird hunting season. We annually prescribe limits (which we call frameworks) within which States may select hunt",
+  "prio": "Economically Significant",
+  "dir": "Restrictive",
+  "conf": "Medium",
+  "cues": {
+   "s": [],
+   "r": [
+    "limit"
+   ]
+  },
+  "t": []
+ },
+ {
+  "title": "Rescission of Implementing Legal Requirements Regarding the Equal Opportunity Clause's Religious Exemption Rule",
+  "abstract": "This action finalizes the proposal of the Office of Federal Contract Compliance Programs (OFCCP) to rescind the final rule titled \"Implementing Legal Requirements Regarding the Equal Opportunity Clause's Religious Exemption,\" which took effect on January 8, 2021. This rescission removes the regulati",
+  "prio": "Other Significant",
+  "dir": "Stimulus",
+  "conf": "High",
+  "cues": {
+   "s": [
+    "exempt",
+    "rescind",
+    "rescission"
+   ],
+   "r": [
+    "require"
+   ]
+  },
+  "t": []
+ },
+ {
+  "title": "Small Business Size Standards: Transportation and Warehousing; Information; Finance and Insurance; Real Estate and Rental and Leasing",
+  "abstract": "The U.S. Small Business Administration (SBA) is increasing its receipts-based small business size definitions (commonly referred to as \"size standards\") for North American Industry Classification System (NAICS) sectors related to Transportation and Warehousing, Information, Finance and Insurance, an",
+  "prio": "Other Significant",
+  "dir": "Restrictive",
+  "conf": "Medium",
+  "cues": {
+   "s": [],
+   "r": [
+    "standards"
+   ]
+  },
+  "t": [
+   [
+    "reits",
+    "Restrictive"
+   ]
+  ]
+ },
+ {
+  "title": "Past Performance Ratings for Small Business Joint Venture Members and Small Business First-Tier Subcontractors",
+  "abstract": "The Small Business Administration is proposing to amend its regulations to implement new provisions of the National Defense Authorization Act (NDAA) Fiscal Year 2021 (FY 2021). The proposed rule would provide new methods for small business government contractors to obtain past performance ratings to",
+  "prio": "Other Significant",
+  "dir": "Restrictive",
+  "conf": "Medium",
+  "cues": {
+   "s": [],
+   "r": [
+    "require"
+   ]
+  },
+  "t": [
+   [
+    "defense",
+    "Restrictive"
+   ]
+  ]
+ },
+ {
+  "title": "Implementation of HAVANA Act of 2021",
+  "abstract": "This rule implements the HAVANA Act of 2021 (the Act) for the Department of Commerce (Department). The Act provides the authority for the Secretary of Commerce and other agency heads to provide payments to certain individuals who have incurred qualifying injuries to the brain. The rule covers curren",
+  "prio": "Other Significant",
+  "dir": "Unclear",
+  "conf": "Low",
+  "cues": {
+   "s": [],
+   "r": []
+  },
+  "t": []
+ },
+ {
+  "title": "Medicare Program; Inpatient Rehabilitation Facility Prospective Payment System for Federal Fiscal Year 2023 and Updates to the IRF Quality Reporting Program",
+  "abstract": "This final rule updates the prospective payment rates for inpatient rehabilitation facilities (IRFs) for Federal fiscal year (FY) 2023. As required by statute, this final rule includes the classification and weighting factors for the IRF prospective payment system's case-mix groups and a description",
+  "prio": "Economically Significant",
+  "dir": "Restrictive",
+  "conf": "Medium",
+  "cues": {
+   "s": [],
+   "r": [
+    "cap",
+    "require"
+   ]
+  },
+  "t": [
+   [
+    "providers",
+    "Restrictive"
+   ]
+  ]
+ },
+ {
+  "title": "Shipping Safety Fairways Along the Atlantic Coast Public Meeting",
+  "abstract": "The Coast Guard has decided to host a public meeting regarding the proposed establishment of shipping safety fairways along the Atlantic coast. In addition, the Coast Guard is extending the comment period on the proposed rule in order to allow participants in the public meeting sufficient time to pr",
+  "prio": "Other Significant",
+  "dir": "Unclear",
+  "conf": "Low",
+  "cues": {
+   "s": [],
+   "r": []
+  },
+  "t": [
+   [
+    "transport",
+    "Unclear"
+   ]
+  ]
+ },
+ {
+  "title": "Security Bars and Processing; Delay of Effective Date",
+  "abstract": "On December 23, 2020, during the COVID-19 pandemic, the Department of Homeland Security (\"DHS\") and the Department of Justice (\"DOJ\") (collectively, \"the Departments\") published a final rule entitled Security Bars and Processing (\"Security Bars final rule\") to define \"danger to the security of the U",
+  "prio": "Other Significant",
+  "dir": "Stimulus",
+  "conf": "High",
+  "cues": {
+   "s": [
+    "delay"
+   ],
+   "r": []
+  },
+  "t": []
+ },
+ {
+  "title": "Agricultural Bioterrorism Protection Act of 2002; Biennial Review and Republication of the Select Agent and Toxin List",
+  "abstract": "In accordance with the Agricultural Bioterrorism Protection Act of 2002, we are proposing to amend and republish the list of select agents and toxins that have the potential to pose a severe threat to animal or plant health, or to animal or plant products. This Act requires the biennial review and r",
+  "prio": "Other Significant",
+  "dir": "Restrictive",
+  "conf": "High",
+  "cues": {
+   "s": [],
+   "r": [
+    "oversight",
+    "recordkeeping",
+    "require",
+    "restrict"
+   ]
+  },
+  "t": [
+   [
+    "agri",
+    "Restrictive"
+   ]
+  ]
+ },
+ {
+  "title": "Extension of Expiration Dates for Four Body System Listings",
+  "abstract": "We are extending the expiration dates of the following body systems in the Listing of Impairments (listings) in our regulations: Cardiovascular System, Digestive System, Skin Disorders, and Immune System Disorders. We are making no other revisions to these body systems in this final rule. This exten",
+  "prio": "Other Significant",
+  "dir": "Unclear",
+  "conf": "Low",
+  "cues": {
+   "s": [],
+   "r": []
+  },
+  "t": []
+ },
+ {
+  "title": "Presumptive Service Connection for Respiratory Conditions Due to Exposure to Fine Particulate Matter",
+  "abstract": "This rulemaking adopts as final, with changes, an interim final rule that amended the Department of Veterans Affairs (VA) adjudication regulations governing presumptive service connection based on presumed exposures to fine particulate matter. The amendment was necessary to provide health care, serv",
+  "prio": "Economically Significant",
+  "dir": "Unclear",
+  "conf": "Low",
+  "cues": {
+   "s": [],
+   "r": []
+  },
+  "t": []
+ },
+ {
+  "title": "Acquisition Regulation and Grants Regulation: Contractor and Grantee Counterterrorism Vetting",
+  "abstract": "The Department of State has identified namecheck vetting as a critical tool that can be used, where appropriate, to mitigate the risk that U.S. government activities could inadvertently benefit terrorist groups, their members, or their supporters, and is crafting rules that will address the Departme",
+  "prio": "Other Significant",
+  "dir": "Stimulus",
+  "conf": "Medium",
+  "cues": {
+   "s": [
+    "appropriat",
+    "grants"
+   ],
+   "r": [
+    "require"
+   ]
+  },
+  "t": [
+   [
+    "defense",
+    "Stimulus"
+   ]
+  ]
+ },
+ {
+  "title": "Federal Motor Vehicle Safety Standards; Child Restraint Systems, Child Restraint Systems-Side Impact Protection, Incorporation by Reference",
+  "abstract": "This final rule amends Federal Motor Vehicle Safety Standard (FMVSS) (Standard) No. 213, \"Child restraint systems,\" and adds FMVSS No. 213a, which is referenced by Standard No. 213. This final rule fulfills a statutory mandate set forth in the \"Moving Ahead for Progress in the 21st Century Act\" (MAP",
+  "prio": "Economically Significant",
+  "dir": "Restrictive",
+  "conf": "High",
+  "cues": {
+   "s": [],
+   "r": [
+    "mandat",
+    "safety standard",
+    "standard",
+    "standards"
+   ]
+  },
+  "t": [
+   [
+    "autos",
+    "Restrictive"
+   ]
+  ]
+ },
+ {
+  "title": "Prior Approval for Enterprise Products",
+  "abstract": "The Federal Housing Finance Agency (FHFA or Agency) is adopting a final rule that establishes a process for the Federal National Mortgage Association (Fannie Mae) and the Federal Home Loan Mortgage Corporation (Freddie Mac) (collectively, the Enterprises) to provide advance notice to the FHFA Direct",
+  "prio": "Economically Significant",
+  "dir": "Stimulus",
+  "conf": "High",
+  "cues": {
+   "s": [
+    "approv",
+    "loan"
+   ],
+   "r": []
+  },
+  "t": [
+   [
+    "mortgage",
+    "Stimulus"
+   ]
+  ]
+ },
+ {
+  "title": "National Service Life Insurance-Veterans Affairs Life Insurance (VALife) Program",
+  "abstract": "The Department of Veterans Affairs (VA) is amending its regulations that govern National Service Life Insurance (NSLI), among other things, to accomplish the following: implement provisions contained in legislation that authorized a new program of insurance; clarify which individuals are eligible to",
+  "prio": "Other Significant",
+  "dir": "Unclear",
+  "conf": "Low",
+  "cues": {
+   "s": [],
+   "r": []
+  },
+  "t": []
+ },
+ {
+  "title": "Clarification of Discretionary Employment Authorization for Certain Aliens",
+  "abstract": "The Department of Homeland Security proposes to limit and clarify eligibility for discretionary employment authorization for aliens paroled into the United States temporarily for urgent humanitarian reasons or significant public benefit, who have been granted deferred action, or against whom a final",
+  "prio": "Economically Significant",
+  "dir": "Mixed",
+  "conf": "High",
+  "cues": {
+   "s": [],
+   "r": [
+    "countervailing",
+    "enforcement",
+    "limit"
+   ]
+  },
+  "t": [
+   [
+    "brokers",
+    "Restrictive"
+   ],
+   [
+    "steel",
+    "Stimulus"
+   ]
+  ]
+ },
+ {
+  "title": "HUBZone Program Updates and Clarifications, and Clarifications to Other Small Business Programs",
+  "abstract": "The U.S. Small Business Administration (SBA or Agency) proposes to amend its regulations governing the Historically Underutilized Business Zone (HUBZone) Program to clarify certain policies. In 2019, SBA published a comprehensive revision to the HUBZone Program regulations, which implemented changes",
+  "prio": "Other Significant",
+  "dir": "Restrictive",
+  "conf": "Medium",
+  "cues": {
+   "s": [],
+   "r": [
+    "require"
+   ]
+  },
+  "t": []
+ },
+ {
+  "title": "Extension of the Prohibition Against Certain Flights in Specified Areas of the Sanaa Flight Information Region (FIR) (OYSC)",
+  "abstract": "This action extends the prohibition against certain flight operations in specified areas of the Sanaa Flight Information Region (FIR) (OYSC) by all: U.S. air carriers; U.S. commercial operators; persons exercising the privileges of an airman certificate issued by the FAA, except when such persons ar",
+  "prio": "Other Significant",
+  "dir": "Mixed",
+  "conf": "Low",
+  "cues": {
+   "s": [
+    "approv",
+    "exempt"
+   ],
+   "r": [
+    "prohibit"
+   ]
+  },
+  "t": [
+   [
+    "transport",
+    "Mixed"
+   ],
+   [
+    "airlines",
+    "Mixed"
+   ],
+   [
+    "defense",
+    "Mixed"
+   ]
+  ]
+ },
+ {
+  "title": "Atlantic Highly Migratory Species; Spatial Fisheries Management",
+  "abstract": "This proposed rule would implement Draft Amendment 15 to the 2006 Consolidated Atlantic Highly Migratory Species (HMS) Fishery Management Plan (FMP) (Amendment 15). NMFS is proposing changes to Atlantic HMS fishery management measures regarding four commercial longline spatial management areas and t",
+  "prio": "Other Significant",
+  "dir": "Stimulus",
+  "conf": "Medium",
+  "cues": {
+   "s": [
+    "funding"
+   ],
+   "r": []
+  },
+  "t": [
+   [
+    "transport",
+    "Stimulus"
+   ]
+  ]
+ },
+ {
+  "title": "Required Rulemaking on Personal Financial Data Rights",
+  "abstract": "The Consumer Financial Protection Bureau (CFPB) is issuing a final rule to carry out the personal financial data rights established by the Consumer Financial Protection Act of 2010 (CFPA). The final rule requires banks, credit unions, and other financial service providers to make consumers' data ava",
+  "prio": "Other Significant",
+  "dir": "Mixed",
+  "conf": "Low",
+  "cues": {
+   "s": [
+    "credit",
+    "promot"
+   ],
+   "r": [
+    "require",
+    "standards"
+   ]
+  },
+  "t": [
+   [
+    "software",
+    "Mixed"
+   ],
+   [
+    "banks",
+    "Mixed"
+   ]
+  ]
+ },
+ {
+  "title": "HIPAA Privacy Rule: Changes To Support Coordinated Care and Individual Engagement and Reduce Regulatory Burdens",
+  "abstract": "The Department of Health and Human Services (HHS or \"Department\") is issuing this final rule to modify the Standards for Privacy of Individually Identifiable Health Information (\"Privacy Rule\") under the Health Insurance Portability and Accountability Act of 1996 (HIPAA) and the Health Information T",
+  "prio": "Other Significant",
+  "dir": "Mixed",
+  "conf": "Low",
+  "cues": {
+   "s": [
+    "promot",
+    "reduce regulatory burden",
+    "support"
+   ],
+   "r": [
+    "accountability",
+    "limit",
+    "standards"
+   ]
+  },
+  "t": [
+   [
+    "software",
+    "Mixed"
+   ],
+   [
+    "providers",
+    "Mixed"
+   ]
+  ]
+ },
+ {
+  "title": "Veteran and Spouse Transitional Assistance Grant Program",
+  "abstract": "The Department of Veterans Affairs (VA), as authorized under the Johnny Isakson and David P. Roe, M.D. Veterans Health Care and Benefits Improvement Act of 2020, proposes regulations to establish the Veteran and Spouse Transitional Assistance Grant Program (VSTAGP). VA would establish grant applicat",
+  "prio": "Other Significant",
+  "dir": "Stimulus",
+  "conf": "High",
+  "cues": {
+   "s": [
+    "funding",
+    "grant"
+   ],
+   "r": []
+  },
+  "t": [
+   [
+    "defense",
+    "Stimulus"
+   ]
+  ]
+ },
+ {
+  "title": "International Traffic in Arms Regulations: Addition to List of Proscribed Countries",
+  "abstract": "The Department of State is amending the International Traffic in Arms Regulations (ITAR) to add Nicaragua in the list of countries for which it is the policy of the United States to deny licenses or other approvals for exports and imports of defense services and defense articles, except as otherwise",
+  "prio": "Other Significant",
+  "dir": "Stimulus",
+  "conf": "Medium",
+  "cues": {
+   "s": [
+    "approv"
+   ],
+   "r": []
+  },
+  "t": [
+   [
+    "defense",
+    "Stimulus"
+   ]
+  ]
+ },
+ {
+  "title": "Implementation of HAVANA Act of 2021",
+  "abstract": "This document supplements the interim final rule (IFR) published by the Department of State (the Department) on June 30, 2022, implementing the HAVANA Act of 2021. The Act provides authority for the Secretary of State and other agency heads to provide payments to certain individuals who have incurre",
+  "prio": "Other Significant",
+  "dir": "Restrictive",
+  "conf": "Medium",
+  "cues": {
+   "s": [],
+   "r": [
+    "require"
+   ]
+  },
+  "t": []
+ },
+ {
+  "title": "Informed Consent and Advance Directives",
+  "abstract": "The Department of Veterans Affairs (VA) published an interim final rule amending its regulation regarding informed consent and advance directives. In that rulemaking, we amended the regulation by reorganizing it and amending language where necessary to enhance clarity. We also made changes to facili",
+  "prio": "Other Significant",
+  "dir": "Restrictive",
+  "conf": "Medium",
+  "cues": {
+   "s": [],
+   "r": [
+    "require"
+   ]
+  },
+  "t": [
+   [
+    "tobacco",
+    "Restrictive"
+   ],
+   [
+    "gaming",
+    "Restrictive"
+   ],
+   [
+    "pharma",
+    "Restrictive"
+   ],
+   [
+    "devices",
+    "Restrictive"
+   ]
+  ]
+ },
+ {
+  "title": "Generic Environmental Impact Statement for Licensing of New Nuclear Reactors",
+  "abstract": "The U.S. Nuclear Regulatory Commission (NRC) is amending its regulations that govern the NRC's environmental reviews of new nuclear reactor applications under the National Environmental Policy Act. The rulemaking codifies the generic findings of the NRC's Generic Environmental Impact Statement for L",
+  "prio": "Other Significant",
+  "dir": "Mixed",
+  "conf": "Low",
+  "cues": {
+   "s": [
+    "appropriat"
+   ],
+   "r": [
+    "require"
+   ]
+  },
+  "t": [
+   [
+    "nuclear",
+    "Mixed"
+   ],
+   [
+    "utilities",
+    "Mixed"
+   ],
+   [
+    "pharma",
+    "Mixed"
+   ]
+  ]
+ },
+ {
+  "title": "Employment and Training Services for Noncustodial Parents in the Child Support Program",
+  "abstract": "In an effort to make the child support program more effective, this Notice of Proposed Rulemaking (NPRM) proposes to allow Federal financial participation (FFP) for certain optional and nonduplicative employment and training services for eligible noncustodial parents in the child support program. Th",
+  "prio": "Other Significant",
+  "dir": "Stimulus",
+  "conf": "Medium",
+  "cues": {
+   "s": [
+    "support"
+   ],
+   "r": []
+  },
+  "t": [
+   [
+    "sector:XLV",
+    "Stimulus"
+   ]
+  ]
+ },
+ {
+  "title": "Temporary Agricultural Employment of H-2A Nonimmigrants in the United States",
+  "abstract": "The Department of Labor (Department or DOL) is amending its regulations governing the certification of agricultural labor or services to be performed by temporary foreign workers in H-2A nonimmigrant status (H-2A workers) and enforcement of the contractual obligations applicable to employers of such",
+  "prio": "Other Significant",
+  "dir": "Mixed",
+  "conf": "Low",
+  "cues": {
+   "s": [
+    "expand",
+    "moderniz"
+   ],
+   "r": [
+    "enforcement",
+    "require",
+    "standards"
+   ]
+  },
+  "t": [
+   [
+    "agri",
+    "Mixed"
+   ]
+  ]
+ },
+ {
+  "title": "Improvements for Heavy-Duty Engine and Vehicle Test Procedures",
+  "abstract": "This final rule includes corrections, clarifications, additional flexibilities, and adjustment factors to improve the Greenhouse gas Emissions Model (GEM) compliance tool for heavy-duty vehicles while more closely matching the outputs produced by the original GEM version 3.0 that was used to establi",
+  "prio": "Other Significant",
+  "dir": "Mixed",
+  "conf": "Medium",
+  "cues": {
+   "s": [
+    "flexib"
+   ],
+   "r": [
+    "emission",
+    "greenhouse",
+    "standards"
+   ]
+  },
+  "t": [
+   [
+    "autos",
+    "Restrictive"
+   ],
+   [
+    "cleanenergy",
+    "Stimulus"
+   ]
+  ]
+ },
+ {
+  "title": "TSCA Section 8(a)(7) Reporting and Recordkeeping Requirements for Perfluoroalkyl and Polyfluoroalkyl Substances; Notice of Data Availability and Request for Comment",
+  "abstract": "The Environmental Protection Agency (EPA) is announcing the availability of and soliciting comment on an Initial Regulatory Flexibility Analysis (IRFA) and Updated Economic Analysis following the completion of a Small Business Advocacy Review (SBAR) Panel for the Toxic Substances Control Act (TSCA) ",
+  "prio": "Other Significant",
+  "dir": "Restrictive",
+  "conf": "Medium",
+  "cues": {
+   "s": [
+    "flexib"
+   ],
+   "r": [
+    "control",
+    "recordkeeping",
+    "require"
+   ]
+  },
+  "t": [
+   [
+    "chemicals",
+    "Restrictive"
+   ]
+  ]
+ },
+ {
+  "title": "Annual Information Return/Reports",
+  "abstract": "This document contains final forms and instructions revisions for the Form 5500 Annual Return/Report of Employee Benefit Plan and Form 5500-SF Short Form Annual Return/Report of Small Employee Benefit Plan, effective for plan years beginning on or after January 1, 2022. The changes to the forms and ",
+  "prio": "Economically Significant",
+  "dir": "Restrictive",
+  "conf": "Medium",
+  "cues": {
+   "s": [],
+   "r": [
+    "limit"
+   ]
+  },
+  "t": []
+ },
+ {
+  "title": "Small Business Size Standards: Agriculture, Forestry, Fishing and Hunting; Mining, Quarrying, and Oil and Gas Extraction; Utilities; Construction",
+  "abstract": "The U.S. Small Business Administration (SBA) is increasing its receipts-based small business size definitions (commonly referred to as \"size standards\") for North American Industry Classification System (NAICS) Sectors related to Agriculture, Forestry, Fishing and Hunting; Mining, Quarrying, and Oil",
+  "prio": "Other Significant",
+  "dir": "Restrictive",
+  "conf": "Medium",
+  "cues": {
+   "s": [],
+   "r": [
+    "standards"
+   ]
+  },
+  "t": [
+   [
+    "agri",
+    "Restrictive"
+   ],
+   [
+    "oilgas",
+    "Restrictive"
+   ],
+   [
+    "coal",
+    "Restrictive"
+   ]
+  ]
+ },
+ {
+  "title": "Non-Compete Clause Rule",
+  "abstract": "Pursuant to the Federal Trade Commission Act (\"FTC Act\"), the Federal Trade Commission (\"Commission\") is issuing the Non- Compete Clause Rule (\"the final rule\"). The final rule provides that it is an unfair method of competition for persons to, among other things, enter into non-compete clauses (\"no",
+  "prio": "Economically Significant",
+  "dir": "Unclear",
+  "conf": "Low",
+  "cues": {
+   "s": [],
+   "r": []
+  },
+  "t": [
+   [
+    "sector:XLY",
+    "Unclear"
+   ]
+  ]
+ },
+ {
+  "title": "Improving Income-Driven Repayment for the William D. Ford Federal Direct Loan Program",
+  "abstract": "The Secretary proposes to amend the regulations governing income-contingent repayment plans by amending the Revised Pay as You Earn (REPAYE) repayment plan, and to restructure and rename the repayment plan regulations under the William D. Ford Federal Direct Loan (Direct Loan) Program, including com",
+  "prio": "Economically Significant",
+  "dir": "Stimulus",
+  "conf": "Medium",
+  "cues": {
+   "s": [
+    "loan"
+   ],
+   "r": []
+  },
+  "t": []
+ },
+ {
+  "title": "Medicare Program; FY 2026 Inpatient Psychiatric Facilities Prospective Payment System-Rate Update",
+  "abstract": "This final rule updates the prospective payment rates, the outlier threshold, and the wage index for Medicare inpatient hospital services provided by Inpatient Psychiatric Facilities (IPFs), which include psychiatric hospitals and excluded psychiatric units of an acute care hospital or critical acce",
+  "prio": "Other Significant",
+  "dir": "Unclear",
+  "conf": "Low",
+  "cues": {
+   "s": [],
+   "r": []
+  },
+  "t": [
+   [
+    "providers",
+    "Unclear"
+   ]
+  ]
+ },
+ {
+  "title": "Small Business Lending Under the Equal Credit Opportunity Act (Regulation B)",
+  "abstract": "The Consumer Financial Protection Bureau (Bureau or CFPB) is revising certain provisions of Regulation B, subpart B, which implements changes to the Equal Credit Opportunity Act made by section 1071 of the Dodd-Frank Wall Street Reform and Consumer Protection Act. The Bureau is amending coverage of ",
+  "prio": "Other Significant",
+  "dir": "Stimulus",
+  "conf": "High",
+  "cues": {
+   "s": [
+    "credit",
+    "streamlin"
+   ],
+   "r": []
+  },
+  "t": [
+   [
+    "banks",
+    "Stimulus"
+   ]
+  ]
+ },
+ {
+  "title": "Federal Acquisition Regulation: Disclosure of Greenhouse Gas Emissions and Climate-Related Financial Risk",
+  "abstract": "DoD, GSA, and NASA are proposing to amend the Federal Acquisition Regulation (FAR) to implement a requirement to ensure certain Federal contractors disclose their greenhouse gas emissions and climate-related financial risk and set science-based targets to reduce their greenhouse gas emissions.",
+  "prio": "Other Significant",
+  "dir": "Mixed",
+  "conf": "High",
+  "cues": {
+   "s": [],
+   "r": [
+    "climate",
+    "disclos",
+    "emission",
+    "greenhouse",
+    "require"
+   ]
+  },
+  "t": [
+   [
+    "defense",
+    "Restrictive"
+   ],
+   [
+    "cleanenergy",
+    "Stimulus"
+   ]
+  ]
+ },
+ {
+  "title": "Chumash Heritage National Marine Sanctuary",
+  "abstract": "NOAA is designating Chumash Heritage National Marine Sanctuary (CHNMS) in the waters along and offshore of the coast of central California to recognize the national significance of the area's ecological, historical, archaeological, and cultural resources and to manage this special place as part of t",
+  "prio": "Other Significant",
+  "dir": "Unclear",
+  "conf": "Low",
+  "cues": {
+   "s": [],
+   "r": []
+  },
+  "t": [
+   [
+    "utilities",
+    "Unclear"
+   ],
+   [
+    "oilgas",
+    "Unclear"
+   ]
+  ]
+ },
+ {
+  "title": "General Services Administration Acquisition Regulation; Updated Guidance for Non-Federal Entities Access to Federal Supply Schedules",
+  "abstract": "",
+  "prio": "Other Significant",
+  "dir": "Unclear",
+  "conf": "Low",
+  "cues": {
+   "s": [],
+   "r": []
+  },
+  "t": [
+   [
+    "defense",
+    "Unclear"
+   ]
+  ]
+ },
+ {
+  "title": "Defense Federal Acquisition Regulation Supplement: Replacement of Fluorinated Aqueous Film-Forming Foam (DFARS Case 2020-D011)",
+  "abstract": "DoD is adopting as final, with changes, an interim rule amending the Defense Federal Acquisition Regulation Supplement (DFARS) to implement a section of the National Defense Authorization Act for Fiscal Year 2020 that prohibits DoD procurement of fluorinated aqueous film-forming foam containing in e",
+  "prio": "Other Significant",
+  "dir": "Mixed",
+  "conf": "Low",
+  "cues": {
+   "s": [
+    "exempt"
+   ],
+   "r": [
+    "prohibit"
+   ]
+  },
+  "t": [
+   [
+    "chemicals",
+    "Mixed"
+   ],
+   [
+    "defense",
+    "Mixed"
+   ]
+  ]
+ },
+ {
+  "title": "Medications for the Treatment of Opioid Use Disorder",
+  "abstract": "The Department of Health and Human Services (HHS or \"the Department\") is issuing this notice of proposed rulemaking (NPRM) to solicit public comment on its proposal to modify its regulations regarding medications for the treatment of opioid use disorder.",
+  "prio": "Other Significant",
+  "dir": "Unclear",
+  "conf": "Low",
+  "cues": {
+   "s": [],
+   "r": []
+  },
+  "t": [
+   [
+    "sector:XLV",
+    "Unclear"
+   ]
+  ]
+ },
+ {
+  "title": "Securing the Information and Communications Technology and Services Supply Chain: Connected Vehicles",
+  "abstract": "This final rule, published by the Department of Commerce's (Department) Bureau of Industry and Security (BIS), sets forth regulations and procedures to address undue or unacceptable risks to national security and U.S. persons posed by classes of transactions involving information and communications ",
+  "prio": "Other Significant",
+  "dir": "Unclear",
+  "conf": "Low",
+  "cues": {
+   "s": [],
+   "r": []
+  },
+  "t": [
+   [
+    "telecom",
+    "Unclear"
+   ]
+  ]
+ },
+ {
+  "title": "Transparency in Poultry Grower Contracting and Tournaments",
+  "abstract": "The Agricultural Marketing Service is extending the comment period for our proposed rule that would revise the regulations under the Packers and Stockyards Act, 1921 to promote transparency in poultry production contracting. This action will allow interested persons additional time to prepare and su",
+  "prio": "Other Significant",
+  "dir": "Stimulus",
+  "conf": "Medium",
+  "cues": {
+   "s": [
+    "promot"
+   ],
+   "r": []
+  },
+  "t": [
+   [
+    "agri",
+    "Stimulus"
+   ],
+   [
+    "food",
+    "Stimulus"
+   ]
+  ]
+ },
+ {
+  "title": "Airline Passenger Rights; Withdrawal",
+  "abstract": "The Department is withdrawing the ANPRM on Airline Passenger Rights issued on December 11, 2024. The ANPRM sought public comment on a potential regulatory action that would require airlines to provide passengers affected by significant flight disruptions with a variety of costly measures. The withdr",
+  "prio": "Other Significant",
+  "dir": "Stimulus",
+  "conf": "Medium",
+  "cues": {
+   "s": [
+    "dereg",
+    "reduce regulatory burden",
+    "repeal",
+    "unleash",
+    "withdraw"
+   ],
+   "r": [
+    "require"
+   ]
+  },
+  "t": [
+   [
+    "airlines",
+    "Stimulus"
+   ]
+  ]
+ },
+ {
+  "title": "Reissuance and Modification of Nationwide Permits",
+  "abstract": "Nationwide Permits (NWPs) authorize activities under Section 404 of the Clean Water Act and Section 10 of the Rivers and Harbors Act of 1899 that have no more than minimal individual and cumulative adverse environmental effects. The NWPs help protect the aquatic environment and the public interest b",
+  "prio": "Other Significant",
+  "dir": "Stimulus",
+  "conf": "Medium",
+  "cues": {
+   "s": [
+    "incentive"
+   ],
+   "r": []
+  },
+  "t": []
+ },
+ {
+  "title": "Suitability and Fitness Vetting",
+  "abstract": "The Office of Personnel Management (OPM) is proposing amendments to the Federal Government personnel vetting investigative and adjudicative processes for determining suitability and fitness. The purpose of OPM's work in this area is to establish requirements and standards for agencies to properly ve",
+  "prio": "Other Significant",
+  "dir": "Restrictive",
+  "conf": "Medium",
+  "cues": {
+   "s": [
+    "streamlin"
+   ],
+   "r": [
+    "investigat",
+    "require",
+    "standards"
+   ]
+  },
+  "t": []
+ },
+ {
+  "title": "Extension of the Flexibility in Evaluating \u201cClose Proximity of Time\u201d To Evaluate Changes in Healthcare Following the COVID-19 Public Health Emergency",
+  "abstract": "On July 23, 2021, we issued a temporary final rule (TFR) with request for comments to lengthen the \"close proximity of time\" standard in the Listing of Impairments (the listings) for musculoskeletal disorders because the COVID-19 national public health emergency (PHE) caused many individuals to expe",
+  "prio": "Other Significant",
+  "dir": "Stimulus",
+  "conf": "Medium",
+  "cues": {
+   "s": [
+    "flexib"
+   ],
+   "r": [
+    "standard"
+   ]
+  },
+  "t": []
+ },
+ {
+  "title": "Medicare and Medicaid Programs; Organ Procurement Organizations Conditions for Coverage: Revisions to the Conditions for Coverage",
+  "abstract": "This proposed rule would revise the Conditions for Coverage for Organ Procurement Organizations (OPOs) to clarify outstanding procedural questions and enable OPOs to make better informed decisions to achieve high performance resulting in the successful procurement, distribution, and transplantation ",
+  "prio": "Other Significant",
+  "dir": "Restrictive",
+  "conf": "Medium",
+  "cues": {
+   "s": [],
+   "r": [
+    "require"
+   ]
+  },
+  "t": [
+   [
+    "providers",
+    "Restrictive"
+   ]
+  ]
+ },
+ {
+  "title": "Compliance With Floodplain and Wetland Environmental Review Requirements",
+  "abstract": "The U.S. Department of Energy (DOE) is proposing to rescind certain regulations for compliance with floodplain and wetlands environmental review requirements. The Department seeks comments on any reason to rescind or not rescind these regulations. DOE expects to issue new procedures for discharging ",
+  "prio": "Other Significant",
+  "dir": "Restrictive",
+  "conf": "Medium",
+  "cues": {
+   "s": [
+    "rescind"
+   ],
+   "r": [
+    "require"
+   ]
+  },
+  "t": [
+   [
+    "sector:XLE",
+    "Restrictive"
+   ],
+   [
+    "sector:XLU",
+    "Restrictive"
+   ]
+  ]
+ },
+ {
+  "title": "Federal Acknowledgment of American Indian Tribes",
+  "abstract": "On January 15, 2025, the Department of Interior (Department) published in the Federal Register a final rule revising regulations governing the Federal acknowledgment process. The rule was set to take effect February 14, 2025; however, the department is delaying that date. The new effective date is M",
+  "prio": "Other Significant",
+  "dir": "Stimulus",
+  "conf": "Medium",
+  "cues": {
+   "s": [
+    "delay"
+   ],
+   "r": []
+  },
+  "t": []
+ },
+ {
+  "title": "Hiring Authority for College Graduates",
+  "abstract": "The Office of Personnel Management (OPM) is issuing an interim rule, with an opportunity for comment, to amend its career and career- conditional employment regulations. The revision is necessary to implement the John S. McCain National Defense Authorization Act (NDAA) for Fiscal Year (FY) 2019, whi",
+  "prio": "Other Significant",
+  "dir": "Mixed",
+  "conf": "Low",
+  "cues": {
+   "s": [
+    "flexib"
+   ],
+   "r": [
+    "require"
+   ]
+  },
+  "t": [
+   [
+    "defense",
+    "Mixed"
+   ]
+  ]
+ },
+ {
+  "title": "Endangered and Threatened Wildlife and Plants; Designation of Critical Habitat for Endangered Florida Bonneted Bat",
+  "abstract": "We, the U.S. Fish and Wildlife Service (Service), are revising our proposed designation of critical habitat for the Florida bonneted bat (Eumops floridanus) under the Endangered Species Act of 1973 (Act), as amended. In response to new information we received and public comments on our June 10, 2020",
+  "prio": "Other Significant",
+  "dir": "Unclear",
+  "conf": "Low",
+  "cues": {
+   "s": [],
+   "r": []
+  },
+  "t": []
+ },
+ {
+  "title": "National Organic Program (NOP); Strengthening Organic Enforcement",
+  "abstract": "This rulemaking amends the United States Department of Agriculture (USDA) organic regulations to strengthen oversight and enforcement of the production, handling, and sale of organic agricultural products. The amendments protect integrity in the organic supply chain and build consumer and industry t",
+  "prio": "Other Significant",
+  "dir": "Restrictive",
+  "conf": "Medium",
+  "cues": {
+   "s": [
+    "exempt"
+   ],
+   "r": [
+    "control",
+    "enforcement",
+    "oversight",
+    "recordkeeping",
+    "require"
+   ]
+  },
+  "t": [
+   [
+    "agri",
+    "Restrictive"
+   ],
+   [
+    "retail",
+    "Restrictive"
+   ]
+  ]
+ },
+ {
+  "title": "International Traffic in Arms Regulations: Exemption for Defense Trade and Cooperation Among Australia, the United Kingdom, and the United States",
+  "abstract": "The Department of State (the Department) proposes to amend the International Traffic in Arms Regulations (ITAR) to support the goals of the AUKUS partnership, the enhanced trilateral security partnership among Australia, the United Kingdom, and the United States. This exemption is designed to foster",
+  "prio": "Other Significant",
+  "dir": "Mixed",
+  "conf": "Low",
+  "cues": {
+   "s": [
+    "approv",
+    "authorized use",
+    "exempt",
+    "support"
+   ],
+   "r": [
+    "controls",
+    "require",
+    "standards"
+   ]
+  },
+  "t": [
+   [
+    "defense",
+    "Mixed"
+   ]
+  ]
+ },
+ {
+  "title": "Medicare Program; Calendar Year (CY) 2024 Home Health (HH) Prospective Payment System Rate Update; HH Quality Reporting Program Requirements; HH Value-Based Purchasing Expanded Model Requirements; Home Intravenous Immune Globulin Items and Services; Hospice Informal Dispute Resolution and Special Focus Program Requirements, Certain Requirements for Durable Medical Equipment Prosthetics and Orthotics Supplies; and Provider and Supplier Enrollment Requirements",
+  "abstract": "This final rule sets forth routine updates to the Medicare home health payment rates for calendar year (CY) 2024 in accordance with existing statutory and regulatory requirements. This rule-- discusses comments received regarding access to home health aide services; implements home health payment-re",
+  "prio": "Economically Significant",
+  "dir": "Mixed",
+  "conf": "Low",
+  "cues": {
+   "s": [
+    "expand"
+   ],
+   "r": [
+    "require"
+   ]
+  },
+  "t": [
+   [
+    "devices",
+    "Mixed"
+   ],
+   [
+    "providers",
+    "Mixed"
+   ]
+  ]
+ },
+ {
+  "title": "Home Mortgage Disclosure (Regulation C); Judicial Vacatur of Coverage Threshold for Closed-End Mortgage Loans",
+  "abstract": "In April 2020, the Consumer Financial Protection Bureau (Bureau or CFPB) issued a final rule (2020 HMDA Rule) to amend Regulation C to increase the threshold for reporting data about closed- end mortgage loans. The 2020 HMDA Rule increased the closed-end mortgage loan reporting threshold from 25 loa",
+  "prio": "Other Significant",
+  "dir": "Stimulus",
+  "conf": "High",
+  "cues": {
+   "s": [
+    "loans"
+   ],
+   "r": [
+    "disclos"
+   ]
+  },
+  "t": [
+   [
+    "mortgage",
+    "Stimulus"
+   ],
+   [
+    "banks",
+    "Stimulus"
+   ]
+  ]
+ },
+ {
+  "title": "Energy Conservation Program: Procedures, Interpretations, and Policies for Consideration of New or Revised Energy Conservation Standards and Test Procedures for Consumer Products and Certain Commercial/Industrial Equipment; Extension of Public Comment Period",
+  "abstract": "On July 7, 2026, the U.S. Department of Energy (\"DOE\") published in the Federal Register a notice of proposed rulemaking (\"NOPR\") and announcement of webinar proposing to update the Department's current rulemaking methodology titled, \"Procedures, Interpretations, and Policies for Consideration of Ne",
+  "prio": "Other Significant",
+  "dir": "Restrictive",
+  "conf": "Medium",
+  "cues": {
+   "s": [],
+   "r": [
+    "standards"
+   ]
+  },
+  "t": [
+   [
+    "retail",
+    "Restrictive"
+   ]
+  ]
+ },
+ {
+  "title": "Global Benchmark for Efficient Drug Pricing (GLOBE) Model",
+  "abstract": "This proposed rule proposes to implement the Global Benchmark for Efficient Drug Pricing Model (\"GLOBE Model\"), a new Medicare payment model under section 1115A of the Social Security Act (the Act). The GLOBE Model would test whether a payment model that uses an alternative method for calculating Pa",
+  "prio": "Other Significant",
+  "dir": "Restrictive",
+  "conf": "Medium",
+  "cues": {
+   "s": [],
+   "r": [
+    "fee"
+   ]
+  },
+  "t": [
+   [
+    "pharma",
+    "Restrictive"
+   ]
+  ]
+ },
+ {
+  "title": "National Organic Program; Origin of Livestock",
+  "abstract": "The U.S. Department of Agriculture's (USDA) Agricultural Marketing Service (AMS) amends the origin of livestock requirements for dairy animals under the USDA organic regulations with this final rule. AMS is taking this action to increase uniformity in origin of livestock production practice for orga",
+  "prio": "Other Significant",
+  "dir": "Restrictive",
+  "conf": "Medium",
+  "cues": {
+   "s": [],
+   "r": [
+    "require"
+   ]
+  },
+  "t": [
+   [
+    "agri",
+    "Restrictive"
+   ],
+   [
+    "food",
+    "Restrictive"
+   ]
+  ]
+ },
+ {
+  "title": "Oil and Natural Gas Sector Climate Review: Extension of Deadlines in Standards of Performance for New, Reconstructed, and Modified Sources and Emissions Guidelines for Existing Sources",
+  "abstract": "The U.S. Environmental Protection Agency (EPA) is taking final action to respond to comments on an interim final rule (IFR) related to the new source performance standards (NSPS) and emissions guidelines (EG) for crude oil and natural gas facilities established at 40 CFR part 60, subparts OOOOb and ",
+  "prio": "Economically Significant",
+  "dir": "Mixed",
+  "conf": "Medium",
+  "cues": {
+   "s": [
+    "extension of deadline"
+   ],
+   "r": [
+    "climate",
+    "control",
+    "emission",
+    "performance standard",
+    "standards",
+    "standards of performance"
+   ]
+  },
+  "t": [
+   [
+    "transport",
+    "Restrictive"
+   ],
+   [
+    "oilgas",
+    "Restrictive"
+   ],
+   [
+    "cleanenergy",
+    "Stimulus"
+   ]
+  ]
+ },
+ {
+  "title": "Schedule for Rating Disabilities-Ear, Nose, Throat, and Audiology Disabilities; Special Provisions Regarding Evaluation of Respiratory Conditions; Schedule for Rating Disabilities-Respiratory System",
+  "abstract": "The Department of Veterans Affairs (VA) is issuing a supplemental notice of proposed rulemaking (SNPRM) that proposes to add a diagnostic code (DC) for constrictive bronchiolitis (or obliterative bronchiolitis) (CB) to the regulations that govern the respiratory system.",
+  "prio": "Other Significant",
+  "dir": "Unclear",
+  "conf": "Low",
+  "cues": {
+   "s": [],
+   "r": []
+  },
+  "t": [
+   [
+    "devices",
+    "Unclear"
+   ]
+  ]
+ },
+ {
+  "title": "Improving the H-1B Registration Selection Process and Program Integrity",
+  "abstract": "The U.S. Department of Homeland Security (DHS) is amending its regulations to implement the proposed beneficiary centric selection process for H-1B registrations, provide start date flexibility for certain H-1B cap-subject petitions, and implement additional integrity measures related to H-1B regist",
+  "prio": "Other Significant",
+  "dir": "Mixed",
+  "conf": "Low",
+  "cues": {
+   "s": [
+    "flexib"
+   ],
+   "r": [
+    "cap"
+   ]
+  },
+  "t": [
+   [
+    "brokers",
+    "Mixed"
+   ]
+  ]
+ },
+ {
+  "title": "Revision of Applications for Manufacturing and Procurement Quotas",
+  "abstract": "The Drug Enforcement Administration (DEA) proposes to revise existing regulations relating to the management of quotas for schedule I and II controlled substances and the list I chemicals, ephedrine, pseudoephedrine, and phenylpropanolamine, to be utilized by DEA- registered manufacturers. This rule",
+  "prio": "Other Significant",
+  "dir": "Restrictive",
+  "conf": "Medium",
+  "cues": {
+   "s": [],
+   "r": [
+    "enforcement",
+    "preventing"
+   ]
+  },
+  "t": [
+   [
+    "chemicals",
+    "Restrictive"
+   ],
+   [
+    "pharma",
+    "Restrictive"
+   ]
+  ]
+ },
+ {
+  "title": "Regulations Under the Genetic Information Nondiscrimination Act of 2008; Correction",
+  "abstract": "The Equal Employment Opportunity Commission (\"EEOC\" or \"Commission\") is hereby making a technical amendment to the regulations implementing Title II of the Genetic Information Nondiscrimination Act of 2008 (\"GINA\"). Currently, the authority citation includes a typographical error. This final action ",
+  "prio": "Other Significant",
+  "dir": "Unclear",
+  "conf": "Low",
+  "cues": {
+   "s": [],
+   "r": []
+  },
+  "t": []
+ },
+ {
+  "title": "Nondiscrimination on the Basis of Sex in Education Programs or Activities Receiving Federal Financial Assistance",
+  "abstract": "The U.S. Department of Education (Department) proposes to amend the regulations implementing Title IX of the Education Amendments of 1972 (Title IX). The purpose of the proposed regulations is to better align the Title IX regulatory requirements with Title IX's nondiscrimination mandate, and to clar",
+  "prio": "Other Significant",
+  "dir": "Mixed",
+  "conf": "Low",
+  "cues": {
+   "s": [
+    "appropriat",
+    "flexib"
+   ],
+   "r": [
+    "mandat",
+    "require"
+   ]
+  },
+  "t": []
+ },
+ {
+  "title": "Factoring Criteria for Firearms With Attached \u201cStabilizing Braces\u201d",
+  "abstract": "The Department of Justice (\"Department\" or \"DOJ\") is amending the regulations of the Bureau of Alcohol, Tobacco, Firearms, and Explosives (\"ATF\") to clarify when a rifle is designed, made, and intended to be fired from the shoulder. Specifically, under the Gun Control Act of 1968 (\"GCA\") and the Nat",
+  "prio": "Other Significant",
+  "dir": "Restrictive",
+  "conf": "Medium",
+  "cues": {
+   "s": [],
+   "r": [
+    "control"
+   ]
+  },
+  "t": [
+   [
+    "transport",
+    "Restrictive"
+   ],
+   [
+    "tobacco",
+    "Restrictive"
+   ],
+   [
+    "defense",
+    "Restrictive"
+   ]
+  ]
+ },
+ {
+  "title": "Carrier Automated Tariffs",
+  "abstract": "The Federal Maritime Commission (Commission) amends its regulations governing Carrier Automated Tariffs. The final rule removes the option for common carriers to charge a fee to access their tariff; allow non-vessel-operating common carriers (NVOCCs) to cross-reference certain aspects of other carri",
+  "prio": "Other Significant",
+  "dir": "Mixed",
+  "conf": "High",
+  "cues": {
+   "s": [],
+   "r": [
+    "fee",
+    "tariffs"
+   ]
+  },
+  "t": [
+   [
+    "transport",
+    "Restrictive"
+   ],
+   [
+    "steel",
+    "Stimulus"
+   ]
+  ]
+ },
+ {
+  "title": "Natural Disaster Procedures: Preparedness, Response, and Recovery Activities of the Corps of Engineers",
+  "abstract": "The Corps is proposing to revise its natural disaster procedures under this part of the Code of Federal Regulations (CFR), which implements a section of the Flood Control Act of 1941, as amended. Revisions will incorporate advances in risk-informed decision- making approaches and disaster response l",
+  "prio": "Other Significant",
+  "dir": "Restrictive",
+  "conf": "Medium",
+  "cues": {
+   "s": [],
+   "r": [
+    "control"
+   ]
+  },
+  "t": []
+ },
+ {
+  "title": "Improve Tracking of Workplace Injuries and Illnesses",
+  "abstract": "The Occupational Safety and Health Administration (OSHA) is extending the comment period on the proposed rule on Improve Tracking of Workplace Injuries and Illnesses for an additional 30 days, to June 30, 2022.",
+  "prio": "Other Significant",
+  "dir": "Unclear",
+  "conf": "Low",
+  "cues": {
+   "s": [],
+   "r": []
+  },
+  "t": [
+   [
+    "sector:XLI",
+    "Unclear"
+   ]
+  ]
+ },
+ {
+  "title": "Endangered and Threatened Wildlife and Plants; Establishment of a Nonessential Experimental Population of Grizzly Bear in the North Cascades Ecosystem, Washington State",
+  "abstract": "We, the U.S. Fish and Wildlife Service (USFWS or Service), propose to establish a nonessential experimental population (NEP) of the grizzly bear (Ursus arctos horribilis) within the U.S. portion of the North Cascades Ecosystem (NCE) in the State of Washington under section 10(j) of the Endangered Sp",
+  "prio": "Other Significant",
+  "dir": "Stimulus",
+  "conf": "Medium",
+  "cues": {
+   "s": [
+    "appropriat",
+    "promot",
+    "support"
+   ],
+   "r": [
+    "prohibit"
+   ]
+  },
+  "t": []
+ },
+ {
+  "title": "Tobacco Products; Required Warnings for Cigarette Packages and Advertisements; Delayed Effective Date",
+  "abstract": "As required by an order issued by the U.S. District Court for the Eastern District of Texas, this action delays the effective date of the final rule (\"Tobacco Products; Required Warnings for Cigarette Packages and Advertisements\"), which published on March 18, 2020. The new effective date is October",
+  "prio": "Economically Significant",
+  "dir": "Mixed",
+  "conf": "Low",
+  "cues": {
+   "s": [
+    "delay"
+   ],
+   "r": [
+    "require"
+   ]
+  },
+  "t": [
+   [
+    "tobacco",
+    "Mixed"
+   ]
+  ]
+ },
+ {
+  "title": "Prescription Drug and Health Care Spending",
+  "abstract": "This document sets forth interim final rules implementing provisions of the Internal Revenue Code (the Code), the Employee Retirement Income Security Act (ERISA), and the Public Health Service Act (PHS Act), as enacted by the Consolidated Appropriations Act, 2021 (CAA). These provisions are applicab",
+  "prio": "Economically Significant",
+  "dir": "Mixed",
+  "conf": "Low",
+  "cues": {
+   "s": [
+    "appropriat"
+   ],
+   "r": [
+    "require"
+   ]
+  },
+  "t": [
+   [
+    "defense",
+    "Mixed"
+   ],
+   [
+    "pharma",
+    "Mixed"
+   ],
+   [
+    "providers",
+    "Mixed"
+   ]
+  ]
+ },
+ {
+  "title": "Pesticides; Certification of Pesticide Applicators; Extension to Expiration Date of Certification Plans",
+  "abstract": "The Environmental Protection Agency (EPA) is extending the expiration deadline of existing Federal, state, territory, and tribal certification plans. This deadline was established in 2017 when the EPA promulgated a final rule revising the Certification of Pesticide Applicators (CPA) regulations to i",
+  "prio": "Other Significant",
+  "dir": "Restrictive",
+  "conf": "Medium",
+  "cues": {
+   "s": [
+    "approv"
+   ],
+   "r": [
+    "require",
+    "restrict",
+    "standards"
+   ]
+  },
+  "t": [
+   [
+    "chemicals",
+    "Restrictive"
+   ]
+  ]
+ },
+ {
+  "title": "Procedures for Access to the Public Briefing on Additional Export Controls on Certain Advanced Computing and Semiconductor Manufacturing Items",
+  "abstract": "On October 7, 2022, the Bureau of Industry and Security (BIS) placed on public display an interim final rule: \"Implementation of Additional Export Controls: Certain Advanced Computing and Semiconductor Manufacturing Items; Supercomputer and Semiconductor End Use; Entity List Modification.\" On Octobe",
+  "prio": "Other Significant",
+  "dir": "Restrictive",
+  "conf": "High",
+  "cues": {
+   "s": [],
+   "r": [
+    "controls",
+    "end use",
+    "entity list",
+    "export control"
+   ]
+  },
+  "t": [
+   [
+    "semis",
+    "Restrictive"
+   ]
+  ]
+ },
+ {
+  "title": "Recission of Procedures for Implementing the National Environmental Policy Act (NEPA)",
+  "abstract": "This interim final rule rescinds DON's regulations implementing the National Environmental Policy Act (NEPA), because the Council on Environmental Quality's (CEQ) NEPA regulations, which they were meant to supplement, have been rescinded, and because the DoD is promulgating Department-wide NEPA proc",
+  "prio": "Other Significant",
+  "dir": "Stimulus",
+  "conf": "Medium",
+  "cues": {
+   "s": [
+    "rescind"
+   ],
+   "r": []
+  },
+  "t": [
+   [
+    "defense",
+    "Stimulus"
+   ]
+  ]
+ },
+ {
+  "title": "HUD's Implementation of the Fair Housing Act's Disparate Impact Standard",
+  "abstract": "The Fair Housing Act prohibits discrimination in the sale, rental, or financing of dwellings and in other housing-related activities. Since 2013, HUD has issued three final rules for determining whether a given practice has an unjustified discriminatory effect under the Fair Housing Act, even where ",
+  "prio": "Other Significant",
+  "dir": "Restrictive",
+  "conf": "High",
+  "cues": {
+   "s": [],
+   "r": [
+    "prohibit",
+    "standard"
+   ]
+  },
+  "t": [
+   [
+    "mortgage",
+    "Restrictive"
+   ]
+  ]
+ },
+ {
+  "title": "Revisions to Business Conduct and Swap Documentation Requirements for Swap Dealers and Major Swap Participants; Correction",
+  "abstract": "The Commodity Futures Trading Commission (CFTC or Commission) is correcting a final rule published in the Federal Register on December 30, 2025. The final rule amended certain of the Commission's business conduct and documentation requirements applicable to swap dealers and major swap participants. ",
+  "prio": "Other Significant",
+  "dir": "Restrictive",
+  "conf": "Medium",
+  "cues": {
+   "s": [],
+   "r": [
+    "require"
+   ]
+  },
+  "t": [
+   [
+    "brokers",
+    "Restrictive"
+   ]
+  ]
+ },
+ {
+  "title": "Tobacco Products; Required Warnings for Cigarette Packages and Advertisements; Delayed Effective Date",
+  "abstract": "As required by an order issued by the U.S. District Court for the Eastern District of Texas, this action delays the effective date of the final rule (\"Tobacco Products; Required Warnings for Cigarette Packages and Advertisements\"), which published on March 18, 2020. The new effective date is January",
+  "prio": "Economically Significant",
+  "dir": "Mixed",
+  "conf": "Low",
+  "cues": {
+   "s": [
+    "delay"
+   ],
+   "r": [
+    "require"
+   ]
+  },
+  "t": [
+   [
+    "tobacco",
+    "Mixed"
+   ]
+  ]
+ },
+ {
+  "title": "National Emission Standards for Hazardous Air Pollutants: Coal- and Oil-Fired Electric Utility Steam Generating Units-Revocation of the 2020 Reconsideration and Affirmation of the Appropriate and Necessary Supplemental Finding",
+  "abstract": "After consideration of public comments, the EPA is revoking a May 22, 2020 finding that it is not appropriate and necessary to regulate coal- and oil-fired electric utility steam generating units (EGUs) under Clean Air Act (CAA) section 112, and concluding, as it did in its April 25, 2016 finding, t",
+  "prio": "Other Significant",
+  "dir": "Mixed",
+  "conf": "Medium",
+  "cues": {
+   "s": [
+    "appropriat"
+   ],
+   "r": [
+    "emission",
+    "pollut",
+    "revok",
+    "standards"
+   ]
+  },
+  "t": [
+   [
+    "utilities",
+    "Restrictive"
+   ],
+   [
+    "oilgas",
+    "Restrictive"
+   ],
+   [
+    "coal",
+    "Restrictive"
+   ],
+   [
+    "cleanenergy",
+    "Stimulus"
+   ]
+  ]
+ },
+ {
+  "title": "Defense Federal Acquisition Regulation Supplement: Restriction on Acquisition of Personal Protective Equipment and Certain Items From Non-Allied Foreign Nations (DFARS Case 2022-D009)",
+  "abstract": "DoD is adopting as final, with changes, an interim rule amending the Defense Federal Acquisition Regulation Supplement (DFARS) to implement a section of the National Defense Authorization Act for Fiscal Year 2022 that restricts the acquisition of personal protective equipment and certain other items",
+  "prio": "Other Significant",
+  "dir": "Restrictive",
+  "conf": "Medium",
+  "cues": {
+   "s": [],
+   "r": [
+    "restrict"
+   ]
+  },
+  "t": [
+   [
+    "defense",
+    "Restrictive"
+   ]
+  ]
+ },
+ {
+  "title": "Older Americans Act: Grants to State and Community Programs on Aging; Grants to Indian Tribes and Native Hawaiian Grantees for Supportive, Nutrition, and Caregiver Services; Grants for Supportive and Nutritional Services to Older Hawaiian Natives; and Allotments for Vulnerable Elder Rights Protection Activities",
+  "abstract": "ACL is issuing this final rule to modernize the implementing regulations of the Older Americans Act of 1965 (\"the Act\" or OAA). These changes advance the policy goals of the Act as articulated by Congress, including equity in service delivery, accountability for funds expended, and clarity of admini",
+  "prio": "Other Significant",
+  "dir": "Stimulus",
+  "conf": "Medium",
+  "cues": {
+   "s": [
+    "grants",
+    "moderniz"
+   ],
+   "r": [
+    "accountability"
+   ]
+  },
+  "t": [
+   [
+    "food",
+    "Stimulus"
+   ]
+  ]
+ },
+ {
+  "title": "Non-Compete Clause Rule; Extension of Comment Period",
+  "abstract": "The Federal Trade Commission (\"FTC\" or \"Commission\") is extending the deadline for filing comments on its notice of proposed rulemaking (\"NPRM\") regarding the Non-Compete Clause Rule.",
+  "prio": "Economically Significant",
+  "dir": "Unclear",
+  "conf": "Low",
+  "cues": {
+   "s": [],
+   "r": []
+  },
+  "t": [
+   [
+    "sector:XLY",
+    "Unclear"
+   ]
+  ]
+ },
+ {
+  "title": "Streamlining Program Requirements and Improving Integrity in the Summer Food Service Program (SFSP)",
+  "abstract": "This rulemaking amends the Summer Food Service Program (SFSP) regulations to strengthen program integrity by clarifying, simplifying, and streamlining program administration to facilitate compliance with program requirements. Through this final rule, USDA is codifying changes to the regulations that",
+  "prio": "Other Significant",
+  "dir": "Mixed",
+  "conf": "Low",
+  "cues": {
+   "s": [
+    "streamlin"
+   ],
+   "r": [
+    "require"
+   ]
+  },
+  "t": [
+   [
+    "agri",
+    "Mixed"
+   ],
+   [
+    "food",
+    "Mixed"
+   ]
+  ]
+ },
+ {
+  "title": "Federal Motor Vehicle Safety Standards; V2V Communications",
+  "abstract": "The National Highway Traffic Safety Administration withdraws a previous proposal to create a new Federal Motor Vehicle Safety Standard requiring vehicle-to-vehicle (V2V) communications in new light vehicles. After the advent of new V2V communications protocol, and after a recent Federal Communicatio",
+  "prio": "Economically Significant",
+  "dir": "Restrictive",
+  "conf": "Medium",
+  "cues": {
+   "s": [
+    "withdraw"
+   ],
+   "r": [
+    "safety standard",
+    "standard",
+    "standards"
+   ]
+  },
+  "t": [
+   [
+    "autos",
+    "Restrictive"
+   ]
+  ]
+ },
+ {
+  "title": "Supplemental Nutrition Assistance Program: Program Purpose and Work Requirement Provisions of the Fiscal Responsibility Act of 2023",
+  "abstract": "The U.S. Department of Agriculture (USDA) Food and Nutrition Service is extending the public comment period on the proposed rule, \"Supplemental Nutrition Assistance Program: Program Purpose and Work Requirement Provisions of the Fiscal Responsibility Act of 2023,\" which was published in the Federal ",
+  "prio": "Other Significant",
+  "dir": "Restrictive",
+  "conf": "Medium",
+  "cues": {
+   "s": [],
+   "r": [
+    "require"
+   ]
+  },
+  "t": [
+   [
+    "agri",
+    "Restrictive"
+   ],
+   [
+    "food",
+    "Restrictive"
+   ]
+  ]
+ },
+ {
+  "title": "Expansion of End-User Controls To Cover Affiliates of Certain Listed Entities",
+  "abstract": "In this interim final rule (IFR), the Bureau of Industry and Security (BIS) amends the Export Administration Regulations (EAR) to address diversion concerns involving entities on the Entity List and certain other restricted end users. Under this IFR, any entity that is at least 50 percent owned by o",
+  "prio": "Other Significant",
+  "dir": "Mixed",
+  "conf": "Low",
+  "cues": {
+   "s": [
+    "expansion"
+   ],
+   "r": [
+    "controls",
+    "end use",
+    "entity list",
+    "limit",
+    "restrict",
+    "sanction"
+   ]
+  },
+  "t": [
+   [
+    "defense",
+    "Mixed"
+   ]
+  ]
+ },
+ {
+  "title": "Improving Transparency Into Pharmacy Benefit Manager Fee Disclosure; Extension of Comment Period",
+  "abstract": "This document extends the comment period on the Department's Improving Transparency Into Pharmacy Benefit Manager Fee Disclosure proposed rule. The proposed rule would require providers of pharmacy benefit management services and affiliated providers of brokerage and consulting services to disclose ",
+  "prio": "Other Significant",
+  "dir": "Restrictive",
+  "conf": "Medium",
+  "cues": {
+   "s": [
+    "appropriat",
+    "exempt"
+   ],
+   "r": [
+    "disclos",
+    "fee",
+    "prohibit",
+    "require"
+   ]
+  },
+  "t": [
+   [
+    "pharma",
+    "Restrictive"
+   ],
+   [
+    "providers",
+    "Restrictive"
+   ]
+  ]
+ },
+ {
+  "title": "Defining Larger Participants of the Automobile Financing Market",
+  "abstract": "The Consumer Financial Protection Bureau (CFPB or Bureau) is seeking information to assist it in considering whether to propose a rule to amend the test to define larger participants in the automobile financing market established by the Bureau's Defining Larger Participants of the Automobile Financi",
+  "prio": "Other Significant",
+  "dir": "Unclear",
+  "conf": "Low",
+  "cues": {
+   "s": [],
+   "r": []
+  },
+  "t": [
+   [
+    "autos",
+    "Unclear"
+   ]
+  ]
+ },
+ {
+  "title": "Office of the Attorney General; Home Confinement Under the Coronavirus Aid, Relief, and Economic Security (CARES) Act",
+  "abstract": "The Coronavirus Aid, Relief, and Economic Security Act (\"CARES Act\") authorizes the Director of the Bureau of Prisons (\"Director\"), during the covered emergency period and upon a finding by the Attorney General that emergency conditions resulting from the Coronavirus Disease 2019 (\"COVID-19\") pandem",
+  "prio": "Other Significant",
+  "dir": "Stimulus",
+  "conf": "Medium",
+  "cues": {
+   "s": [
+    "relief"
+   ],
+   "r": []
+  },
+  "t": [
+   [
+    "software",
+    "Stimulus"
+   ],
+   [
+    "defense",
+    "Stimulus"
+   ]
+  ]
+ },
+ {
+  "title": "Revisions and Confidentiality Determinations for Data Elements Under the Greenhouse Gas Reporting Rule",
+  "abstract": "The EPA is issuing this supplemental proposal that would amend specific provisions in the Greenhouse Gas Reporting Rule to improve the quality and consistency of the rule by providing for the collection of improved data that would better inform and be relevant to a wide variety of Clean Air Act prov",
+  "prio": "Other Significant",
+  "dir": "Restrictive",
+  "conf": "High",
+  "cues": {
+   "s": [],
+   "r": [
+    "emission",
+    "greenhouse",
+    "recordkeeping",
+    "reporting requirement",
+    "require"
+   ]
+  },
+  "t": [
+   [
+    "cleanenergy",
+    "Stimulus"
+   ]
+  ]
+ },
+ {
+  "title": "Proposal of Special Measure Regarding Al-Huda Bank, as a Foreign Financial Institution of Primary Money Laundering Concern",
+  "abstract": "FinCEN is issuing a notice of proposed rulemaking (NPRM), pursuant to section 311 of the USA PATRIOT Act, that proposes prohibiting the opening or maintaining of a correspondent account in the United States for, or on behalf of, Al-Huda Bank, a foreign financial institution based in Iraq found to be",
+  "prio": "Other Significant",
+  "dir": "Mixed",
+  "conf": "Low",
+  "cues": {
+   "s": [
+    "opening"
+   ],
+   "r": [
+    "prohibit"
+   ]
+  },
+  "t": [
+   [
+    "banks",
+    "Mixed"
+   ]
+  ]
+ },
+ {
+  "title": "Drug Establishment Registration and Drug Listing Requirements for Establishments Engaged in Distributed Manufacturing and Certain Foreign Establishments",
+  "abstract": "The Food and Drug Administration (FDA, the Agency, or we) is proposing to amend the drug establishment registration and drug listing requirements with respect to establishments engaged in distributed manufacturing and foreign drug establishments. This action, if finalized, will provide a pathway for",
+  "prio": "Other Significant",
+  "dir": "Restrictive",
+  "conf": "Medium",
+  "cues": {
+   "s": [],
+   "r": [
+    "require"
+   ]
+  },
+  "t": [
+   [
+    "food",
+    "Restrictive"
+   ],
+   [
+    "pharma",
+    "Restrictive"
+   ]
+  ]
+ },
+ {
+  "title": "Prohibition on Creditors and Consumer Reporting Agencies Concerning Medical Information (Regulation V)",
+  "abstract": "",
+  "prio": "Other Significant",
+  "dir": "Restrictive",
+  "conf": "Medium",
+  "cues": {
+   "s": [],
+   "r": [
+    "prohibit"
+   ]
+  },
+  "t": [
+   [
+    "sector:XLF",
+    "Restrictive"
+   ]
+  ]
+ },
+ {
+  "title": "Child Nutrition Program Integrity",
+  "abstract": "This action implements statutory requirements and policy improvements to strengthen administrative oversight and operational performance of the Child Nutrition Programs.",
+  "prio": "Other Significant",
+  "dir": "Restrictive",
+  "conf": "Medium",
+  "cues": {
+   "s": [],
+   "r": [
+    "oversight",
+    "require"
+   ]
+  },
+  "t": [
+   [
+    "agri",
+    "Restrictive"
+   ],
+   [
+    "food",
+    "Restrictive"
+   ]
+  ]
+ },
+ {
+  "title": "Radioactive Source Security and Accountability",
+  "abstract": "The U.S. Nuclear Regulatory Commission (NRC) is discontinuing the rulemaking activity, \"Radioactive Source Security and Accountability.\" The purpose of this document is to inform members of the public that this rulemaking activity is being discontinued and to provide a brief discussion of the NRC's ",
+  "prio": "Other Significant",
+  "dir": "Restrictive",
+  "conf": "Medium",
+  "cues": {
+   "s": [
+    "dereg"
+   ],
+   "r": [
+    "accountability"
+   ]
+  },
+  "t": [
+   [
+    "nuclear",
+    "Restrictive"
+   ],
+   [
+    "media",
+    "Restrictive"
+   ]
+  ]
+ },
+ {
+  "title": "Reduction in Force; Correction",
+  "abstract": "The Office of Personnel Management (OPM) published a final rule in the Federal Register on August 3, 2026, concerning reduction in force. That document contained typographical and clerical errors in amendatory instructions and in the regulatory text. This document corrects the final rule.",
+  "prio": "Other Significant",
+  "dir": "Unclear",
+  "conf": "Low",
+  "cues": {
+   "s": [],
+   "r": []
+  },
+  "t": []
+ },
+ {
+  "title": "Commerce Control List Additions and Revisions; Implementation of Controls on Advanced Technologies Consistent With Controls Implemented by International Partners",
+  "abstract": "The Bureau of Industry and Security (BIS) is implementing export controls on several semiconductor, quantum, and additive manufacturing items for national security and foreign policy reasons. This rule adds new Export Control Classification Numbers (ECCNs) to the Commerce Control List, revises exist",
+  "prio": "Other Significant",
+  "dir": "Restrictive",
+  "conf": "High",
+  "cues": {
+   "s": [],
+   "r": [
+    "control",
+    "controls",
+    "export control",
+    "require"
+   ]
+  },
+  "t": [
+   [
+    "semis",
+    "Restrictive"
+   ]
+  ]
+ },
+ {
+  "title": "Proposed Rule: Child Nutrition Programs: Aligning Program Requirements With the 2025-2030 Dietary Guidelines for Americans",
+  "abstract": "This rulemaking proposes changes to align Child Nutrition Program requirements with the goals of the Dietary Guidelines for Americans, 2025-2030. Several provisions emphasize providing more whole foods, promoting protein foods, limiting highly processed foods, and simplifying Program requirements in",
+  "prio": "Other Significant",
+  "dir": "Restrictive",
+  "conf": "Medium",
+  "cues": {
+   "s": [
+    "promot"
+   ],
+   "r": [
+    "limit",
+    "require"
+   ]
+  },
+  "t": [
+   [
+    "agri",
+    "Restrictive"
+   ],
+   [
+    "food",
+    "Restrictive"
+   ]
+  ]
+ },
+ {
+  "title": "User Fees for Inspected Towing Vessels",
+  "abstract": "The Coast Guard is updating its user fees for seagoing towing vessels that are 300 gross tons or more and revising user fees for other inspected towing vessels. The Coast Guard is issuing these updates because it is required to establish and maintain a fair fee for its vessel inspection services and",
+  "prio": "Other Significant",
+  "dir": "Restrictive",
+  "conf": "Medium",
+  "cues": {
+   "s": [
+    "streamlin"
+   ],
+   "r": [
+    "fees",
+    "require"
+   ]
+  },
+  "t": [
+   [
+    "transport",
+    "Restrictive"
+   ]
+  ]
+ },
+ {
+  "title": "Amendments to National Marine Sanctuary Regulations",
+  "abstract": "The National Oceanic and Atmospheric Administration (NOAA) is amending the National Marine Sanctuaries program regulations. This interim final rule updates and reorganizes the existing regulations, eliminates redundancies across the sanctuary regulations, eliminates outmoded regulations, adopts stan",
+  "prio": "Other Significant",
+  "dir": "Restrictive",
+  "conf": "Medium",
+  "cues": {
+   "s": [],
+   "r": [
+    "standard"
+   ]
+  },
+  "t": []
+ },
+ {
+  "title": "Identification (ID) Cards for Members of the Uniformed Services, Their Dependents, and Other Eligible Individuals; Correction",
+  "abstract": "The DoD is correcting a final rule that published in the Federal Register on February 14, 2024. The rule finalized eligibility requirements for ID cards issued to uniformed service members, their dependents, and other DoD individuals. These cards are used for proof of identity, DoD affiliation, and ",
+  "prio": "Other Significant",
+  "dir": "Restrictive",
+  "conf": "Medium",
+  "cues": {
+   "s": [],
+   "r": [
+    "require"
+   ]
+  },
+  "t": []
+ },
+ {
+  "title": "Reinvigorating Merit-Based Hiring Through Candidate Ranking in the Competitive and Excepted Service (Rule of Many)",
+  "abstract": "The Office of Personnel Management (OPM) is issuing this final rule to implement changes authorized by the National Defense Authorization Act (NDAA) for Fiscal Year 2019 governing the selection of candidates from competitive lists of eligibles. These changes are meant to encourage the use of rigorou",
+  "prio": "Other Significant",
+  "dir": "Stimulus",
+  "conf": "Medium",
+  "cues": {
+   "s": [
+    "expand",
+    "flexib"
+   ],
+   "r": []
+  },
+  "t": [
+   [
+    "defense",
+    "Stimulus"
+   ]
+  ]
+ },
+ {
+  "title": "Modifications to the Regulations Implementing Section 503 of the Rehabilitation Act of 1973, as Amended; Extension of Comment Period",
+  "abstract": "On July 1, 2025, the U.S. Department of Labor (DOL) published a Notice of Proposed Rulemaking (NPRM) to revise the implementing regulations for Section 503 of the Rehabilitation Act of 1973, as amended. The comment period for the NPRM was scheduled to close on September 2, 2025. With this notice doc",
+  "prio": "Other Significant",
+  "dir": "Unclear",
+  "conf": "Low",
+  "cues": {
+   "s": [],
+   "r": []
+  },
+  "t": []
+ },
+ {
+  "title": "Perfluoroalkyl and Polyfluoroalkyl Substances (PFAS) Data Reporting and Recordkeeping Under the Toxic Substances Control Act (TSCA); Change to Submission Period and Technical Correction",
+  "abstract": "The Environmental Protection Agency (EPA or Agency) is taking direct final action to amend the Toxic Substances Control Act (TSCA) regulation with reporting and recordkeeping requirements for perfluoroalkyl and polyfluoroalkyl substances (PFAS). As promulgated in October 2023, the regulation require",
+  "prio": "Other Significant",
+  "dir": "Restrictive",
+  "conf": "High",
+  "cues": {
+   "s": [],
+   "r": [
+    "control",
+    "recordkeeping",
+    "require"
+   ]
+  },
+  "t": [
+   [
+    "chemicals",
+    "Restrictive"
+   ]
+  ]
+ },
+ {
+  "title": "Clinical Laboratory Improvement Amendments (CLIA) Proficiency Testing Related to Analytes and Acceptable Performance; Correction",
+  "abstract": "In the July 11, 2022 issue of the Federal Register, we published a final rule that updated proficiency testing (PT) regulations under the Clinical Laboratory Improvement Amendments of 1988 (CLIA) to address current analytes (that is, substances or constituents for which the laboratory conducts testi",
+  "prio": "Other Significant",
+  "dir": "Unclear",
+  "conf": "Low",
+  "cues": {
+   "s": [],
+   "r": []
+  },
+  "t": [
+   [
+    "sector:XLV",
+    "Unclear"
+   ]
+  ]
+ },
+ {
+  "title": "Approval of American Society of Mechanical Engineers' Code Cases",
+  "abstract": "The U.S. Nuclear Regulatory Commission (NRC) is amending its regulations to incorporate by reference revisions of three regulatory guides to approve new, revised, and reaffirmed code cases published by the American Society of Mechanical Engineers. The NRC is also incorporating by reference one NRC N",
+  "prio": "Other Significant",
+  "dir": "Stimulus",
+  "conf": "Medium",
+  "cues": {
+   "s": [
+    "approv"
+   ],
+   "r": [
+    "standard"
+   ]
+  },
+  "t": [
+   [
+    "nuclear",
+    "Stimulus"
+   ],
+   [
+    "utilities",
+    "Stimulus"
+   ],
+   [
+    "transport",
+    "Stimulus"
+   ]
+  ]
+ },
+ {
+  "title": "Ensuring Safe Accommodations for Air Travelers With Disabilities Using Wheelchairs",
+  "abstract": "The Department is extending through June 12, 2024, the period for interested persons to submit comments to its proposed rule on Ensuring Safe Accommodations for Air Travelers with Disabilities Using Wheelchairs.",
+  "prio": "Other Significant",
+  "dir": "Unclear",
+  "conf": "Low",
+  "cues": {
+   "s": [],
+   "r": []
+  },
+  "t": [
+   [
+    "gaming",
+    "Unclear"
+   ]
+  ]
+ },
+ {
+  "title": "Bipartisan Safer Communities Act of 2022-Criteria for National Instant Criminal Background Check System (\u201cNICS\u201d) Background Checks of Firearm Handlers",
+  "abstract": "The United States Department of Justice (\"Department\") is amending several of its regulations pertaining to the National Instant Criminal Background Check System (\"NICS\" or \"system\") of the Federal Bureau of Investigation (\"FBI\") to authorize Federal Firearm Licensees (\"FFLs\" or \"licensees\") to use ",
+  "prio": "Other Significant",
+  "dir": "Restrictive",
+  "conf": "Medium",
+  "cues": {
+   "s": [],
+   "r": [
+    "investigat"
+   ]
+  },
+  "t": [
+   [
+    "software",
+    "Restrictive"
+   ],
+   [
+    "telecom",
+    "Restrictive"
+   ]
+  ]
+ },
+ {
+  "title": "Postal Costing",
+  "abstract": "Due to recent legislation, the Commission is initiating a review of regulations that relate to postal cost attribution in order to determine whether any revisions to those regulations, or to any analytical principles (including any costing methodologies or cost models) used in postal cost attributio",
+  "prio": "Other Significant",
+  "dir": "Stimulus",
+  "conf": "Medium",
+  "cues": {
+   "s": [
+    "appropriat"
+   ],
+   "r": []
+  },
+  "t": []
+ },
+ {
+  "title": "Export Administration Regulations: Crime Controls and Expansion/Update of U.S. Persons Controls; Extension of Comment Period",
+  "abstract": "On July 29, 2024, the Bureau of Industry and Security (BIS) published in the Federal Register a proposed rule, \"Export Administration Regulations: Crime Controls and Expansion/Update of U.S. Persons Controls\" with comments originally due September 27, 2024. This notification extends the deadline for",
+  "prio": "Other Significant",
+  "dir": "Mixed",
+  "conf": "Low",
+  "cues": {
+   "s": [
+    "expansion"
+   ],
+   "r": [
+    "controls"
+   ]
+  },
+  "t": [
+   [
+    "sector:XLK",
+    "Mixed"
+   ]
+  ]
+ },
+ {
+  "title": "Clean Water Act Hazardous Substance Worst Case Discharge Planning Regulations",
+  "abstract": "The Clean Water Act (CWA) states that regulations shall be issued which require an owner or operator of a facility to prepare and submit a plan for responding, to the maximum extent practicable, to a worst case discharge, and to a substantial threat of such a discharge, of a hazardous substance. The",
+  "prio": "Other Significant",
+  "dir": "Restrictive",
+  "conf": "Medium",
+  "cues": {
+   "s": [],
+   "r": [
+    "require"
+   ]
+  },
+  "t": [
+   [
+    "sector:XLE",
+    "Restrictive"
+   ],
+   [
+    "sector:XLU",
+    "Restrictive"
+   ],
+   [
+    "sector:XLB",
+    "Restrictive"
+   ]
+  ]
+ },
+ {
+  "title": "Energy Conservation Program: Energy Conservation Standards for Conventional Cooking Tops",
+  "abstract": "DOE is proposing to rescind the amended design requirements for conventional cooking tops. This will return the design requirements for conventional cooking tops to the standards for kitchen ranges and ovens set by Congress: Gas kitchen ranges and ovens having an electrical supply cord shall not be ",
+  "prio": "Economically Significant",
+  "dir": "Restrictive",
+  "conf": "Medium",
+  "cues": {
+   "s": [
+    "rescind"
+   ],
+   "r": [
+    "require",
+    "standards"
+   ]
+  },
+  "t": [
+   [
+    "sector:XLE",
+    "Restrictive"
+   ],
+   [
+    "sector:XLU",
+    "Restrictive"
+   ]
+  ]
+ },
+ {
+  "title": "Appellate Procedures for the Board of Immigration Appeals",
+  "abstract": "In February 2026, the Department issued an interim final rule (\"IFR\"), effective March 9, 2026, to streamline Board of Immigration Appeals (\"Board\" or \"BIA\") procedures. The IFR's comment period closed on April 8, 2026. In this final rule, the Department responds to comments received and finalizes t",
+  "prio": "Other Significant",
+  "dir": "Stimulus",
+  "conf": "Medium",
+  "cues": {
+   "s": [
+    "streamlin"
+   ],
+   "r": []
+  },
+  "t": []
+ },
+ {
+  "title": "American Society of Mechanical Engineers Code Cases and Update Frequency; Correction",
+  "abstract": "The U.S. Nuclear Regulatory Commission (NRC) is correcting a proposed rule that was published in the Federal Register on March 6, 2023, regarding changes to its regulations to incorporate by reference proposed revisions of three regulatory guides, which would approve new, revised, and reaffirmed cod",
+  "prio": "Other Significant",
+  "dir": "Stimulus",
+  "conf": "Medium",
+  "cues": {
+   "s": [
+    "approv"
+   ],
+   "r": []
+  },
+  "t": [
+   [
+    "nuclear",
+    "Stimulus"
+   ]
+  ]
+ },
+ {
+  "title": "Establishment Registration and Product Listing for Tobacco Products",
+  "abstract": "The Food and Drug Administration (FDA, the Agency, or we) is proposing regulations to prescribe the format, content, and procedures for establishment registration and tobacco product listing. Complete and accurate establishment registration and product listing information is important to accomplish ",
+  "prio": "Other Significant",
+  "dir": "Restrictive",
+  "conf": "Medium",
+  "cues": {
+   "s": [],
+   "r": [
+    "require"
+   ]
+  },
+  "t": [
+   [
+    "tobacco",
+    "Restrictive"
+   ],
+   [
+    "food",
+    "Restrictive"
+   ],
+   [
+    "pharma",
+    "Restrictive"
+   ]
+  ]
+ },
+ {
+  "title": "Modernizing H-1B Requirements, Providing Flexibility in the F-1 Program, and Program Improvements Affecting Other Nonimmigrant Workers",
+  "abstract": "The U.S. Department of Homeland Security (DHS) proposes to amend its regulations governing H-1B specialty occupation workers to modernize and improve the efficiency of the H-1B program, add benefits and flexibilities, and improve integrity measures. Some of the proposed provisions would narrowly imp",
+  "prio": "Other Significant",
+  "dir": "Stimulus",
+  "conf": "Medium",
+  "cues": {
+   "s": [
+    "flexib",
+    "moderniz"
+   ],
+   "r": [
+    "require"
+   ]
+  },
+  "t": [
+   [
+    "brokers",
+    "Stimulus"
+   ]
+  ]
+ },
+ {
+  "title": "Screening the Ready Reserve",
+  "abstract": "As part of the continuing response to coronavirus disease 2019 (COVID-19), DoD has revised the Code of Federal Regulations (CFR) to aid civilian employers in more quickly identifying key employees so the Department can better understand the capacity and capability available to support the response t",
+  "prio": "Other Significant",
+  "dir": "Stimulus",
+  "conf": "Medium",
+  "cues": {
+   "s": [
+    "support"
+   ],
+   "r": []
+  },
+  "t": [
+   [
+    "defense",
+    "Stimulus"
+   ]
+  ]
+ },
+ {
+  "title": "Dairy Donation Program",
+  "abstract": "On September 1, 2021, the Agricultural Marketing Service (AMS) amended the provisions of the Milk Donation Reimbursement Program through September 1, 2023, and added regulations for the Dairy Donation Program, on an interim basis, set to expire September 1, 2023. On August 24, 2023, AMS published a ",
+  "prio": "Other Significant",
+  "dir": "Restrictive",
+  "conf": "Medium",
+  "cues": {
+   "s": [],
+   "r": [
+    "oversight"
+   ]
+  },
+  "t": [
+   [
+    "agri",
+    "Restrictive"
+   ],
+   [
+    "food",
+    "Restrictive"
+   ]
+  ]
+ },
+ {
+  "title": "International Traffic in Arms Regulations: U.S. Munitions List Targeted Revisions; Correction",
+  "abstract": "The Department of State is correcting a rulemaking that appeared in the Federal Register on August 27, 2025. An asterisk was inadvertently omitted from the amendatory text.",
+  "prio": "Other Significant",
+  "dir": "Unclear",
+  "conf": "Low",
+  "cues": {
+   "s": [],
+   "r": []
+  },
+  "t": []
+ },
+ {
+  "title": "Collection or Recovery by VA for Humanitarian Care or Services and for Certain Other Care and Services",
+  "abstract": "The Department of Veterans Affairs (VA) adopts as final, with a minor technical change, a proposed rule to revise its regulations concerning reimbursement rates for health care that VA provides to individuals who are not otherwise eligible for such care as veterans or other VA beneficiaries. This ru",
+  "prio": "Other Significant",
+  "dir": "Unclear",
+  "conf": "Low",
+  "cues": {
+   "s": [],
+   "r": []
+  },
+  "t": [
+   [
+    "gaming",
+    "Unclear"
+   ]
+  ]
+ },
+ {
+  "title": "Medicare Program; Hospital Inpatient Prospective Payment Systems for Acute Care Hospitals; Changes to Medicare Graduate Medical Education Payments for Teaching Hospitals; Changes to Organ Acquisition Payment Policies",
+  "abstract": "This final rule with comment period finalizes certain provisions of the fiscal year 2022 IPPS/LTCH PPS proposed rule. These provisions implement policies based on legislative changes relative to Medicare graduate medical education (GME) for teaching hospitals provided by sections 126, 127, and 131 o",
+  "prio": "Economically Significant",
+  "dir": "Stimulus",
+  "conf": "Medium",
+  "cues": {
+   "s": [
+    "appropriat"
+   ],
+   "r": []
+  },
+  "t": [
+   [
+    "providers",
+    "Stimulus"
+   ]
+  ]
+ },
+ {
+  "title": "Food Standards; General Principles and Food Standards Modernization; Withdrawal of Proposed Rule",
+  "abstract": "The Food and Drug Administration (FDA) and the Food Safety and Inspection Service (FSIS) (jointly, we) are announcing the withdrawal of the proposed rule entitled \"General Principles and Food Standards Modernization,\" which published in the Federal Register of May 20, 2005. FDA and FSIS are taking t",
+  "prio": "Other Significant",
+  "dir": "Stimulus",
+  "conf": "High",
+  "cues": {
+   "s": [
+    "moderniz",
+    "withdraw"
+   ],
+   "r": [
+    "standards"
+   ]
+  },
+  "t": [
+   [
+    "food",
+    "Stimulus"
+   ],
+   [
+    "pharma",
+    "Stimulus"
+   ]
+  ]
+ },
+ {
+  "title": "Protection of Stratospheric Ozone: Determination 39 for the Significant New Alternatives Policy Program",
+  "abstract": "This determination of acceptability expands the list of acceptable substitutes pursuant to the U.S. Environmental Protection Agency's Significant New Alternatives Policy program. This action lists four substitutes as acceptable additional substitutes for use in the refrigeration and air conditioning",
+  "prio": "Other Significant",
+  "dir": "Stimulus",
+  "conf": "Medium",
+  "cues": {
+   "s": [
+    "expand"
+   ],
+   "r": []
+  },
+  "t": [
+   [
+    "sector:XLE",
+    "Stimulus"
+   ],
+   [
+    "sector:XLU",
+    "Stimulus"
+   ],
+   [
+    "sector:XLB",
+    "Stimulus"
+   ]
+  ]
+ },
+ {
+  "title": "Federal Travel Regulation; Alternative Fuel Vehicle Usage During Relocations",
+  "abstract": "Consistent with the Executive Order (E.O.) on Catalyzing Clean Energy Industries and Jobs Through Federal Sustainability, GSA is proposing to amend the Federal Travel Regulation (FTR) to allow agencies greater flexibility for authorizing shipment of a relocating employee's alternative fuel-based pri",
+  "prio": "Other Significant",
+  "dir": "Stimulus",
+  "conf": "Medium",
+  "cues": {
+   "s": [
+    "flexib"
+   ],
+   "r": []
+  },
+  "t": [
+   [
+    "cleanenergy",
+    "Stimulus"
+   ],
+   [
+    "gaming",
+    "Stimulus"
+   ]
+  ]
+ },
+ {
+  "title": "Modernization Updates to Standards of Ethical Conduct for Employees of the Executive Branch",
+  "abstract": "The U.S. Office of Government Ethics (OGE) requests comments on proposed changes to the Standards of Ethical Conduct for Employees of the Executive Branch (Standards). The proposed amendments seek to update the Standards based on OGE's experience gained from application of the regulation since its i",
+  "prio": "Other Significant",
+  "dir": "Mixed",
+  "conf": "Low",
+  "cues": {
+   "s": [
+    "moderniz"
+   ],
+   "r": [
+    "standards"
+   ]
+  },
+  "t": []
+ },
+ {
+  "title": "COVID-19 Vaccination and Testing; Emergency Temporary Standard",
+  "abstract": "The period for submitting public comments is being extended by 45 days to allow stakeholders interested in the COVID-19 vaccination and testing emergency temporary standard (ETS) additional time to review the ETS and collect information and data necessary for comment.",
+  "prio": "Economically Significant",
+  "dir": "Restrictive",
+  "conf": "Medium",
+  "cues": {
+   "s": [],
+   "r": [
+    "standard"
+   ]
+  },
+  "t": [
+   [
+    "sector:XLI",
+    "Restrictive"
+   ]
+  ]
+ },
+ {
+  "title": "Public Access to Information",
+  "abstract": "The Department of State (the Department) finalizes the proposed rule it published on March 3, 2020, relating to the availability to the public of information that is under the control of the Department. These changes were prompted by changes in the law governing disclosure of such information, inclu",
+  "prio": "Other Significant",
+  "dir": "Restrictive",
+  "conf": "Medium",
+  "cues": {
+   "s": [],
+   "r": [
+    "control",
+    "disclos"
+   ]
+  },
+  "t": [
+   [
+    "software",
+    "Restrictive"
+   ]
+  ]
+ },
+ {
+  "title": "Improving Transparency Into Pharmacy Benefit Manager Fee Disclosure",
+  "abstract": "The Department is proposing a regulation that would require providers of pharmacy benefit management services and affiliated providers of brokerage and consulting services to disclose information about their compensation to fiduciaries of self-insured group health plans subject to the Employee Retir",
+  "prio": "Other Significant",
+  "dir": "Restrictive",
+  "conf": "Medium",
+  "cues": {
+   "s": [
+    "exempt"
+   ],
+   "r": [
+    "disclos",
+    "fee",
+    "prohibit",
+    "require"
+   ]
+  },
+  "t": [
+   [
+    "pharma",
+    "Restrictive"
+   ],
+   [
+    "providers",
+    "Restrictive"
+   ]
+  ]
+ }
+]
