@@ -54,37 +54,89 @@ def _off(h: int) -> int:
     return 0 if h > 0 else h
 
 
-class Prices:
-    """Excess return (fund minus SPY) for every start day and window length, plus each fund's normal range."""
+BASELINES = {
+    "beta": "Market-adjusted: fund return minus SPY's return times the fund's beta (how much it usually moves with the market)",
+    "own60": "Own recent trend: fund return minus its own average drift over the prior 60 trading days, in units of its recent volatility",
+    "beta60": "Recent market link: fund return minus SPY's return times a beta re-estimated over the prior 60 trading days, in units of recent volatility",
+}
+LOOKBACK = 60
 
-    def __init__(self, days: list[str], px: dict[str, dict[str, float]]):
+
+class Prices:
+    """Abnormal return for every fund, start day and window length, plus each fund's normal range.
+
+    mode picks what "normal" means (see BASELINES). Displayed moves (move()) are always the
+    market-adjusted percentage so the page shows returns; the tests use the chosen mode.
+    """
+
+    def __init__(self, days: list[str], px: dict[str, dict[str, float]], mode: str = "beta"):
         self.days = days
+        self.mode = mode
         self.T = len(days)
         spy = np.array([px["SPY"].get(d, np.nan) for d in days], dtype=float)
         self.funds = sorted(t for t in px if t != "SPY")
         self.fi = {f: i for i, f in enumerate(self.funds)}
         P = np.array([[px[f].get(d, np.nan) for d in days] for f in self.funds], dtype=float)
-        # Market beta of each fund (daily returns against SPY). Utilities and staples move about half as much
-        # as the market, so "fund minus SPY" would make them look like they jump whenever the market falls.
-        # The excess return here is fund return minus beta x SPY return.
         with np.errstate(all="ignore"):
-            rf = P[:, 1:] / P[:, :-1] - 1
+            rf = P[:, 1:] / P[:, :-1] - 1             # daily return from day t to t+1, stored at t
             rm = spy[1:] / spy[:-1] - 1
             self.beta = np.ones(len(self.funds))
             for i in range(len(self.funds)):
                 ok = ~np.isnan(rf[i]) & ~np.isnan(rm)
                 if ok.sum() > 120:
                     self.beta[i] = float(np.cov(rf[i][ok], rm[ok])[0, 1] / np.var(rm[ok], ddof=1))
-        self.ex, self.mean, self.lo, self.hi = {}, {}, {}, {}
-        for L in sorted({_len(h) for h in H} | {2, 6, 21}):
+        Ls = sorted({_len(h) for h in H} | {2, 6, 21})
+        self.disp = {}
+        for L in Ls:
             e = np.full((len(self.funds), self.T), np.nan)
             if self.T > L:
                 e[:, :self.T - L] = (P[:, L:] / P[:, :-L] - 1) - self.beta[:, None] * (spy[L:] / spy[:-L] - 1)
-            self.ex[L] = e
+            self.disp[L] = e
+        if mode == "beta":
+            self.ex = self.disp
+        else:
+            self.ex = self._rolling(rf, rm, Ls, mode)
+        self.mean, self.lo, self.hi = {}, {}, {}
+        for L, e in self.ex.items():
             with np.errstate(all="ignore"):
                 self.mean[L] = np.nanmean(e, axis=1)
                 self.lo[L] = np.nanpercentile(e, 100 * TAIL, axis=1)
                 self.hi[L] = np.nanpercentile(e, 100 * (1 - TAIL), axis=1)
+
+    def _rolling(self, rf, rm, Ls, mode):
+        """Window move judged against the prior LOOKBACK days only, as a z-score."""
+        F, N = rf.shape
+        rf = np.nan_to_num(rf); rmz = np.nan_to_num(rm)[None, :].repeat(F, 0)
+        c = lambda x: np.concatenate([np.zeros((F, 1)), np.cumsum(x, axis=1)], axis=1)
+        Sf, Sm, Sff, Smm, Sfm = c(rf), c(rmz), c(rf * rf), c(rmz * rmz), c(rf * rmz)
+        out = {}
+        s = np.arange(self.T)
+        lo = s - LOOKBACK
+        ok = lo >= 0
+        lo_c = np.clip(lo, 0, N); s_c = np.clip(s, 0, N)
+        n = LOOKBACK
+        with np.errstate(all="ignore"):
+            mf = (Sf[:, s_c] - Sf[:, lo_c]) / n
+            mm = (Sm[:, s_c] - Sm[:, lo_c]) / n
+            vf = (Sff[:, s_c] - Sff[:, lo_c]) / n - mf ** 2
+            vm = (Smm[:, s_c] - Smm[:, lo_c]) / n - mm ** 2
+            cv = (Sfm[:, s_c] - Sfm[:, lo_c]) / n - mf * mm
+            if mode == "own60":
+                drift, sd, b = mf, np.sqrt(np.maximum(vf, 1e-12)), np.zeros_like(mf)
+            else:
+                b = cv / np.maximum(vm, 1e-12)
+                drift = mf - b * mm
+                sd = np.sqrt(np.maximum(vf - 2 * b * cv + b * b * vm, 1e-12))
+            for L in Ls:
+                e = np.full((F, self.T), np.nan)
+                hi = np.clip(s + L, 0, N)
+                valid = ok & (s + L <= N)
+                wf = Sf[:, hi] - Sf[:, s_c]
+                wm = Sm[:, hi] - Sm[:, s_c]
+                z = (wf - b * wm - drift * L) / (sd * np.sqrt(L))
+                e[:, valid] = z[:, valid]
+                out[L] = e
+        return out
 
     def start(self, date: str) -> int:
         return bisect.bisect_left(self.days, date) - 2
@@ -93,7 +145,7 @@ class Prices:
         L, s = _len(h), s + _off(h)
         if fund not in self.fi or s < 0 or s + L >= self.T:
             return None
-        x = self.ex[L][self.fi[fund], s]
+        x = self.disp[L][self.fi[fund], s]
         return None if np.isnan(x) else float(x)
 
 

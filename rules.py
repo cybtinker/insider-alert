@@ -407,6 +407,43 @@ def policy_study(con, px, days, rules, texts) -> dict | None:
     if not res:
         return None
     res["active"] = predict.active(P, events, res, days[-1])
+    # Robustness: the same tests with two other ideas of "normal" (the fund's own recent trend,
+    # and a market link re-estimated over the recent past). A pattern that holds under all three is sturdier.
+    res["baselines"] = {"beta": {"desc": predict.BASELINES["beta"], "pass_q10": res["pass_q10"], "held": res["held"]}}
+    key = lambda g: tuple(sorted(g["k"].items()))
+    main = {key(g): g for g in res["groups"]}
+    for mode in ("own60", "beta60"):
+        try:
+            r2 = predict.analyze(predict.Prices(days, px, mode), events, days[-1])
+        except Exception as e:
+            print(f"Baseline {mode} skipped: {e}")
+            continue
+        held = []
+        for g in r2.get("groups", []):
+            for h, a in g["h"].items():
+                kinds = [k for k, v in a["v"].items() if v == "Held up"]
+                if not kinds:
+                    continue
+                held.append({"k": g["k"], "h": h, "kinds": kinds, "n": a["all"]["n"], "down": a["all"]["down"],
+                             "up": a["all"]["up"], "hit": a["all"]["hit"]})
+                m = main.get(key(g))
+                if m and h in m["h"]:
+                    m["h"][h].setdefault("also", []).append(mode)
+        hd = (r2.get("headline") or {}).get("", {})
+        res["baselines"][mode] = {"desc": predict.BASELINES[mode], "pass_q10": r2.get("pass_q10"), "held": r2.get("held"),
+                                  "patterns": held, "hit": {h: (v.get("all") or {}).get("hit") for h, v in hd.items()}}
+    # Chance level: the whole search again with every event moved to a random date. Any "held up"
+    # patterns found there are luck, which is how many to expect from noise alone.
+    try:
+        import random
+        rnd = random.Random(7)
+        lo_d, hi_d = dt.date.fromisoformat(days[60]), dt.date.fromisoformat(days[-30])
+        span = (hi_d - lo_d).days
+        fake = [{**ev, "date": (lo_d + dt.timedelta(days=rnd.randrange(span))).isoformat()} for ev in events]
+        rc = predict.analyze(P, sorted(fake, key=lambda e: e["date"]), days[-1])
+        res["chance"] = {"held": rc.get("held"), "pass_q10": rc.get("pass_q10")}
+    except Exception as e:
+        print(f"Chance run skipped: {e}")
     # Recent events with per-industry direction and the moves so far.
     cutoff = (dt.date.fromisoformat(days[-1]) - dt.timedelta(days=150)).isoformat()
     recent = []

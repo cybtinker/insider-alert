@@ -1576,6 +1576,7 @@ function renderRules() {
     .map(r => `<tr><td>${esc(r.agency)}</td><td><b>${r.sector}</b></td><td class="r num">${r.h5?.n ?? 0}</td><td class="r">${stat(r.h5)}</td><td class="r">${stat(r.h20)}</td></tr>`).join("");
 }
 /* ---------- rules and bills: stimulus vs restrictive, by industry, and which patterns predict ---------- */
+const BASEN = { own60: "own 60-day trend", beta60: "60-day market link", beta: "market beta" };
 const PZ = { h: "20", src: "", show: "held", dir: "", plim: 40, rlim: 60 };
 const DIRC = { Stimulus: "dS", Restrictive: "dR", Mixed: "dM", Unclear: "dU" };
 const dirChip = (d, title) => `<span class="chip ${DIRC[d] || "dU"}"${title ? ` title="${esc(title)}"` : ""}>${esc(d)}</span>`;
@@ -1633,6 +1634,9 @@ function renderPolicy() {
       : held.length ? ` What does better is the narrower combinations below: <b>${held.length}</b> pattern${held.length > 1 ? "s" : ""} (direction × stage × industry) held up when re-checked on the last third, ${tails.length} of them with more big moves than normal. Those are the ones the early warnings use.`
       : ` No narrower pattern held up when re-checked on the last third at this horizon either, so treat every average below as noise until more history accumulates.`;
   }
+  const ch = p.chance?.held?.[h], bl = p.baselines || {};
+  if (ch != null) txt += ` <span class="sub">For scale: the same search on random dates found ${ch} "held up" pattern${ch === 1 ? "" : "s"} at this horizon by luck alone.`
+    + (bl.own60 ? ` Judged against each fund's own 60-day trend instead of the market, ${bl.own60.held?.[h] ?? 0} held up; against a 60-day market link, ${bl.beta60?.held?.[h] ?? 0}.` : "") + `</span>`;
   $("#p-head").innerHTML = txt;
   // Did anyone get ahead of it?
   const ah = p.ahead, card = (g, x) => {
@@ -1674,7 +1678,7 @@ function renderPolicy() {
   $("#p-pat").innerHTML = pats.slice(0, PZ.plim).map(({ g, a, v }) => `<tr><td style="white-space:normal;min-width:240px">${patLabel(p, g.k)}</td><td class="r num">${a.all.n}</td>`
     + `<td class="r"><span title="placebo p ${a.all.p} · q ${a.all.q}">${pct(a.all.avg, a.all.p < 0.05)}</span></td><td class="r num">${a.all.hit == null ? "–" : pctp(a.all.hit)}</td>`
     + `<td class="r num" title="placebo p ${a.all.pdown}">${pctp(a.all.down)}</td><td class="r num" title="placebo p ${a.all.pup}">${pctp(a.all.up)}</td>`
-    + `<td class="r">${a.early ? pct(a.early.avg) : "–"} · ${a.late ? pct(a.late.avg) : "–"}</td><td><span class="verdict ${v.cls}">${v.txt}</span></td></tr>`).join("")
+    + `<td class="r">${a.early ? pct(a.early.avg) : "–"} · ${a.late ? pct(a.late.avg) : "–"}</td><td><span class="verdict ${v.cls}">${v.txt}</span>${a.also?.length ? `<div class="sub" style="font-size:11px">also with ${a.also.map(m => BASEN[m]).join(", ")}</div>` : ""}</td></tr>`).join("")
     || `<tr><td colspan="8" class="sub">${PZ.show === "held" ? "No pattern held up out of sample at this horizon. Try another horizon, or show all." : "No patterns for this choice."}</td></tr>`;
   $("#p-patmore").innerHTML = pats.length > PZ.plim ? `<span>${pats.length} patterns</span><button class="btn" type="button" id="p-patshow">Show more</button>` : `<span>${pats.length} pattern${pats.length === 1 ? "" : "s"}</span>`;
   // Recent, classified
