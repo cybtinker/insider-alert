@@ -402,17 +402,20 @@ def classified_events(con, rules, texts) -> list[dict]:
 def policy_study(con, px, days, rules, texts) -> dict | None:
     import predict
     events = classified_events(con, rules, texts)
-    P = predict.Prices(days, px)
+    MAIN = "own60"      # Yong's choice to test: judge each fund against its own recent behavior, not the S&P
+    P = predict.Prices(days, px, MAIN)
     res = predict.analyze(P, events, days[-1])
     if not res:
         return None
     res["active"] = predict.active(P, events, res, days[-1])
     # Robustness: the same tests with two other ideas of "normal" (the fund's own recent trend,
     # and a market link re-estimated over the recent past). A pattern that holds under all three is sturdier.
-    res["baselines"] = {"beta": {"desc": predict.BASELINES["beta"], "pass_q10": res["pass_q10"], "held": res["held"]}}
+    res["baseline"] = MAIN
+    res["unit"] = "z" if MAIN != "beta" else "pct"
+    res["baselines"] = {MAIN: {"desc": predict.BASELINES[MAIN], "pass_q10": res["pass_q10"], "held": res["held"]}}
     key = lambda g: tuple(sorted(g["k"].items()))
     main = {key(g): g for g in res["groups"]}
-    for mode in ("own60", "beta60"):
+    for mode in [m for m in predict.BASELINES if m != MAIN]:
         try:
             r2 = predict.analyze(predict.Prices(days, px, mode), events, days[-1])
         except Exception as e:

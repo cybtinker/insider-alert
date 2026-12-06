@@ -568,7 +568,7 @@ footer { color: var(--muted); font-size: 12px; }
     </div>
     <div class="tally" id="p-tally"></div>
     <p class="plain" id="p-head"></p>
-    <p class="caveat">Each rule and bill is labeled <b>Stimulus</b> (funding, approvals, tax credits, relief, deregulation), <b>Restrictive</b> (bans, limits, new requirements, penalties, taxes, tariffs), <b>Mixed</b> (both, or it helps one industry and hurts another) or <b>Unclear</b>, from the words in its title and summary. Each industry it names is measured with a fund that tracks it (banks with KBE, oil and gas with XOP, and so on) as its return <b>minus SPY's return scaled by the fund's beta</b> (utilities usually move about half as much as the market, so a plain "minus SPY" would make them look like they jump every time the market falls), above or below what that fund normally does. A <b>big move</b> is one beyond the fund's own 5% tails, so 5% each way happens by chance. Every pattern is checked against the same events moved to 300 random dates, found on the first two thirds of the history and then <b>re-checked on the last third</b>. Only patterns that <b>held up</b> are worth watching. Not a forecast or investment advice.</p>
+    <p class="caveat">Each rule and bill is labeled <b>Stimulus</b> (funding, approvals, tax credits, relief, deregulation), <b>Restrictive</b> (bans, limits, new requirements, penalties, taxes, tariffs), <b>Mixed</b> (both, or it helps one industry and hurts another) or <b>Unclear</b>, from the words in its title and summary. Each industry it names is measured with a fund that tracks it (banks with KBE, oil and gas with XOP, and so on) against <b>its own behavior over the previous 60 trading days</b>: the move minus the fund's recent trend, in units of its recent volatility (σ). So a +1σ move is one standard-deviation bigger than the fund's recent pattern. The same tests also run with a market-beta baseline as a cross-check, and patterns that hold under both say so. Moves shown on individual rules are percentages versus the market (minus SPY times the fund's beta). A <b>big move</b> is one beyond the fund's own 5% tails, so 5% each way happens by chance. Every pattern is checked against the same events moved to 300 random dates, found on the first two thirds of the history and then <b>re-checked on the last third</b>. Only patterns that <b>held up</b> are worth watching. Not a forecast or investment advice.</p>
   </section>
 
   <section>
@@ -1576,6 +1576,8 @@ function renderRules() {
     .map(r => `<tr><td>${esc(r.agency)}</td><td><b>${r.sector}</b></td><td class="r num">${r.h5?.n ?? 0}</td><td class="r">${stat(r.h5)}</td><td class="r">${stat(r.h20)}</td></tr>`).join("");
 }
 /* ---------- rules and bills: stimulus vs restrictive, by industry, and which patterns predict ---------- */
+const zf = (x, bold) => x == null ? "" : `<span class="num" style="color:var(${x < 0 ? "--sell" : "--buy"});${bold ? "font-weight:700" : ""}">${x > 0 ? "+" : ""}${x.toFixed(2)}σ</span>`;
+const avgf = (x, bold) => (R.data?.policy?.unit === "z" ? zf : pct)(x, bold);
 const BASEN = { own60: "own 60-day trend", beta60: "60-day market link", beta: "market beta" };
 const PZ = { h: "20", src: "", show: "held", dir: "", plim: 40, rlim: 60 };
 const DIRC = { Stimulus: "dS", Restrictive: "dR", Mixed: "dM", Unclear: "dU" };
@@ -1636,7 +1638,7 @@ function renderPolicy() {
   }
   const ch = p.chance?.held?.[h], bl = p.baselines || {};
   if (ch != null) txt += ` <span class="sub">For scale: the same search on random dates found ${ch} "held up" pattern${ch === 1 ? "" : "s"} at this horizon by luck alone.`
-    + (bl.own60 ? ` Judged against each fund's own 60-day trend instead of the market, ${bl.own60.held?.[h] ?? 0} held up; against a 60-day market link, ${bl.beta60?.held?.[h] ?? 0}.` : "") + `</span>`;
+    + Object.entries(bl).filter(([m]) => m !== p.baseline).map(([m, b]) => ` With ${BASEN[m]} as "normal" instead, ${b.held?.[h] ?? 0} held up.`).join("") + `</span>`;
   $("#p-head").innerHTML = txt;
   // Did anyone get ahead of it?
   const ah = p.ahead, card = (g, x) => {
@@ -1654,7 +1656,7 @@ function renderPolicy() {
   $("#p-active").innerHTML = act.slice(0, 12).map(a => {
     const down = a.hist.v.pdown === "Held up", up = a.hist.v.pup === "Held up";
     const what = down ? `Big drop in <b>${pctp(a.hist.down)}</b> of ${a.hist.n} past cases (normal 5%)` : up ? `Big rise in <b>${pctp(a.hist.up)}</b> of ${a.hist.n} past cases (normal 5%)`
-      : `Average ${a.hist.avg > 0 ? "rise" : "drop"} of ${pct(a.hist.avg)} versus normal over ${a.hist.n} past cases`;
+      : `Average ${a.hist.avg > 0 ? "rise" : "drop"} of ${avgf(a.hist.avg)} versus normal over ${a.hist.n} past cases`;
     return `<div class="item${down || a.hist.avg < 0 ? " s" : ""}"><div class="top"><span class="tk">${esc(a.fund)}</span><span class="chip lvl-${a.level}">${a.level}</span></div>`
       + `<div class="who"><a href="${esc(a.url)}" target="_blank" rel="noopener">${esc(a.title)}</a><div class="sub">${a.date} · ${esc(a.src === "Bill" ? a.who + " · " + a.stage : a.stage + " rule")}</div></div>`
       + `<div class="why">${dirChip(a.dir)} for <b>${esc(indName(p, a.ind))}</b>. ${what} within 20 trading days.</div>`
@@ -1664,7 +1666,7 @@ function renderPolicy() {
   const by = {};
   for (const g of gs) if (g.k.dir && g.k.ind && !g.k.stage && Object.keys(g.k).length === (PZ.src ? 3 : 2)) (by[g.k.ind] ||= {})[g.k.dir] = g;
   const cell = g => { if (!g) return `<td class="r sub">–</td>`; const a = g.h[h].all, ok = verdictOf(g.h[h].v).rank === 0;
-    return `<td class="r"><span title="${a.n} cases · placebo p ${a.p} · went labeled way ${pctp(a.hit)}">${pct(a.avg, ok)}</span> <span class="sub num">${a.n}</span></td>`; };
+    return `<td class="r"><span title="${a.n} cases · placebo p ${a.p} · went labeled way ${pctp(a.hit)}">${avgf(a.avg, ok)}</span> <span class="sub num">${a.n}</span></td>`; };
   const tail = (g, k) => { if (!g) return `<td class="r sub">–</td>`; const a = g.h[h].all, ok = g.h[h].v[k === "down" ? "pdown" : "pup"] === "Held up";
     return `<td class="r num" title="normal is 5%">${ok ? "<b>" : ""}${pctp(a[k])}${ok ? "</b>" : ""}</td>`; };
   const inds = Object.keys(by).sort((a, b) => indName(p, a).localeCompare(indName(p, b)));
@@ -1676,9 +1678,9 @@ function renderPolicy() {
   else if (PZ.show === "sig") pats = pats.filter(x => x.v.rank <= 2);
   pats.sort((x, y) => x.v.rank - y.v.rank || Math.min(x.a.all.p, x.a.all.pdown, x.a.all.pup) - Math.min(y.a.all.p, y.a.all.pdown, y.a.all.pup));
   $("#p-pat").innerHTML = pats.slice(0, PZ.plim).map(({ g, a, v }) => `<tr><td style="white-space:normal;min-width:240px">${patLabel(p, g.k)}</td><td class="r num">${a.all.n}</td>`
-    + `<td class="r"><span title="placebo p ${a.all.p} · q ${a.all.q}">${pct(a.all.avg, a.all.p < 0.05)}</span></td><td class="r num">${a.all.hit == null ? "–" : pctp(a.all.hit)}</td>`
+    + `<td class="r"><span title="placebo p ${a.all.p} · q ${a.all.q}">${avgf(a.all.avg, a.all.p < 0.05)}</span></td><td class="r num">${a.all.hit == null ? "–" : pctp(a.all.hit)}</td>`
     + `<td class="r num" title="placebo p ${a.all.pdown}">${pctp(a.all.down)}</td><td class="r num" title="placebo p ${a.all.pup}">${pctp(a.all.up)}</td>`
-    + `<td class="r">${a.early ? pct(a.early.avg) : "–"} · ${a.late ? pct(a.late.avg) : "–"}</td><td><span class="verdict ${v.cls}">${v.txt}</span>${a.also?.length ? `<div class="sub" style="font-size:11px">also with ${a.also.map(m => BASEN[m]).join(", ")}</div>` : ""}</td></tr>`).join("")
+    + `<td class="r">${a.early ? avgf(a.early.avg) : "–"} · ${a.late ? avgf(a.late.avg) : "–"}</td><td><span class="verdict ${v.cls}">${v.txt}</span>${a.also?.length ? `<div class="sub" style="font-size:11px">also with ${a.also.map(m => BASEN[m]).join(", ")}</div>` : ""}</td></tr>`).join("")
     || `<tr><td colspan="8" class="sub">${PZ.show === "held" ? "No pattern held up out of sample at this horizon. Try another horizon, or show all." : "No patterns for this choice."}</td></tr>`;
   $("#p-patmore").innerHTML = pats.length > PZ.plim ? `<span>${pats.length} patterns</span><button class="btn" type="button" id="p-patshow">Show more</button>` : `<span>${pats.length} pattern${pats.length === 1 ? "" : "s"}</span>`;
   // Recent, classified
