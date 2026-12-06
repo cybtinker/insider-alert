@@ -219,6 +219,44 @@ def load_senate(since: str) -> list[dict]:
 
 
 
+def tag_types(con, rows: list[dict]) -> None:
+    """Give each trade row an investment type: cls (stock / crypto / realestate /
+    other) and a short kind label (REIT, Bond, Crypto fund...)."""
+    from assets import classify
+    try:
+        sic = {r[0]: r[1] for r in con.execute("SELECT ticker, sic FROM ticker_industry")}
+    except sqlite3.OperationalError:
+        sic = {}
+    for r in rows:
+        if r.get("paper"):
+            r["cls"], r["kind"] = "", ""
+            continue
+        r["cls"], r["kind"] = classify(r.get("asset") or "", r.get("ticker") or "", r.get("atype") or "",
+                                       sic.get(r.get("ticker") or ""))
+
+
+def load_holdings(con) -> list[dict]:
+    """Crypto and real estate from each House member's latest yearly
+    Financial Disclosure (congress.py collect_annual)."""
+    from assets import classify
+    con.row_factory = sqlite3.Row
+    try:
+        docs = list(con.execute("SELECT * FROM congress_annual WHERE rows > 0"))
+    except sqlite3.OperationalError:
+        return []
+    out = []
+    for d in docs:
+        base = {"member": d["member"], "state": d["state_dst"] or "", "mkey": f"{d['member']}|{(d['state_dst'] or '')[:2]}",
+                "year": d["year"], "filed": d["filed_date"], "url": d["url"]}
+        for h in con.execute("SELECT * FROM congress_holdings WHERE filing_id = ? ORDER BY seq", (d["filing_id"],)):
+            cls, kind = classify(h["asset"], h["ticker"] or "", h["asset_type"] or "")
+            out.append({**base, "asset": h["asset"], "ticker": h["ticker"] or "", "atype": h["asset_type"] or "",
+                        "cls": cls, "kind": kind, "owner": h["owner"] or "", "location": h["location"] or "",
+                        "lo": h["value_min"], "hi": h["value_max"], "rent": h["income"] == "Rent"})
+    out.sort(key=lambda h: (h["member"], -(h["lo"] or 0)))
+    return out
+
+
 def _person(name: str) -> str:
     """'Trump, Donald J' -> 'Donald J Trump'."""
     last, _, first = (name or "").partition(",")
@@ -697,6 +735,9 @@ def main():
     congress["ctx"] = {**ctx_stats, "late_days": LATE_DAYS,
                        "window": [WINDOW_BEFORE, WINDOW_AFTER]}
     executive = load_executive(con)
+    tag_types(con, congress["trades"])
+    tag_types(con, executive["trades"])
+    congress["holdings"] = load_holdings(con)
     signals = cross_signals(trades, holders, congress["trades"], days[-1])
     network = build_network(trades, holders, congress["trades"], load_donations(con))
     try:
@@ -755,6 +796,11 @@ def main():
           f"{sum(1 for r in congress['trades'] if r.get('flag') == 'overlap')} industry overlaps, "
           f"{sum(1 for r in congress['trades'] if r.get('late'))} late filings; {len(signals)} cross-signals; "
           f"network {len(network['nodes'])} nodes, {len(network['links'])} links, {network['overlaps']} overlaps, {network['donations']} donation links")
+    by_cls = defaultdict(int)
+    for r in congress["trades"] + executive["trades"]:
+        by_cls[r.get("cls") or "paper"] += 1
+    print("Officials' trades by investment type: " + ", ".join(f"{k} {v}" for k, v in sorted(by_cls.items())) +
+          f"; {len(congress['holdings'])} yearly crypto/real estate holdings")
     print(f"{len(executive['trades'])} executive-branch trade rows from {len(executive['officials'])} officials; "
           f"{executive.get('requestCount', 0)} transaction reports available only by OGE request")
     print(f"{len(trades)} trades, {len(holders)} ownership filings across {len(days)} days "
