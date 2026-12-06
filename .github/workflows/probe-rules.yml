@@ -23,6 +23,7 @@ jobs:
       - name: Probe
         env:
           CONGRESS_API_KEY: ${{ secrets.CONGRESS_API_KEY }}
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
           INSIDER_DB: ${{ github.workspace }}/insider.db
         run: bash probe/run.sh
       - name: Save probe database (this branch only)

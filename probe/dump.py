@@ -3,6 +3,14 @@ import rules, policy
 con = sqlite3.connect(os.environ["INSIDER_DB"])
 s = rules.study(con)
 json.dump(s, open("probe-out/rules-study.json", "w"))
+p = s.get("policy") or {}
+print("obs", p.get("obs"), "tests", p.get("tests"), "q10", p.get("pass_q10"), "held", p.get("held"), "rules", p.get("n_rules"), "bill steps", p.get("n_bill_steps"))
+print("headline", json.dumps(p.get("headline"))[:3000])
+print("ahead", json.dumps(p.get("ahead"))[:3000])
+for g in p.get("groups", []):
+    for h, a in g["h"].items():
+        if "Held up" in a["v"].values() or "Faded" in a["v"].values():
+            print("PAT", h, g["k"], a["all"], a["v"], "early", a["early"], "late", a["late"])
 rows = con.execute("SELECT doc, pub, kind, title, abstract, topics, agencies, priority FROM fr_rules ORDER BY RANDOM() LIMIT 150").fetchall()
 out = []
 for doc, pub, kind, title, abstract, topics, ags, prio in rows:
