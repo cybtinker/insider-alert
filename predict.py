@@ -158,7 +158,7 @@ def analyze(P: Prices, events: list[dict], today: str) -> dict:
             if tg["fund"] not in P.fi:
                 continue
             obs.append({"f": P.fi[tg["fund"]], "s": s, "date": ev["date"], "dir": tg["dir"], "ind": tg["ind"],
-                        "stage": f"{ev['src']}: {ev['stage']}", "econ": ev.get("econ", False), "conf": ev["cls"]["conf"]})
+                        "stage": f"{ev['src']}: {ev['stage']}", "src": ev["src"], "econ": ev.get("econ", False), "conf": ev["cls"]["conf"]})
     if not obs:
         return {}
     dates = sorted(o["date"] for o in obs)
@@ -172,6 +172,8 @@ def analyze(P: Prices, events: list[dict], today: str) -> dict:
         yield ("dir", "stage"), (d, st)
         yield ("dir", "ind"), (d, ind)
         yield ("dir", "stage", "ind"), (d, st, ind)
+        yield ("src", "dir"), (o["src"], d)
+        yield ("src", "dir", "ind"), (o["src"], d, ind)
         if o["econ"]:
             yield ("dir", "econ"), (d, "Economically significant")
         if o["conf"] == "High":
@@ -207,17 +209,19 @@ def analyze(P: Prices, events: list[dict], today: str) -> dict:
     for (i, h, k, _), q in zip(pvals, qs):
         out[i]["h"][h]["all"]["q" + k[1:] if k != "p" else "q"] = round(q, 4)
 
-    # Headline: does the stimulus/restrictive label predict the sign of the move?
+    # Headline: does the stimulus/restrictive label predict the sign of the move? (all, rules only, bills only)
     head = {}
-    signed = [o for o in obs if o["dir"] in ("Stimulus", "Restrictive")]
-    uu = sorted({(o["f"], o["s"], o["date"] >= split, o["dir"]) for o in signed})
-    if len(uu) >= MIN_UNITS:
+    for src in ("", "Rule", "Bill"):
+        signed = [o for o in obs if o["dir"] in ("Stimulus", "Restrictive") and (not src or o["src"] == src)]
+        uu = sorted({(o["f"], o["s"], o["date"] >= split, o["dir"]) for o in signed})
+        if len(uu) < MIN_UNITS:
+            continue
         f = np.array([x[0] for x in uu]); s = np.array([x[1] for x in uu]); late = np.array([x[2] for x in uu])
         sign = np.array([1 if x[3] == "Stimulus" else -1 for x in uu])
-        for h in H:
-            head[h] = {"all": _stats(P, f, s, sign, h, shifts),
-                       "early": _stats(P, f[~late], s[~late], sign[~late], h, shifts),
-                       "late": _stats(P, f[late], s[late], sign[late], h, shifts)}
+        head[src] = {h: {"all": _stats(P, f, s, sign, h, shifts),
+                         "early": _stats(P, f[~late], s[~late], sign[~late], h, shifts) if (~late).sum() >= 5 else None,
+                         "late": _stats(P, f[late], s[late], sign[late], h, shifts) if late.sum() >= 5 else None}
+                     for h in H}
 
     n_tests = len(pvals)
     n_q = sum(1 for q in qs if q < 0.10)
@@ -225,7 +229,8 @@ def analyze(P: Prices, events: list[dict], today: str) -> dict:
     return {"split": split, "horizons": list(H), "tail": TAIL, "shifts": SHIFTS, "min_units": MIN_UNITS,
             "groups": out, "headline": head, "tests": n_tests, "pass_q10": n_q, "held": held,
             "obs": len(obs), "funds": {f: policy.INDUSTRY_FUND_NAMES.get(f, f) for f in P.funds},
-            "industries": {k: v[0] for k, v in policy.INDUSTRIES.items()}, "stages": STAGE_ORDER}
+            "industries": {**{k: {"name": v[0], "fund": v[1]} for k, v in policy.INDUSTRIES.items()},
+                           **{"sector:" + f: {"name": n + " sector", "fund": f} for f, n in policy.SECTOR_NAMES.items()}}, "stages": STAGE_ORDER}
 
 
 def active(P: Prices, events: list[dict], result: dict, today: str, days: int = 75) -> list[dict]:
