@@ -158,7 +158,7 @@ function renderWatch() {
     ? `<p class="sub">No tested macro signal is at an extreme reading today${M.data.lead.summary.held ? "" : ", and none held up in testing yet"}. Unusual readings still show in orange below.</p>`
     : `<div class="tbl"><table><thead><tr><th>Level</th><th>Signal</th><th>Fund</th><th>Horizon</th><th class="r">Reading</th><th>History after readings like this</th></tr></thead><tbody>${w.map(r => {
         const t = r.tail; const tl = t ? `big drop ${Math.round(t.down * 100)}%, big rise ${Math.round(t.up * 100)}% of ${t.days} days (${t.episodes} episodes), vs 5% each by chance` : "";
-        return `<tr><td><span class="chip lvl-${r.level}">${r.level}</span></td><td class="l">${esc(fname(r.sig))}</td><td>${fund(r.fund)}</td><td>${HN[r.h]}</td><td class="r num">z ${sgn(r.z, 1)}</td><td class="l">Leans <b>${r.dir}</b> (score ${sgn(r.ic, 3)}, ${r.v.toLowerCase()})${tl ? "; " + tl : ""}</td></tr>`; }).join("")}</tbody></table></div>`;
+        return `<tr><td><span class="chip lvl-${r.level}">${r.level}</span></td><td class="l">${esc(fname(r.sig))}</td><td>${fund(r.fund)}</td><td>${HN[r.h]}</td><td class="r num">z ${sgn(r.z, 1)}</td><td class="l">Leans <b>${r.dir}</b>${tl ? "; " + tl : ""}</td></tr>`; }).join("")}</tbody></table></div>`;
 }
 
 function renderNow() {
@@ -175,7 +175,7 @@ function renderFed() {
     + `<select id="m-ff" aria-label="Fund">${funds.map(t => `<option value="${t}"${t === M.fedFund ? " selected" : ""}>${t} ${esc(M.data.funds[t])}</option>`).join("")}</select>`;
   const b = f.rel.indexOf(0), y2 = g.paths["2y"]?.avg || [];
   const sh = g.share_before;
-  $m("#m-fedline").innerHTML = sh == null ? "" : `On average <b>${Math.round(sh * 100)}%</b> of the 2-year yield's move from 60 days before to 40 days after happened <b>before</b> the decision (dashed line). ${sh >= .6 ? "Markets mostly priced it in ahead of time." : sh >= .4 ? "About half was priced in ahead of time." : "Much of the move came after."} Last few: ${g.dates.slice(-4).map(esc).join(", ")}.`;
+  $m("#m-fedline").innerHTML = sh == null ? "" : `On average <b>${sh >= 1 ? "all" : Math.round(sh * 100) + "%"}</b> of the 2-year yield's move from 60 days before to 40 days after happened <b>before</b> the decision (dashed line). ${sh >= .6 ? "Markets mostly priced it in ahead of time." : sh >= .4 ? "About half was priced in ahead of time." : "Much of the move came after."} Last few: ${g.dates.slice(-4).map(esc).join(", ")}.`;
   const xf = v => (v > 0 ? "+" : "") + v + "d";
   $m("#m-fed2").innerHTML = `<div class="sub" style="margin-bottom:4px">2-year yield, change since day −60 (bp)</div>` + lineChart("m-c2y", f.rel, [{ name: "2-year yield", color: "var(--accent)", ys: y2 }], { mark: b, xfmt: xf, yfmt: v => sgn(v, 0) + " bp" });
   const p = g.paths[M.fedFund];
@@ -185,11 +185,12 @@ function renderFed() {
 function renderNc() {
   const nc = M.data.nowcast; if (!nc || !nc.headline) { $m("#m-nc").innerHTML = `<p class="sub">Not enough CPI history yet.</p>`; return; }
   const H = nc.headline, C = nc.core;
-  const pend = H.hist.filter(r => r.actual == null);
+  const lastA = H.hist.filter(r => r.actual != null).slice(-1)[0]?.m || "";
+  const pend = H.hist.filter(r => r.actual == null && r.m > lastA);
   const pc = r => r == null ? "–" : sgn(r, 2) + "%";
   const lastR = H.hist.filter(r => r.actual != null).slice(-1)[0];
   $m("#m-ncline").textContent = `Month-over-month %, seasonally adjusted. Error out of sample: ${H.rmse} pts vs ${H.rmse_naive} for "same as last month" (${H.n} months)`;
-  const NAMES = { gasoline: "Gasoline", oil: "Oil", core_3m: "Core, last 3 months", shelter_1m: "Shelter, last month", food_1m: "Food, last month", ppi_1m: "PPI, last month", used_cars_1m: "Used cars, last month", base: "Baseline" };
+  const NAMES = { gasoline: "Gasoline", oil: "Oil", core_3m: "Core, last 3 months", shelter_1m: "Shelter, last month", food_1m: "Food, last month", ppi_1m: "PPI, last month", used_cars_1m: "Used cars, last month", rents_9m_ago: "Market rents, 9 months ago", base: "Baseline" };
   const contrib = H.latest.contrib || {};
   const cRows = Object.entries(contrib).sort((a, b) => Math.abs(b[1]) - Math.abs(a[1]));
   const hist = H.hist.filter(r => r.m >= (H.hist[H.hist.length - 1].m.slice(0, 4) - 3) + H.hist[H.hist.length - 1].m.slice(4));

@@ -688,7 +688,8 @@ def _walk_forward(hist, use, series, P):
         prev_y = y if y is not None else prev_y
     rmse = lambda e: round(math.sqrt(sum(v * v for v in e) / len(e)), 3) if e else None
     recent_e = [r["surprise"] for r in hist_out if r.get("surprise") is not None][-60:]
-    pend = [r["m"] for r in hist_out if r["actual"] is None]
+    lastact = max((r["m"] for r in hist_out if r["actual"] is not None), default="")
+    pend = [r["m"] for r in hist_out if r["actual"] is None and r["m"] > lastact]
     last_m = pend[0] if pend else hist_out[-1]["m"]
     return {"hist": hist_out[-240:], "rmse": rmse(errs), "rmse_naive": rmse(naive), "rmse_5y": rmse(recent_e),
             "n": len(errs), "latest": {"m": last_m, **{k: v for k, v in zip(("nowcast", "contrib", "coef"), pred[last_m])}}}
@@ -1245,9 +1246,10 @@ def _watch(lead: dict, Z: dict, P: Panel) -> list[dict]:
         if not side or not (x["v"] == "Held up" or tail_ok):
             continue
         exp = np.sign(x["ic"]) * np.sign(zt)
+        both = tail and tail["down"] >= 0.08 and tail["up"] >= 0.08
         lift = max(tail["down"], tail["up"]) / 0.05 if tail else None
         level = "High" if (tail_ok and lift and lift >= 3) else "Elevated" if (tail_ok or (lift and lift >= 2)) else "Watch"
-        out.append({"sig": x["sig"], "fund": x["fund"], "h": x["h"], "z": round(zt, 2), "dir": "up" if exp > 0 else "down",
+        out.append({"sig": x["sig"], "fund": x["fund"], "h": x["h"], "z": round(zt, 2), "dir": "either way (bigger moves)" if both else ("down" if tail and tail["down"] > tail["up"] else "up") if tail_ok else ("up" if exp > 0 else "down"),
                     "ic": x["ic"], "q": x["q"], "v": x["v"], "tail": tail, "lift": None if lift is None else round(lift, 1),
                     "level": level})
     order = {"High": 0, "Elevated": 1, "Watch": 2}
