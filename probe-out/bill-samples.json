@@ -1,204 +1,163 @@
 [
  {
-  "title": "Bipartisan American Affordability and Jobs Act of 2026",
-  "step": "Reported",
-  "area": "Environmental Protection",
-  "summary": "Bipartisan American Affordability and Jobs Act of 2026 This bill modifies federal permitting processes to expedite a wide range of projects. It also excludes from federal income tax certain damages from lawsuits relating to sexual acts. The bill limits the scope of the National Environmental Policy ",
-  "c": {
-   "dir": "Mixed",
-   "base": "Mixed",
-   "conf": "Low",
-   "split": false,
-   "cues": {
-    "s": [
-     "accelerat",
-     "exempt",
-     "expand"
-    ],
-    "r": [
-     "limit",
-     "pollut",
-     "require"
-    ]
-   },
-   "targets": [
-    {
-     "ind": "cleanenergy",
-     "fund": "ICLN",
-     "dir": "Mixed"
-    },
-    {
-     "ind": "nuclear",
-     "fund": "NLR",
-     "dir": "Mixed"
-    },
-    {
-     "ind": "utilities",
-     "fund": "XLU",
-     "dir": "Mixed"
-    },
-    {
-     "ind": "oilgas",
-     "fund": "XOP",
-     "dir": "Mixed"
-    },
-    {
-     "ind": "coal",
-     "fund": "XME",
-     "dir": "Mixed"
-    }
-   ]
-  }
- },
- {
-  "title": "Bipartisan American Affordability and Jobs Act of 2026",
-  "step": "Passed House",
-  "area": "Environmental Protection",
-  "summary": "Bipartisan American Affordability and Jobs Act of 2026 This bill modifies federal permitting processes to expedite a wide range of projects. It also excludes from federal income tax certain damages from lawsuits relating to sexual acts. The bill limits the scope of the National Environmental Policy ",
-  "c": {
-   "dir": "Mixed",
-   "base": "Mixed",
-   "conf": "Low",
-   "split": false,
-   "cues": {
-    "s": [
-     "accelerat",
-     "exempt",
-     "expand"
-    ],
-    "r": [
-     "limit",
-     "pollut",
-     "require"
-    ]
-   },
-   "targets": [
-    {
-     "ind": "cleanenergy",
-     "fund": "ICLN",
-     "dir": "Mixed"
-    },
-    {
-     "ind": "nuclear",
-     "fund": "NLR",
-     "dir": "Mixed"
-    },
-    {
-     "ind": "utilities",
-     "fund": "XLU",
-     "dir": "Mixed"
-    },
-    {
-     "ind": "oilgas",
-     "fund": "XOP",
-     "dir": "Mixed"
-    },
-    {
-     "ind": "coal",
-     "fund": "XME",
-     "dir": "Mixed"
-    }
-   ]
-  }
- },
- {
-  "title": "Safe Cloud Storage Act",
+  "title": "To expand the sharing of information with respect to suspected violations of intellectual property rights in trade.",
   "step": "Law",
-  "area": "Crime and Law Enforcement",
-  "summary": "Safe Cloud Storage Act This bill limits the civil and criminal liability of vendors that contract with law enforcement agencies to provide digital storage services (e.g., cloud-based storage) for storing, maintaining, and processing child sexual abuse material (CSAM) in investigations of online chil",
+  "area": "Foreign Trade and International Finance",
+  "summary": "This bill expands the authority of U.S. Customs and Border Protection (CBP) to provide information to certain persons (e.g., trademark or copyright owners) regarding suspected violations of intellectual property rights in trade. Under current law, if CBP suspects that merchandise is being imported i",
   "c": {
-   "dir": "Restrictive",
-   "base": "Restrictive",
+   "dir": "Stimulus",
+   "base": "Stimulus",
    "conf": "High",
    "split": false,
    "cues": {
-    "s": [],
-    "r": [
-     "enforcement",
-     "investigat",
-     "limit",
-     "prohibit",
-     "require"
-    ]
+    "s": [
+     "appropriat",
+     "expand"
+    ],
+    "r": []
    },
    "targets": [
     {
-     "ind": "software",
-     "fund": "IGV",
-     "dir": "Restrictive"
+     "ind": "steel",
+     "fund": "SLX",
+     "dir": "Stimulus"
     },
     {
-     "ind": "internet",
-     "fund": "FDN",
-     "dir": "Restrictive"
+     "ind": "retail",
+     "fund": "XRT",
+     "dir": "Stimulus"
     }
    ]
   }
  },
  {
-  "title": "Safe Cloud Storage Act",
+  "title": "To authorize the Secretary of the Army to convey to the State of North Carolina a certain parcel of real property located at Fort Bragg, North Carolina, on which the State shall construct a veterans\u2019 State home, and for other purposes.",
+  "step": "Law",
+  "area": "Armed Forces and National Security",
+  "summary": "This bill authorizes the Department of the Army to transfer, without compensation or other consideration, all right, title, and interest to a specified 20-acre parcel of land on Fort Bragg to the State of North Carolina for the purpose of constructing a state home under the jurisdiction of the North",
+  "c": {
+   "dir": "Unclear",
+   "base": "Unclear",
+   "conf": "Low",
+   "split": false,
+   "cues": {
+    "s": [],
+    "r": []
+   },
+   "targets": [
+    {
+     "ind": "defense",
+     "fund": "ITA",
+     "dir": "Unclear"
+    }
+   ]
+  }
+ },
+ {
+  "title": "Strengthening America\u2019s Turning Point Act",
   "step": "Passed House",
-  "area": "Crime and Law Enforcement",
-  "summary": "Safe Cloud Storage Act This bill limits the civil and criminal liability of vendors that contract with law enforcement agencies to provide digital storage services (e.g., cloud-based storage) for storing, maintaining, and processing child sexual abuse material (CSAM) in investigations of online chil",
+  "area": "Public Lands and Natural Resources",
+  "summary": "Strengthening America\u2019s Turning Point Act This bill renames the Saratoga National Historical Park, located in Stillwater, New York, as Saratoga National Battlefield Park.",
   "c": {
-   "dir": "Restrictive",
-   "base": "Restrictive",
-   "conf": "High",
+   "dir": "Unclear",
+   "base": "Unclear",
+   "conf": "Low",
    "split": false,
    "cues": {
     "s": [],
+    "r": []
+   },
+   "targets": [
+    {
+     "ind": "defense",
+     "fund": "ITA",
+     "dir": "Unclear"
+    }
+   ]
+  }
+ },
+ {
+  "title": "Illegal Red Snapper and Tuna Enforcement Act",
+  "step": "Passed Senate",
+  "area": "Public Lands and Natural Resources",
+  "summary": "Illegal Red Snapper and Tuna Enforcement Act This act directs the National Oceanic and Atmospheric Administration (NOAA) and the National Institute of Standards and Technology (NIST) to jointly develop a standard methodology for identifying the country of origin of seafood to support enforcement aga",
+  "c": {
+   "dir": "Restrictive",
+   "base": "Restrictive",
+   "conf": "Medium",
+   "split": false,
+   "cues": {
+    "s": [
+     "appropriat"
+    ],
     "r": [
      "enforcement",
-     "investigat",
-     "limit",
-     "prohibit",
-     "require"
+     "standards"
     ]
    },
    "targets": [
     {
-     "ind": "software",
-     "fund": "IGV",
-     "dir": "Restrictive"
-    },
-    {
-     "ind": "internet",
-     "fund": "FDN",
+     "ind": "food",
+     "fund": "PBJ",
      "dir": "Restrictive"
     }
    ]
   }
  },
  {
-  "title": "Safe Cloud Storage Act",
+  "title": "Lower Elwha Klallam Tribe Project Lands Restoration Act",
   "step": "Reported",
-  "area": "Crime and Law Enforcement",
-  "summary": "Safe Cloud Storage Act This bill limits the civil and criminal liability of vendors that contract with law enforcement agencies to provide digital storage services (e.g., cloud-based storage) for storing, maintaining, and processing child sexual abuse material (CSAM) in investigations of online chil",
+  "area": "Native Americans",
+  "summary": "Lower Elwha Klallam Tribe Project Lands Restoration Act This bill takes approximately 1,082.63 acres of specified lands in Washington into trust for the benefit of the Lower Elwha Klallam Tribe. Land taken into trust shall be part of the tribe's reservation. Further, the bill prohibits gaming on the",
   "c": {
    "dir": "Restrictive",
    "base": "Restrictive",
-   "conf": "High",
+   "conf": "Medium",
    "split": false,
    "cues": {
     "s": [],
     "r": [
-     "enforcement",
-     "investigat",
-     "limit",
-     "prohibit",
-     "require"
+     "prohibit"
+    ]
+   },
+   "targets": []
+  }
+ },
+ {
+  "title": "Accelerating Access to Critical Therapies for ALS Reauthorization Act of 2026",
+  "step": "Reported",
+  "area": "Health",
+  "summary": "Accelerating Access to Critical Therapies for ALS Reauthorization Act of 2026 This act reauthorizes through FY2031 and revises programs that support research and development of drugs and other therapies to address amyotrophic lateral sclerosis (also known as ALS or Lou Gehrig's disease) and other ne",
+  "c": {
+   "dir": "Stimulus",
+   "base": "Stimulus",
+   "conf": "Medium",
+   "split": false,
+   "cues": {
+    "s": [
+     "accelerat",
+     "grants",
+     "reauthoriz"
+    ],
+    "r": [
+     "investigat"
     ]
    },
    "targets": [
     {
-     "ind": "software",
-     "fund": "IGV",
-     "dir": "Restrictive"
+     "ind": "pharma",
+     "fund": "XPH",
+     "dir": "Stimulus"
+    },
+    {
+     "ind": "food",
+     "fund": "PBJ",
+     "dir": "Stimulus"
     },
     {
      "ind": "internet",
      "fund": "FDN",
-     "dir": "Restrictive"
+     "dir": "Stimulus"
     }
    ]
   }
@@ -221,26 +180,10 @@
     ],
     "r": [
      "limit",
-     "pollut",
-     "require"
+     "pollut"
     ]
    },
    "targets": [
-    {
-     "ind": "cleanenergy",
-     "fund": "ICLN",
-     "dir": "Mixed"
-    },
-    {
-     "ind": "nuclear",
-     "fund": "NLR",
-     "dir": "Mixed"
-    },
-    {
-     "ind": "utilities",
-     "fund": "XLU",
-     "dir": "Mixed"
-    },
     {
      "ind": "oilgas",
      "fund": "XOP",
@@ -250,13 +193,498 @@
      "ind": "coal",
      "fund": "XME",
      "dir": "Mixed"
+    },
+    {
+     "ind": "utilities",
+     "fund": "XLU",
+     "dir": "Mixed"
+    },
+    {
+     "ind": "cleanenergy",
+     "fund": "ICLN",
+     "dir": "Mixed"
+    },
+    {
+     "ind": "nuclear",
+     "fund": "NLR",
+     "dir": "Mixed"
+    }
+   ]
+  }
+ },
+ {
+  "title": "Lower Elwha Klallam Tribe Project Lands Restoration Act",
+  "step": "Passed House",
+  "area": "Native Americans",
+  "summary": "Lower Elwha Klallam Tribe Project Lands Restoration Act This bill takes approximately 1,082.63 acres of specified lands in Washington into trust for the benefit of the Lower Elwha Klallam Tribe. Land taken into trust shall be part of the tribe's reservation. Further, the bill prohibits gaming on the",
+  "c": {
+   "dir": "Restrictive",
+   "base": "Restrictive",
+   "conf": "Medium",
+   "split": false,
+   "cues": {
+    "s": [],
+    "r": [
+     "prohibit"
+    ]
+   },
+   "targets": []
+  }
+ },
+ {
+  "title": "United States Commission on International Religious Freedom Reauthorization Act of 2026",
+  "step": "Law",
+  "area": "International Affairs",
+  "summary": "United States Commission on International Religious Freedom Reauthorization Act of 2026 This act reauthorizes the U.S. Commission on International Religious Freedom through 2028. The commission is an independent federal commission tasked with monitoring international religious freedom conditions, re",
+  "c": {
+   "dir": "Stimulus",
+   "base": "Stimulus",
+   "conf": "Medium",
+   "split": false,
+   "cues": {
+    "s": [
+     "reauthoriz"
+    ],
+    "r": []
+   },
+   "targets": []
+  }
+ },
+ {
+  "title": "Shingle Springs Band of Miwok Indians Land Transfer Act of 2025",
+  "step": "Passed Senate",
+  "area": "Native Americans",
+  "summary": "Shingle Springs Band of Miwok Indians Land Transfer Act of 2025 This bill takes approximately 204.14 acres of specified lands in El Dorado County, California, into trust for the benefit of the Shingle Springs Band of Miwok Indians. The bill revokes a specified public land order and administratively ",
+  "c": {
+   "dir": "Restrictive",
+   "base": "Restrictive",
+   "conf": "High",
+   "split": false,
+   "cues": {
+    "s": [],
+    "r": [
+     "fee",
+     "prohibit",
+     "revok"
+    ]
+   },
+   "targets": []
+  }
+ },
+ {
+  "title": "License to Drill Act",
+  "step": "Law",
+  "area": "Energy",
+  "summary": "License to Drill Act This act extends through FY2037 the Bureau of Land Management\u2019s (BLM\u2019s) authority to collect oil and gas permit processing fees. For each new permit application, BLM collects a fee that is transferred to the BLM Permit Processing Improvement Fund. (Under current law, the fees ar",
+  "c": {
+   "dir": "Restrictive",
+   "base": "Restrictive",
+   "conf": "Medium",
+   "split": false,
+   "cues": {
+    "s": [],
+    "r": [
+     "fees"
+    ]
+   },
+   "targets": [
+    {
+     "ind": "oilgas",
+     "fund": "XOP",
+     "dir": "Restrictive"
+    },
+    {
+     "ind": "coal",
+     "fund": "XME",
+     "dir": "Restrictive"
+    }
+   ]
+  }
+ },
+ {
+  "title": "Bankruptcy Threshold Adjustment Act",
+  "step": "Reported",
+  "area": "Finance and Financial Sector",
+  "summary": "Bankruptcy Threshold Adjustment Act This act restores changes that expired in 2024 applicable to debt limits for Subchapter V (small business reorganization) and Chapter 13 (the wage earner's plan) bankruptcies. Specifically, the act increases the debt limit under Subchapter V from approximately $3.",
+  "c": {
+   "dir": "Restrictive",
+   "base": "Restrictive",
+   "conf": "Medium",
+   "split": false,
+   "cues": {
+    "s": [],
+    "r": [
+     "limit"
+    ]
+   },
+   "targets": [
+    {
+     "ind": "banks",
+     "fund": "KBE",
+     "dir": "Restrictive"
+    },
+    {
+     "ind": "brokers",
+     "fund": "IAI",
+     "dir": "Restrictive"
+    }
+   ]
+  }
+ },
+ {
+  "title": "America's National Churchill Museum National Historic Landmark Act",
+  "step": "Passed House",
+  "area": "Public Lands and Natural Resources",
+  "summary": "America's National Churchill Museum National Historic Landmark Act This bill designates the America\u2019s National Churchill Museum, including the Winston Churchill Memorial, located at Westminster College in Fulton, Missouri, as the America\u2019s National Churchill Museum National Historic Landmark. (Forme",
+  "c": {
+   "dir": "Unclear",
+   "base": "Unclear",
+   "conf": "Low",
+   "split": false,
+   "cues": {
+    "s": [],
+    "r": []
+   },
+   "targets": []
+  }
+ },
+ {
+  "title": "Chiricahua National Park Act",
+  "step": "Passed Senate",
+  "area": "Public Lands and Natural Resources",
+  "summary": "Chiricahua National Park Act This bill redesignates the Chiricahua National Monument in Arizona as the Chiricahua National Park. The bill directs the National Park Service (NPS) to (1) ensure the protection of traditional cultural and religious sites in the park, and (2) provide access to those site",
+  "c": {
+   "dir": "Restrictive",
+   "base": "Restrictive",
+   "conf": "Medium",
+   "split": false,
+   "cues": {
+    "s": [],
+    "r": [
+     "limit"
+    ]
+   },
+   "targets": []
+  }
+ },
+ {
+  "title": "Gateway Partnership Act",
+  "step": "Reported",
+  "area": "Public Lands and Natural Resources",
+  "summary": "Gateway Partnership Act This bill authorizes the National Park Service (NPS) to enter into a one-time agreement with the Gateway Arch Park Foundation to host private events at the Gateway Arch National Park and its buildings for a period of up to five years. The NPS manages the park, located in St. ",
+  "c": {
+   "dir": "Restrictive",
+   "base": "Restrictive",
+   "conf": "Medium",
+   "split": false,
+   "cues": {
+    "s": [],
+    "r": [
+     "fee"
+    ]
+   },
+   "targets": []
+  }
+ },
+ {
+  "title": "To provide for the transfer of administrative jurisdiction over certain Federal land in the State of California, and for other purposes.",
+  "step": "Passed Senate",
+  "area": "Public Lands and Natural Resources",
+  "summary": "This bill exchanges administrative jurisdiction over specified parcels of federal land between Yosemite National Park and Stanislaus National Forest in California. By way of background, cattle are grazing on the land currently managed by the National Park Service. However, grazing on federal lands p",
+  "c": {
+   "dir": "Unclear",
+   "base": "Unclear",
+   "conf": "Low",
+   "split": false,
+   "cues": {
+    "s": [],
+    "r": []
+   },
+   "targets": [
+    {
+     "ind": "chemicals",
+     "fund": "XLB",
+     "dir": "Unclear"
+    }
+   ]
+  }
+ },
+ {
+  "title": "National Taxpayer Advocate Enhancement Act of 2025",
+  "step": "Passed House",
+  "area": "Taxation",
+  "summary": "National Taxpayer Advocate Enhancement Act of 2025 This act authorizes the National Taxpayer Advocate to appoint legal counsel within the Taxpayer Advocate Service (TAS) to report directly to the National Taxpayer Advocate. The act also expands the authority of the National Taxpayer Advocate to take",
+  "c": {
+   "dir": "Mixed",
+   "base": "Mixed",
+   "conf": "Low",
+   "split": false,
+   "cues": {
+    "s": [
+     "expand"
+    ],
+    "r": [
+     "limit"
+    ]
+   },
+   "targets": []
+  }
+ },
+ {
+  "title": "Choices for Increased Mobility Act of 2026",
+  "step": "Passed Senate",
+  "area": "Health",
+  "summary": "Choices for Increased Mobility Act of 2026 This act requires the Centers for Medicare & Medicaid Services (CMS) to establish specific billing codes under Medicare for certain materials used in ultralightweight manual wheelchairs. Specifically, the CMS must establish at least two billing codes for th",
+  "c": {
+   "dir": "Unclear",
+   "base": "Unclear",
+   "conf": "Low",
+   "split": false,
+   "cues": {
+    "s": [],
+    "r": []
+   },
+   "targets": [
+    {
+     "ind": "providers",
+     "fund": "IHF",
+     "dir": "Unclear"
+    },
+    {
+     "ind": "pharma",
+     "fund": "XPH",
+     "dir": "Unclear"
+    },
+    {
+     "ind": "cleanenergy",
+     "fund": "ICLN",
+     "dir": "Unclear"
+    }
+   ]
+  }
+ },
+ {
+  "title": "Vicksburg National Military Park Boundary Modification Act",
+  "step": "Law",
+  "area": "Public Lands and Natural Resources",
+  "summary": "Vicksburg National Military Park Boundary Modification Act This bill directs the Department of the Interior to convey approximately 7 acres of specified land (in two parcels) within the Vicksburg National Military Park to Mississippi for an interpretive center. The conveyed land must facilitate publ",
+  "c": {
+   "dir": "Mixed",
+   "base": "Mixed",
+   "conf": "Low",
+   "split": false,
+   "cues": {
+    "s": [
+     "appropriat"
+    ],
+    "r": [
+     "restrict"
+    ]
+   },
+   "targets": [
+    {
+     "ind": "defense",
+     "fund": "ITA",
+     "dir": "Mixed"
+    }
+   ]
+  }
+ },
+ {
+  "title": "Shingle Springs Band of Miwok Indians Land Transfer Act of 2025",
+  "step": "Passed House",
+  "area": "Native Americans",
+  "summary": "Shingle Springs Band of Miwok Indians Land Transfer Act of 2025 This bill takes approximately 204.14 acres of specified lands in El Dorado County, California, into trust for the benefit of the Shingle Springs Band of Miwok Indians. The bill revokes a specified public land order and administratively ",
+  "c": {
+   "dir": "Restrictive",
+   "base": "Restrictive",
+   "conf": "High",
+   "split": false,
+   "cues": {
+    "s": [],
+    "r": [
+     "fee",
+     "prohibit",
+     "revok"
+    ]
+   },
+   "targets": []
+  }
+ },
+ {
+  "title": "Illegal Red Snapper and Tuna Enforcement Act",
+  "step": "Passed House",
+  "area": "Public Lands and Natural Resources",
+  "summary": "Illegal Red Snapper and Tuna Enforcement Act This act directs the National Oceanic and Atmospheric Administration (NOAA) and the National Institute of Standards and Technology (NIST) to jointly develop a standard methodology for identifying the country of origin of seafood to support enforcement aga",
+  "c": {
+   "dir": "Restrictive",
+   "base": "Restrictive",
+   "conf": "Medium",
+   "split": false,
+   "cues": {
+    "s": [
+     "appropriat"
+    ],
+    "r": [
+     "enforcement",
+     "standards"
+    ]
+   },
+   "targets": [
+    {
+     "ind": "food",
+     "fund": "PBJ",
+     "dir": "Restrictive"
+    }
+   ]
+  }
+ },
+ {
+  "title": "Retire through Ownership Act",
+  "step": "Law",
+  "area": "Labor and Employment",
+  "summary": "Retire through Ownership Act This bill allows the fiduciary of an Employee Stock Ownership Plan (ESOP) to rely on a valuation provided by an independent valuation expert or business appraiser in determining the fair market value of the plan's assets if the assets are not securities for which there i",
+  "c": {
+   "dir": "Restrictive",
+   "base": "Restrictive",
+   "conf": "Medium",
+   "split": false,
+   "cues": {
+    "s": [],
+    "r": [
+     "fiduciary"
+    ]
+   },
+   "targets": []
+  }
+ },
+ {
+  "title": "Choices for Increased Mobility Act of 2026",
+  "step": "Passed House",
+  "area": "Health",
+  "summary": "Choices for Increased Mobility Act of 2026 This act requires the Centers for Medicare & Medicaid Services (CMS) to establish specific billing codes under Medicare for certain materials used in ultralightweight manual wheelchairs. Specifically, the CMS must establish at least two billing codes for th",
+  "c": {
+   "dir": "Unclear",
+   "base": "Unclear",
+   "conf": "Low",
+   "split": false,
+   "cues": {
+    "s": [],
+    "r": []
+   },
+   "targets": [
+    {
+     "ind": "providers",
+     "fund": "IHF",
+     "dir": "Unclear"
+    },
+    {
+     "ind": "pharma",
+     "fund": "XPH",
+     "dir": "Unclear"
+    },
+    {
+     "ind": "cleanenergy",
+     "fund": "ICLN",
+     "dir": "Unclear"
+    }
+   ]
+  }
+ },
+ {
+  "title": "Reversionary Interest Conveyance Act",
+  "step": "Law",
+  "area": "Public Lands and Natural Resources",
+  "summary": "Reversionary Interest Conveyance Act This bill directs the Bureau of Land Management (BLM) to offer to sell the reversionary interest of the United States in approximately 8.43 acres of land in Sacramento, California, as generally depicted on a specified map dated November 7, 2022. Within two years ",
+  "c": {
+   "dir": "Unclear",
+   "base": "Unclear",
+   "conf": "Low",
+   "split": false,
+   "cues": {
+    "s": [],
+    "r": []
+   },
+   "targets": []
+  }
+ },
+ {
+  "title": "National Taxpayer Advocate Enhancement Act of 2025",
+  "step": "Passed Senate",
+  "area": "Taxation",
+  "summary": "National Taxpayer Advocate Enhancement Act of 2025 This act authorizes the National Taxpayer Advocate to appoint legal counsel within the Taxpayer Advocate Service (TAS) to report directly to the National Taxpayer Advocate. The act also expands the authority of the National Taxpayer Advocate to take",
+  "c": {
+   "dir": "Mixed",
+   "base": "Mixed",
+   "conf": "Low",
+   "split": false,
+   "cues": {
+    "s": [
+     "expand"
+    ],
+    "r": [
+     "limit"
+    ]
+   },
+   "targets": []
+  }
+ },
+ {
+  "title": "License to Drill Act",
+  "step": "Passed House",
+  "area": "Energy",
+  "summary": "License to Drill Act This act extends through FY2037 the Bureau of Land Management\u2019s (BLM\u2019s) authority to collect oil and gas permit processing fees. For each new permit application, BLM collects a fee that is transferred to the BLM Permit Processing Improvement Fund. (Under current law, the fees ar",
+  "c": {
+   "dir": "Restrictive",
+   "base": "Restrictive",
+   "conf": "Medium",
+   "split": false,
+   "cues": {
+    "s": [],
+    "r": [
+     "fees"
+    ]
+   },
+   "targets": [
+    {
+     "ind": "oilgas",
+     "fund": "XOP",
+     "dir": "Restrictive"
+    },
+    {
+     "ind": "coal",
+     "fund": "XME",
+     "dir": "Restrictive"
+    }
+   ]
+  }
+ },
+ {
+  "title": "To authorize the Secretary of the Army to convey to the State of North Carolina a certain parcel of real property located at Fort Bragg, North Carolina, on which the State shall construct a veterans\u2019 State home, and for other purposes.",
+  "step": "Passed Senate",
+  "area": "Armed Forces and National Security",
+  "summary": "This bill authorizes the Department of the Army to transfer, without compensation or other consideration, all right, title, and interest to a specified 20-acre parcel of land on Fort Bragg to the State of North Carolina for the purpose of constructing a state home under the jurisdiction of the North",
+  "c": {
+   "dir": "Unclear",
+   "base": "Unclear",
+   "conf": "Low",
+   "split": false,
+   "cues": {
+    "s": [],
+    "r": []
+   },
+   "targets": [
+    {
+     "ind": "defense",
+     "fund": "ITA",
+     "dir": "Unclear"
     }
    ]
   }
  },
  {
   "title": "Safe Cloud Storage Act",
-  "step": "Passed Senate",
+  "step": "Passed House",
   "area": "Crime and Law Enforcement",
   "summary": "Safe Cloud Storage Act This bill limits the civil and criminal liability of vendors that contract with law enforcement agencies to provide digital storage services (e.g., cloud-based storage) for storing, maintaining, and processing child sexual abuse material (CSAM) in investigations of online chil",
   "c": {
@@ -270,8 +698,7 @@
      "enforcement",
      "investigat",
      "limit",
-     "prohibit",
-     "require"
+     "prohibit"
     ]
    },
    "targets": [
@@ -279,75 +706,107 @@
      "ind": "software",
      "fund": "IGV",
      "dir": "Restrictive"
+    }
+   ]
+  }
+ },
+ {
+  "title": "Bankruptcy Threshold Adjustment Act",
+  "step": "Passed Senate",
+  "area": "Finance and Financial Sector",
+  "summary": "Bankruptcy Threshold Adjustment Act This act restores changes that expired in 2024 applicable to debt limits for Subchapter V (small business reorganization) and Chapter 13 (the wage earner's plan) bankruptcies. Specifically, the act increases the debt limit under Subchapter V from approximately $3.",
+  "c": {
+   "dir": "Restrictive",
+   "base": "Restrictive",
+   "conf": "Medium",
+   "split": false,
+   "cues": {
+    "s": [],
+    "r": [
+     "limit"
+    ]
+   },
+   "targets": [
+    {
+     "ind": "banks",
+     "fund": "KBE",
+     "dir": "Restrictive"
     },
     {
-     "ind": "internet",
-     "fund": "FDN",
+     "ind": "brokers",
+     "fund": "IAI",
      "dir": "Restrictive"
     }
    ]
   }
  },
  {
-  "title": "To provide for the transfer of administrative jurisdiction over certain Federal land in the State of California, and for other purposes.",
-  "step": "Passed Senate",
-  "area": "Public Lands and Natural Resources",
-  "summary": "This bill exchanges administrative jurisdiction over specified parcels of federal land between Yosemite National Park and Stanislaus National Forest in California. By way of background, cattle are grazing on the land currently managed by the National Park Service. However, grazing on federal lands p",
-  "c": {
-   "dir": "Unclear",
-   "base": "Unclear",
-   "conf": "Low",
-   "split": false,
-   "cues": {
-    "s": [],
-    "r": []
-   },
-   "targets": [
-    {
-     "ind": "chemicals",
-     "fund": "XLB",
-     "dir": "Unclear"
-    },
-    {
-     "ind": "brokers",
-     "fund": "IAI",
-     "dir": "Unclear"
-    }
-   ]
-  }
- },
- {
-  "title": "To provide for the transfer of administrative jurisdiction over certain Federal land in the State of California, and for other purposes.",
-  "step": "Passed House",
-  "area": "Public Lands and Natural Resources",
-  "summary": "This bill exchanges administrative jurisdiction over specified parcels of federal land between Yosemite National Park and Stanislaus National Forest in California. By way of background, cattle are grazing on the land currently managed by the National Park Service. However, grazing on federal lands p",
-  "c": {
-   "dir": "Unclear",
-   "base": "Unclear",
-   "conf": "Low",
-   "split": false,
-   "cues": {
-    "s": [],
-    "r": []
-   },
-   "targets": [
-    {
-     "ind": "chemicals",
-     "fund": "XLB",
-     "dir": "Unclear"
-    },
-    {
-     "ind": "brokers",
-     "fund": "IAI",
-     "dir": "Unclear"
-    }
-   ]
-  }
- },
- {
-  "title": "To provide for the transfer of administrative jurisdiction over certain Federal land in the State of California, and for other purposes.",
+  "title": "Reversionary Interest Conveyance Act",
   "step": "Reported",
   "area": "Public Lands and Natural Resources",
+  "summary": "Reversionary Interest Conveyance Act This bill directs the Bureau of Land Management (BLM) to offer to sell the reversionary interest of the United States in approximately 8.43 acres of land in Sacramento, California, as generally depicted on a specified map dated November 7, 2022. Within two years ",
+  "c": {
+   "dir": "Unclear",
+   "base": "Unclear",
+   "conf": "Low",
+   "split": false,
+   "cues": {
+    "s": [],
+    "r": []
+   },
+   "targets": []
+  }
+ },
+ {
+  "title": "Veterans\u2019 Compensation Cost-of-Living Adjustment Act of 2026",
+  "step": "Passed Senate",
+  "area": "Armed Forces and National Security",
+  "summary": "Veterans' Compensation Cost-of-Living Adjustment Act of 2026 This bill requires the Department of Veterans Affairs (VA) to increase the amounts payable for wartime disability compensation, additional compensation for dependents, the clothing allowance for certain disabled veterans, and dependency an",
+  "c": {
+   "dir": "Unclear",
+   "base": "Unclear",
+   "conf": "Low",
+   "split": false,
+   "cues": {
+    "s": [],
+    "r": []
+   },
+   "targets": [
+    {
+     "ind": "defense",
+     "fund": "ITA",
+     "dir": "Unclear"
+    }
+   ]
+  }
+ },
+ {
+  "title": "Critical Infrastructure Manufacturing Feasibility Act",
+  "step": "Reported",
+  "area": "Commerce",
+  "summary": "Critical Infrastructure Manufacturing Feasibility Act This bill requires the Department of Commerce to study and report on products that are in high demand across the critical infrastructure sectors. Critical infrastructure sectors are those whose assets, systems, and networks are vital to national ",
+  "c": {
+   "dir": "Unclear",
+   "base": "Unclear",
+   "conf": "Low",
+   "split": false,
+   "cues": {
+    "s": [],
+    "r": []
+   },
+   "targets": [
+    {
+     "ind": "retail",
+     "fund": "XRT",
+     "dir": "Unclear"
+    }
+   ]
+  }
+ },
+ {
+  "title": "To provide for the transfer of administrative jurisdiction over certain Federal land in the State of California, and for other purposes.",
+  "step": "Law",
+  "area": "Public Lands and Natural Resources",
   "summary": "This bill exchanges administrative jurisdiction over specified parcels of federal land between Yosemite National Park and Stanislaus National Forest in California. By way of background, cattle are grazing on the land currently managed by the National Park Service. However, grazing on federal lands p",
   "c": {
    "dir": "Unclear",
@@ -363,10 +822,106 @@
      "ind": "chemicals",
      "fund": "XLB",
      "dir": "Unclear"
-    },
+    }
+   ]
+  }
+ },
+ {
+  "title": "Reversionary Interest Conveyance Act",
+  "step": "Passed Senate",
+  "area": "Public Lands and Natural Resources",
+  "summary": "Reversionary Interest Conveyance Act This bill directs the Bureau of Land Management (BLM) to offer to sell the reversionary interest of the United States in approximately 8.43 acres of land in Sacramento, California, as generally depicted on a specified map dated November 7, 2022. Within two years ",
+  "c": {
+   "dir": "Unclear",
+   "base": "Unclear",
+   "conf": "Low",
+   "split": false,
+   "cues": {
+    "s": [],
+    "r": []
+   },
+   "targets": []
+  }
+ },
+ {
+  "title": "United States Commission on International Religious Freedom Reauthorization Act of 2026",
+  "step": "Reported",
+  "area": "International Affairs",
+  "summary": "United States Commission on International Religious Freedom Reauthorization Act of 2026 This act reauthorizes the U.S. Commission on International Religious Freedom through 2028. The commission is an independent federal commission tasked with monitoring international religious freedom conditions, re",
+  "c": {
+   "dir": "Stimulus",
+   "base": "Stimulus",
+   "conf": "Medium",
+   "split": false,
+   "cues": {
+    "s": [
+     "reauthoriz"
+    ],
+    "r": []
+   },
+   "targets": []
+  }
+ },
+ {
+  "title": "United States Commission on International Religious Freedom Reauthorization Act of 2026",
+  "step": "Passed House",
+  "area": "International Affairs",
+  "summary": "United States Commission on International Religious Freedom Reauthorization Act of 2026 This act reauthorizes the U.S. Commission on International Religious Freedom through 2028. The commission is an independent federal commission tasked with monitoring international religious freedom conditions, re",
+  "c": {
+   "dir": "Stimulus",
+   "base": "Stimulus",
+   "conf": "Medium",
+   "split": false,
+   "cues": {
+    "s": [
+     "reauthoriz"
+    ],
+    "r": []
+   },
+   "targets": []
+  }
+ },
+ {
+  "title": "To authorize the Secretary of the Army to convey to the State of North Carolina a certain parcel of real property located at Fort Bragg, North Carolina, on which the State shall construct a veterans\u2019 State home, and for other purposes.",
+  "step": "Passed House",
+  "area": "Armed Forces and National Security",
+  "summary": "This bill authorizes the Department of the Army to transfer, without compensation or other consideration, all right, title, and interest to a specified 20-acre parcel of land on Fort Bragg to the State of North Carolina for the purpose of constructing a state home under the jurisdiction of the North",
+  "c": {
+   "dir": "Unclear",
+   "base": "Unclear",
+   "conf": "Low",
+   "split": false,
+   "cues": {
+    "s": [],
+    "r": []
+   },
+   "targets": [
     {
-     "ind": "brokers",
-     "fund": "IAI",
+     "ind": "defense",
+     "fund": "ITA",
+     "dir": "Unclear"
+    }
+   ]
+  }
+ },
+ {
+  "title": "Strengthening America\u2019s Turning Point Act",
+  "step": "Passed Senate",
+  "area": "Public Lands and Natural Resources",
+  "summary": "Strengthening America\u2019s Turning Point Act This bill renames the Saratoga National Historical Park, located in Stillwater, New York, as Saratoga National Battlefield Park.",
+  "c": {
+   "dir": "Unclear",
+   "base": "Unclear",
+   "conf": "Low",
+   "split": false,
+   "cues": {
+    "s": [],
+    "r": []
+   },
+   "targets": [
+    {
+     "ind": "defense",
+     "fund": "ITA",
      "dir": "Unclear"
     }
    ]
@@ -390,26 +945,10 @@
     ],
     "r": [
      "limit",
-     "pollut",
-     "require"
+     "pollut"
     ]
    },
    "targets": [
-    {
-     "ind": "cleanenergy",
-     "fund": "ICLN",
-     "dir": "Mixed"
-    },
-    {
-     "ind": "nuclear",
-     "fund": "NLR",
-     "dir": "Mixed"
-    },
-    {
-     "ind": "utilities",
-     "fund": "XLU",
-     "dir": "Mixed"
-    },
     {
      "ind": "oilgas",
      "fund": "XOP",
@@ -419,13 +958,415 @@
      "ind": "coal",
      "fund": "XME",
      "dir": "Mixed"
+    },
+    {
+     "ind": "utilities",
+     "fund": "XLU",
+     "dir": "Mixed"
+    },
+    {
+     "ind": "cleanenergy",
+     "fund": "ICLN",
+     "dir": "Mixed"
+    },
+    {
+     "ind": "nuclear",
+     "fund": "NLR",
+     "dir": "Mixed"
+    }
+   ]
+  }
+ },
+ {
+  "title": "United States Commission on International Religious Freedom Reauthorization Act of 2026",
+  "step": "Passed Senate",
+  "area": "International Affairs",
+  "summary": "United States Commission on International Religious Freedom Reauthorization Act of 2026 This act reauthorizes the U.S. Commission on International Religious Freedom through 2028. The commission is an independent federal commission tasked with monitoring international religious freedom conditions, re",
+  "c": {
+   "dir": "Stimulus",
+   "base": "Stimulus",
+   "conf": "Medium",
+   "split": false,
+   "cues": {
+    "s": [
+     "reauthoriz"
+    ],
+    "r": []
+   },
+   "targets": []
+  }
+ },
+ {
+  "title": "To expand the sharing of information with respect to suspected violations of intellectual property rights in trade.",
+  "step": "Reported",
+  "area": "Foreign Trade and International Finance",
+  "summary": "This bill expands the authority of U.S. Customs and Border Protection (CBP) to provide information to certain persons (e.g., trademark or copyright owners) regarding suspected violations of intellectual property rights in trade. Under current law, if CBP suspects that merchandise is being imported i",
+  "c": {
+   "dir": "Stimulus",
+   "base": "Stimulus",
+   "conf": "High",
+   "split": false,
+   "cues": {
+    "s": [
+     "appropriat",
+     "expand"
+    ],
+    "r": []
+   },
+   "targets": [
+    {
+     "ind": "steel",
+     "fund": "SLX",
+     "dir": "Stimulus"
+    },
+    {
+     "ind": "retail",
+     "fund": "XRT",
+     "dir": "Stimulus"
+    }
+   ]
+  }
+ },
+ {
+  "title": "America's National Churchill Museum National Historic Landmark Act",
+  "step": "Reported",
+  "area": "Public Lands and Natural Resources",
+  "summary": "America's National Churchill Museum National Historic Landmark Act This bill designates the America\u2019s National Churchill Museum, including the Winston Churchill Memorial, located at Westminster College in Fulton, Missouri, as the America\u2019s National Churchill Museum National Historic Landmark. (Forme",
+  "c": {
+   "dir": "Unclear",
+   "base": "Unclear",
+   "conf": "Low",
+   "split": false,
+   "cues": {
+    "s": [],
+    "r": []
+   },
+   "targets": []
+  }
+ },
+ {
+  "title": "To require the Secretary of Agriculture to convey the Pleasant Valley Ranger District Administrative Site to Gila County, Arizona.",
+  "step": "Reported",
+  "area": "Public Lands and Natural Resources",
+  "summary": "This bill directs the Forest Service to convey specified property to Gila County, Arizona, upon the county's submission of a written request for such conveyance. The property, identified as the Gila County Area, consists of approximately 232.9 acres of National Forest System land located in the Tont",
+  "c": {
+   "dir": "Restrictive",
+   "base": "Restrictive",
+   "conf": "Medium",
+   "split": false,
+   "cues": {
+    "s": [],
+    "r": [
+     "require"
+    ]
+   },
+   "targets": [
+    {
+     "ind": "agri",
+     "fund": "MOO",
+     "dir": "Restrictive"
+    }
+   ]
+  }
+ },
+ {
+  "title": "Chiricahua National Park Act",
+  "step": "Law",
+  "area": "Public Lands and Natural Resources",
+  "summary": "Chiricahua National Park Act This bill redesignates the Chiricahua National Monument in Arizona as the Chiricahua National Park. The bill directs the National Park Service (NPS) to (1) ensure the protection of traditional cultural and religious sites in the park, and (2) provide access to those site",
+  "c": {
+   "dir": "Restrictive",
+   "base": "Restrictive",
+   "conf": "Medium",
+   "split": false,
+   "cues": {
+    "s": [],
+    "r": [
+     "limit"
+    ]
+   },
+   "targets": []
+  }
+ },
+ {
+  "title": "Safe Cloud Storage Act",
+  "step": "Passed Senate",
+  "area": "Crime and Law Enforcement",
+  "summary": "Safe Cloud Storage Act This bill limits the civil and criminal liability of vendors that contract with law enforcement agencies to provide digital storage services (e.g., cloud-based storage) for storing, maintaining, and processing child sexual abuse material (CSAM) in investigations of online chil",
+  "c": {
+   "dir": "Restrictive",
+   "base": "Restrictive",
+   "conf": "High",
+   "split": false,
+   "cues": {
+    "s": [],
+    "r": [
+     "enforcement",
+     "investigat",
+     "limit",
+     "prohibit"
+    ]
+   },
+   "targets": [
+    {
+     "ind": "software",
+     "fund": "IGV",
+     "dir": "Restrictive"
+    }
+   ]
+  }
+ },
+ {
+  "title": "Bipartisan American Affordability and Jobs Act of 2026",
+  "step": "Passed House",
+  "area": "Environmental Protection",
+  "summary": "Bipartisan American Affordability and Jobs Act of 2026 This bill modifies federal permitting processes to expedite a wide range of projects. It also excludes from federal income tax certain damages from lawsuits relating to sexual acts. The bill limits the scope of the National Environmental Policy ",
+  "c": {
+   "dir": "Mixed",
+   "base": "Mixed",
+   "conf": "Low",
+   "split": false,
+   "cues": {
+    "s": [
+     "accelerat",
+     "exempt",
+     "expand"
+    ],
+    "r": [
+     "limit",
+     "pollut"
+    ]
+   },
+   "targets": [
+    {
+     "ind": "oilgas",
+     "fund": "XOP",
+     "dir": "Mixed"
+    },
+    {
+     "ind": "coal",
+     "fund": "XME",
+     "dir": "Mixed"
+    },
+    {
+     "ind": "utilities",
+     "fund": "XLU",
+     "dir": "Mixed"
+    },
+    {
+     "ind": "cleanenergy",
+     "fund": "ICLN",
+     "dir": "Mixed"
+    },
+    {
+     "ind": "nuclear",
+     "fund": "NLR",
+     "dir": "Mixed"
+    }
+   ]
+  }
+ },
+ {
+  "title": "Pit River Land Transfer Act of 2026",
+  "step": "Passed Senate",
+  "area": "Native Americans",
+  "summary": "Pit River Land Transfer Act of 2026 This bill takes approximately 557 acres of specified federal land in Shasta County, California, into trust for the benefit of the Pit River Tribe. The land, known as the Four Corners Property, is currently administered and managed by the Forest Service. Administra",
+  "c": {
+   "dir": "Restrictive",
+   "base": "Restrictive",
+   "conf": "Medium",
+   "split": false,
+   "cues": {
+    "s": [],
+    "r": [
+     "prohibit"
+    ]
+   },
+   "targets": []
+  }
+ },
+ {
+  "title": "Retire through Ownership Act",
+  "step": "Passed Senate",
+  "area": "Labor and Employment",
+  "summary": "Retire through Ownership Act This bill allows the fiduciary of an Employee Stock Ownership Plan (ESOP) to rely on a valuation provided by an independent valuation expert or business appraiser in determining the fair market value of the plan's assets if the assets are not securities for which there i",
+  "c": {
+   "dir": "Restrictive",
+   "base": "Restrictive",
+   "conf": "Medium",
+   "split": false,
+   "cues": {
+    "s": [],
+    "r": [
+     "fiduciary"
+    ]
+   },
+   "targets": []
+  }
+ },
+ {
+  "title": "Accelerating Access to Critical Therapies for ALS Reauthorization Act of 2026",
+  "step": "Law",
+  "area": "Health",
+  "summary": "Accelerating Access to Critical Therapies for ALS Reauthorization Act of 2026 This act reauthorizes through FY2031 and revises programs that support research and development of drugs and other therapies to address amyotrophic lateral sclerosis (also known as ALS or Lou Gehrig's disease) and other ne",
+  "c": {
+   "dir": "Stimulus",
+   "base": "Stimulus",
+   "conf": "Medium",
+   "split": false,
+   "cues": {
+    "s": [
+     "accelerat",
+     "grants",
+     "reauthoriz"
+    ],
+    "r": [
+     "investigat"
+    ]
+   },
+   "targets": [
+    {
+     "ind": "pharma",
+     "fund": "XPH",
+     "dir": "Stimulus"
+    },
+    {
+     "ind": "food",
+     "fund": "PBJ",
+     "dir": "Stimulus"
+    },
+    {
+     "ind": "internet",
+     "fund": "FDN",
+     "dir": "Stimulus"
+    }
+   ]
+  }
+ },
+ {
+  "title": "To require the Secretary of Agriculture to convey the Pleasant Valley Ranger District Administrative Site to Gila County, Arizona.",
+  "step": "Law",
+  "area": "Public Lands and Natural Resources",
+  "summary": "This bill directs the Forest Service to convey specified property to Gila County, Arizona, upon the county's submission of a written request for such conveyance. The property, identified as the Gila County Area, consists of approximately 232.9 acres of National Forest System land located in the Tont",
+  "c": {
+   "dir": "Restrictive",
+   "base": "Restrictive",
+   "conf": "Medium",
+   "split": false,
+   "cues": {
+    "s": [],
+    "r": [
+     "require"
+    ]
+   },
+   "targets": [
+    {
+     "ind": "agri",
+     "fund": "MOO",
+     "dir": "Restrictive"
+    }
+   ]
+  }
+ },
+ {
+  "title": "Claiming Age Clarity Act",
+  "step": "Law",
+  "area": "Social Welfare",
+  "summary": "Claiming Age Clarity Act This bill changes certain terms that are used by the Social Security Administration (SSA) to describe the ages at which a worker may claim Social Security retirement benefits. First, the SSA must use minimum monthly benefit age instead of early eligibility age . This refers ",
+  "c": {
+   "dir": "Stimulus",
+   "base": "Stimulus",
+   "conf": "Medium",
+   "split": false,
+   "cues": {
+    "s": [
+     "credits",
+     "delay"
+    ],
+    "r": [
+     "standard"
+    ]
+   },
+   "targets": []
+  }
+ },
+ {
+  "title": "Claiming Age Clarity Act",
+  "step": "Passed Senate",
+  "area": "Social Welfare",
+  "summary": "Claiming Age Clarity Act This bill changes certain terms that are used by the Social Security Administration (SSA) to describe the ages at which a worker may claim Social Security retirement benefits. First, the SSA must use minimum monthly benefit age instead of early eligibility age . This refers ",
+  "c": {
+   "dir": "Stimulus",
+   "base": "Stimulus",
+   "conf": "Medium",
+   "split": false,
+   "cues": {
+    "s": [
+     "credits",
+     "delay"
+    ],
+    "r": [
+     "standard"
+    ]
+   },
+   "targets": []
+  }
+ },
+ {
+  "title": "Clergy Act",
+  "step": "Reported",
+  "area": "Social Welfare",
+  "summary": "Clergy Act This act establishes a two-year window for members of the clergy who have opted out of Social Security and Medicare taxes (and are thus ineligible for benefits under those programs) to opt back in. Under current law, certain ministers, members of religious orders, and Christian Science pr",
+  "c": {
+   "dir": "Stimulus",
+   "base": "Stimulus",
+   "conf": "Medium",
+   "split": false,
+   "cues": {
+    "s": [
+     "credits",
+     "exempt"
+    ],
+    "r": [
+     "revok"
+    ]
+   },
+   "targets": []
+  }
+ },
+ {
+  "title": "Bankruptcy Threshold Adjustment Act",
+  "step": "Passed House",
+  "area": "Finance and Financial Sector",
+  "summary": "Bankruptcy Threshold Adjustment Act This act restores changes that expired in 2024 applicable to debt limits for Subchapter V (small business reorganization) and Chapter 13 (the wage earner's plan) bankruptcies. Specifically, the act increases the debt limit under Subchapter V from approximately $3.",
+  "c": {
+   "dir": "Restrictive",
+   "base": "Restrictive",
+   "conf": "Medium",
+   "split": false,
+   "cues": {
+    "s": [],
+    "r": [
+     "limit"
+    ]
+   },
+   "targets": [
+    {
+     "ind": "banks",
+     "fund": "KBE",
+     "dir": "Restrictive"
+    },
+    {
+     "ind": "brokers",
+     "fund": "IAI",
+     "dir": "Restrictive"
     }
    ]
   }
  },
  {
   "title": "To provide for the transfer of administrative jurisdiction over certain Federal land in the State of California, and for other purposes.",
-  "step": "Law",
+  "step": "Passed House",
   "area": "Public Lands and Natural Resources",
   "summary": "This bill exchanges administrative jurisdiction over specified parcels of federal land between Yosemite National Park and Stanislaus National Forest in California. By way of background, cattle are grazing on the land currently managed by the National Park Service. However, grazing on federal lands p",
   "c": {
@@ -442,11 +1383,1544 @@
      "ind": "chemicals",
      "fund": "XLB",
      "dir": "Unclear"
+    }
+   ]
+  }
+ },
+ {
+  "title": "Veterans\u2019 Compensation Cost-of-Living Adjustment Act of 2026",
+  "step": "Law",
+  "area": "Armed Forces and National Security",
+  "summary": "Veterans' Compensation Cost-of-Living Adjustment Act of 2026 This bill requires the Department of Veterans Affairs (VA) to increase the amounts payable for wartime disability compensation, additional compensation for dependents, the clothing allowance for certain disabled veterans, and dependency an",
+  "c": {
+   "dir": "Unclear",
+   "base": "Unclear",
+   "conf": "Low",
+   "split": false,
+   "cues": {
+    "s": [],
+    "r": []
+   },
+   "targets": [
+    {
+     "ind": "defense",
+     "fund": "ITA",
+     "dir": "Unclear"
+    }
+   ]
+  }
+ },
+ {
+  "title": "Enhancing Detection of Human Trafficking Act",
+  "step": "Passed House",
+  "area": "Crime and Law Enforcement",
+  "summary": "Enhancing Detection of Human Trafficking Act This act requires the Department of Labor to provide training and education to its employees on how to effectively assist law enforcement in detecting human trafficking. The act directs Labor to determine which employees should receive the training and ed",
+  "c": {
+   "dir": "Mixed",
+   "base": "Mixed",
+   "conf": "Low",
+   "split": false,
+   "cues": {
+    "s": [
+     "appropriat"
+    ],
+    "r": [
+     "enforcement"
+    ]
+   },
+   "targets": []
+  }
+ },
+ {
+  "title": "Retire through Ownership Act",
+  "step": "Passed House",
+  "area": "Labor and Employment",
+  "summary": "Retire through Ownership Act This bill allows the fiduciary of an Employee Stock Ownership Plan (ESOP) to rely on a valuation provided by an independent valuation expert or business appraiser in determining the fair market value of the plan's assets if the assets are not securities for which there i",
+  "c": {
+   "dir": "Restrictive",
+   "base": "Restrictive",
+   "conf": "Medium",
+   "split": false,
+   "cues": {
+    "s": [],
+    "r": [
+     "fiduciary"
+    ]
+   },
+   "targets": []
+  }
+ },
+ {
+  "title": "Vicksburg National Military Park Boundary Modification Act",
+  "step": "Passed Senate",
+  "area": "Public Lands and Natural Resources",
+  "summary": "Vicksburg National Military Park Boundary Modification Act This bill directs the Department of the Interior to convey approximately 7 acres of specified land (in two parcels) within the Vicksburg National Military Park to Mississippi for an interpretive center. The conveyed land must facilitate publ",
+  "c": {
+   "dir": "Mixed",
+   "base": "Mixed",
+   "conf": "Low",
+   "split": false,
+   "cues": {
+    "s": [
+     "appropriat"
+    ],
+    "r": [
+     "restrict"
+    ]
+   },
+   "targets": [
+    {
+     "ind": "defense",
+     "fund": "ITA",
+     "dir": "Mixed"
+    }
+   ]
+  }
+ },
+ {
+  "title": "Lower Elwha Klallam Tribe Project Lands Restoration Act",
+  "step": "Law",
+  "area": "Native Americans",
+  "summary": "Lower Elwha Klallam Tribe Project Lands Restoration Act This bill takes approximately 1,082.63 acres of specified lands in Washington into trust for the benefit of the Lower Elwha Klallam Tribe. Land taken into trust shall be part of the tribe's reservation. Further, the bill prohibits gaming on the",
+  "c": {
+   "dir": "Restrictive",
+   "base": "Restrictive",
+   "conf": "Medium",
+   "split": false,
+   "cues": {
+    "s": [],
+    "r": [
+     "prohibit"
+    ]
+   },
+   "targets": []
+  }
+ },
+ {
+  "title": "Accelerating Access to Critical Therapies for ALS Reauthorization Act of 2026",
+  "step": "Passed Senate",
+  "area": "Health",
+  "summary": "Accelerating Access to Critical Therapies for ALS Reauthorization Act of 2026 This act reauthorizes through FY2031 and revises programs that support research and development of drugs and other therapies to address amyotrophic lateral sclerosis (also known as ALS or Lou Gehrig's disease) and other ne",
+  "c": {
+   "dir": "Stimulus",
+   "base": "Stimulus",
+   "conf": "Medium",
+   "split": false,
+   "cues": {
+    "s": [
+     "accelerat",
+     "grants",
+     "reauthoriz"
+    ],
+    "r": [
+     "investigat"
+    ]
+   },
+   "targets": [
+    {
+     "ind": "pharma",
+     "fund": "XPH",
+     "dir": "Stimulus"
+    },
+    {
+     "ind": "food",
+     "fund": "PBJ",
+     "dir": "Stimulus"
+    },
+    {
+     "ind": "internet",
+     "fund": "FDN",
+     "dir": "Stimulus"
+    }
+   ]
+  }
+ },
+ {
+  "title": "Veterans\u2019 Compensation Cost-of-Living Adjustment Act of 2026",
+  "step": "Passed House",
+  "area": "Armed Forces and National Security",
+  "summary": "Veterans' Compensation Cost-of-Living Adjustment Act of 2026 This bill requires the Department of Veterans Affairs (VA) to increase the amounts payable for wartime disability compensation, additional compensation for dependents, the clothing allowance for certain disabled veterans, and dependency an",
+  "c": {
+   "dir": "Unclear",
+   "base": "Unclear",
+   "conf": "Low",
+   "split": false,
+   "cues": {
+    "s": [],
+    "r": []
+   },
+   "targets": [
+    {
+     "ind": "defense",
+     "fund": "ITA",
+     "dir": "Unclear"
+    }
+   ]
+  }
+ },
+ {
+  "title": "Vicksburg National Military Park Boundary Modification Act",
+  "step": "Passed House",
+  "area": "Public Lands and Natural Resources",
+  "summary": "Vicksburg National Military Park Boundary Modification Act This bill directs the Department of the Interior to convey approximately 7 acres of specified land (in two parcels) within the Vicksburg National Military Park to Mississippi for an interpretive center. The conveyed land must facilitate publ",
+  "c": {
+   "dir": "Mixed",
+   "base": "Mixed",
+   "conf": "Low",
+   "split": false,
+   "cues": {
+    "s": [
+     "appropriat"
+    ],
+    "r": [
+     "restrict"
+    ]
+   },
+   "targets": [
+    {
+     "ind": "defense",
+     "fund": "ITA",
+     "dir": "Mixed"
+    }
+   ]
+  }
+ },
+ {
+  "title": "Enhancing Detection of Human Trafficking Act",
+  "step": "Passed Senate",
+  "area": "Crime and Law Enforcement",
+  "summary": "Enhancing Detection of Human Trafficking Act This act requires the Department of Labor to provide training and education to its employees on how to effectively assist law enforcement in detecting human trafficking. The act directs Labor to determine which employees should receive the training and ed",
+  "c": {
+   "dir": "Mixed",
+   "base": "Mixed",
+   "conf": "Low",
+   "split": false,
+   "cues": {
+    "s": [
+     "appropriat"
+    ],
+    "r": [
+     "enforcement"
+    ]
+   },
+   "targets": []
+  }
+ },
+ {
+  "title": "Southcentral Foundation Land Transfer Act of 2025",
+  "step": "Law",
+  "area": "Public Lands and Natural Resources",
+  "summary": "Southcentral Foundation Land Transfer Act of 2025 This bill directs the Department of Health and Human Services (HHS) to convey approximately 3.4 acres in Anchorage, Alaska, to the Southcentral Foundation (SCF) for use in connection with health and social services programs. The conveyance must be ma",
+  "c": {
+   "dir": "Restrictive",
+   "base": "Restrictive",
+   "conf": "Medium",
+   "split": false,
+   "cues": {
+    "s": [],
+    "r": [
+     "prohibit"
+    ]
+   },
+   "targets": [
+    {
+     "ind": "chemicals",
+     "fund": "XLB",
+     "dir": "Restrictive"
+    }
+   ]
+  }
+ },
+ {
+  "title": "Strengthening America\u2019s Turning Point Act",
+  "step": "Reported",
+  "area": "Public Lands and Natural Resources",
+  "summary": "Strengthening America\u2019s Turning Point Act This bill renames the Saratoga National Historical Park, located in Stillwater, New York, as Saratoga National Battlefield Park.",
+  "c": {
+   "dir": "Unclear",
+   "base": "Unclear",
+   "conf": "Low",
+   "split": false,
+   "cues": {
+    "s": [],
+    "r": []
+   },
+   "targets": [
+    {
+     "ind": "defense",
+     "fund": "ITA",
+     "dir": "Unclear"
+    }
+   ]
+  }
+ },
+ {
+  "title": "Safe Cloud Storage Act",
+  "step": "Law",
+  "area": "Crime and Law Enforcement",
+  "summary": "Safe Cloud Storage Act This bill limits the civil and criminal liability of vendors that contract with law enforcement agencies to provide digital storage services (e.g., cloud-based storage) for storing, maintaining, and processing child sexual abuse material (CSAM) in investigations of online chil",
+  "c": {
+   "dir": "Restrictive",
+   "base": "Restrictive",
+   "conf": "High",
+   "split": false,
+   "cues": {
+    "s": [],
+    "r": [
+     "enforcement",
+     "investigat",
+     "limit",
+     "prohibit"
+    ]
+   },
+   "targets": [
+    {
+     "ind": "software",
+     "fund": "IGV",
+     "dir": "Restrictive"
+    }
+   ]
+  }
+ },
+ {
+  "title": "Clergy Act",
+  "step": "Law",
+  "area": "Social Welfare",
+  "summary": "Clergy Act This act establishes a two-year window for members of the clergy who have opted out of Social Security and Medicare taxes (and are thus ineligible for benefits under those programs) to opt back in. Under current law, certain ministers, members of religious orders, and Christian Science pr",
+  "c": {
+   "dir": "Stimulus",
+   "base": "Stimulus",
+   "conf": "Medium",
+   "split": false,
+   "cues": {
+    "s": [
+     "credits",
+     "exempt"
+    ],
+    "r": [
+     "revok"
+    ]
+   },
+   "targets": []
+  }
+ },
+ {
+  "title": "Southcentral Foundation Land Transfer Act of 2025",
+  "step": "Passed House",
+  "area": "Public Lands and Natural Resources",
+  "summary": "Southcentral Foundation Land Transfer Act of 2025 This bill directs the Department of Health and Human Services (HHS) to convey approximately 3.4 acres in Anchorage, Alaska, to the Southcentral Foundation (SCF) for use in connection with health and social services programs. The conveyance must be ma",
+  "c": {
+   "dir": "Restrictive",
+   "base": "Restrictive",
+   "conf": "Medium",
+   "split": false,
+   "cues": {
+    "s": [],
+    "r": [
+     "prohibit"
+    ]
+   },
+   "targets": [
+    {
+     "ind": "chemicals",
+     "fund": "XLB",
+     "dir": "Restrictive"
+    }
+   ]
+  }
+ },
+ {
+  "title": "Choices for Increased Mobility Act of 2026",
+  "step": "Reported",
+  "area": "Health",
+  "summary": "Choices for Increased Mobility Act of 2026 This act requires the Centers for Medicare & Medicaid Services (CMS) to establish specific billing codes under Medicare for certain materials used in ultralightweight manual wheelchairs. Specifically, the CMS must establish at least two billing codes for th",
+  "c": {
+   "dir": "Unclear",
+   "base": "Unclear",
+   "conf": "Low",
+   "split": false,
+   "cues": {
+    "s": [],
+    "r": []
+   },
+   "targets": [
+    {
+     "ind": "providers",
+     "fund": "IHF",
+     "dir": "Unclear"
+    },
+    {
+     "ind": "pharma",
+     "fund": "XPH",
+     "dir": "Unclear"
+    },
+    {
+     "ind": "cleanenergy",
+     "fund": "ICLN",
+     "dir": "Unclear"
+    }
+   ]
+  }
+ },
+ {
+  "title": "Romance Scam Prevention Act",
+  "step": "Passed Senate",
+  "area": "Commerce",
+  "summary": "Romance Scam Prevention Act This act requires online dating service providers (i.e., mobile applications or websites) to provide users with a fraud ban notification if the user has established an account with the service and received a message through the service from a banned user of the service. T",
+  "c": {
+   "dir": "Restrictive",
+   "base": "Restrictive",
+   "conf": "High",
+   "split": false,
+   "cues": {
+    "s": [],
+    "r": [
+     "ban",
+     "disclos",
+     "enforcement"
+    ]
+   },
+   "targets": [
+    {
+     "ind": "internet",
+     "fund": "FDN",
+     "dir": "Restrictive"
+    }
+   ]
+  }
+ },
+ {
+  "title": "Clergy Act",
+  "step": "Passed Senate",
+  "area": "Social Welfare",
+  "summary": "Clergy Act This act establishes a two-year window for members of the clergy who have opted out of Social Security and Medicare taxes (and are thus ineligible for benefits under those programs) to opt back in. Under current law, certain ministers, members of religious orders, and Christian Science pr",
+  "c": {
+   "dir": "Stimulus",
+   "base": "Stimulus",
+   "conf": "Medium",
+   "split": false,
+   "cues": {
+    "s": [
+     "credits",
+     "exempt"
+    ],
+    "r": [
+     "revok"
+    ]
+   },
+   "targets": []
+  }
+ },
+ {
+  "title": "Southcentral Foundation Land Transfer Act of 2025",
+  "step": "Passed Senate",
+  "area": "Public Lands and Natural Resources",
+  "summary": "Southcentral Foundation Land Transfer Act of 2025 This bill directs the Department of Health and Human Services (HHS) to convey approximately 3.4 acres in Anchorage, Alaska, to the Southcentral Foundation (SCF) for use in connection with health and social services programs. The conveyance must be ma",
+  "c": {
+   "dir": "Restrictive",
+   "base": "Restrictive",
+   "conf": "Medium",
+   "split": false,
+   "cues": {
+    "s": [],
+    "r": [
+     "prohibit"
+    ]
+   },
+   "targets": [
+    {
+     "ind": "chemicals",
+     "fund": "XLB",
+     "dir": "Restrictive"
+    }
+   ]
+  }
+ },
+ {
+  "title": "Critical Infrastructure Manufacturing Feasibility Act",
+  "step": "Passed Senate",
+  "area": "Commerce",
+  "summary": "Critical Infrastructure Manufacturing Feasibility Act This bill requires the Department of Commerce to study and report on products that are in high demand across the critical infrastructure sectors. Critical infrastructure sectors are those whose assets, systems, and networks are vital to national ",
+  "c": {
+   "dir": "Unclear",
+   "base": "Unclear",
+   "conf": "Low",
+   "split": false,
+   "cues": {
+    "s": [],
+    "r": []
+   },
+   "targets": [
+    {
+     "ind": "retail",
+     "fund": "XRT",
+     "dir": "Unclear"
+    }
+   ]
+  }
+ },
+ {
+  "title": "Retire through Ownership Act",
+  "step": "Reported",
+  "area": "Labor and Employment",
+  "summary": "Retire through Ownership Act This bill allows the fiduciary of an Employee Stock Ownership Plan (ESOP) to rely on a valuation provided by an independent valuation expert or business appraiser in determining the fair market value of the plan's assets if the assets are not securities for which there i",
+  "c": {
+   "dir": "Restrictive",
+   "base": "Restrictive",
+   "conf": "Medium",
+   "split": false,
+   "cues": {
+    "s": [],
+    "r": [
+     "fiduciary"
+    ]
+   },
+   "targets": []
+  }
+ },
+ {
+  "title": "Chiricahua National Park Act",
+  "step": "Reported",
+  "area": "Public Lands and Natural Resources",
+  "summary": "Chiricahua National Park Act This bill redesignates the Chiricahua National Monument in Arizona as the Chiricahua National Park. The bill directs the National Park Service (NPS) to (1) ensure the protection of traditional cultural and religious sites in the park, and (2) provide access to those site",
+  "c": {
+   "dir": "Restrictive",
+   "base": "Restrictive",
+   "conf": "Medium",
+   "split": false,
+   "cues": {
+    "s": [],
+    "r": [
+     "limit"
+    ]
+   },
+   "targets": []
+  }
+ },
+ {
+  "title": "America's National Churchill Museum National Historic Landmark Act",
+  "step": "Passed Senate",
+  "area": "Public Lands and Natural Resources",
+  "summary": "America's National Churchill Museum National Historic Landmark Act This bill designates the America\u2019s National Churchill Museum, including the Winston Churchill Memorial, located at Westminster College in Fulton, Missouri, as the America\u2019s National Churchill Museum National Historic Landmark. (Forme",
+  "c": {
+   "dir": "Unclear",
+   "base": "Unclear",
+   "conf": "Low",
+   "split": false,
+   "cues": {
+    "s": [],
+    "r": []
+   },
+   "targets": []
+  }
+ },
+ {
+  "title": "To expand the sharing of information with respect to suspected violations of intellectual property rights in trade.",
+  "step": "Passed House",
+  "area": "Foreign Trade and International Finance",
+  "summary": "This bill expands the authority of U.S. Customs and Border Protection (CBP) to provide information to certain persons (e.g., trademark or copyright owners) regarding suspected violations of intellectual property rights in trade. Under current law, if CBP suspects that merchandise is being imported i",
+  "c": {
+   "dir": "Stimulus",
+   "base": "Stimulus",
+   "conf": "High",
+   "split": false,
+   "cues": {
+    "s": [
+     "appropriat",
+     "expand"
+    ],
+    "r": []
+   },
+   "targets": [
+    {
+     "ind": "steel",
+     "fund": "SLX",
+     "dir": "Stimulus"
+    },
+    {
+     "ind": "retail",
+     "fund": "XRT",
+     "dir": "Stimulus"
+    }
+   ]
+  }
+ },
+ {
+  "title": "Gateway Partnership Act",
+  "step": "Passed Senate",
+  "area": "Public Lands and Natural Resources",
+  "summary": "Gateway Partnership Act This bill authorizes the National Park Service (NPS) to enter into a one-time agreement with the Gateway Arch Park Foundation to host private events at the Gateway Arch National Park and its buildings for a period of up to five years. The NPS manages the park, located in St. ",
+  "c": {
+   "dir": "Restrictive",
+   "base": "Restrictive",
+   "conf": "Medium",
+   "split": false,
+   "cues": {
+    "s": [],
+    "r": [
+     "fee"
+    ]
+   },
+   "targets": []
+  }
+ },
+ {
+  "title": "Strengthening America\u2019s Turning Point Act",
+  "step": "Law",
+  "area": "Public Lands and Natural Resources",
+  "summary": "Strengthening America\u2019s Turning Point Act This bill renames the Saratoga National Historical Park, located in Stillwater, New York, as Saratoga National Battlefield Park.",
+  "c": {
+   "dir": "Unclear",
+   "base": "Unclear",
+   "conf": "Low",
+   "split": false,
+   "cues": {
+    "s": [],
+    "r": []
+   },
+   "targets": [
+    {
+     "ind": "defense",
+     "fund": "ITA",
+     "dir": "Unclear"
+    }
+   ]
+  }
+ },
+ {
+  "title": "To expand the sharing of information with respect to suspected violations of intellectual property rights in trade.",
+  "step": "Passed Senate",
+  "area": "Foreign Trade and International Finance",
+  "summary": "This bill expands the authority of U.S. Customs and Border Protection (CBP) to provide information to certain persons (e.g., trademark or copyright owners) regarding suspected violations of intellectual property rights in trade. Under current law, if CBP suspects that merchandise is being imported i",
+  "c": {
+   "dir": "Stimulus",
+   "base": "Stimulus",
+   "conf": "High",
+   "split": false,
+   "cues": {
+    "s": [
+     "appropriat",
+     "expand"
+    ],
+    "r": []
+   },
+   "targets": [
+    {
+     "ind": "steel",
+     "fund": "SLX",
+     "dir": "Stimulus"
+    },
+    {
+     "ind": "retail",
+     "fund": "XRT",
+     "dir": "Stimulus"
+    }
+   ]
+  }
+ },
+ {
+  "title": "Illegal Red Snapper and Tuna Enforcement Act",
+  "step": "Law",
+  "area": "Public Lands and Natural Resources",
+  "summary": "Illegal Red Snapper and Tuna Enforcement Act This act directs the National Oceanic and Atmospheric Administration (NOAA) and the National Institute of Standards and Technology (NIST) to jointly develop a standard methodology for identifying the country of origin of seafood to support enforcement aga",
+  "c": {
+   "dir": "Restrictive",
+   "base": "Restrictive",
+   "conf": "Medium",
+   "split": false,
+   "cues": {
+    "s": [
+     "appropriat"
+    ],
+    "r": [
+     "enforcement",
+     "standards"
+    ]
+   },
+   "targets": [
+    {
+     "ind": "food",
+     "fund": "PBJ",
+     "dir": "Restrictive"
+    }
+   ]
+  }
+ },
+ {
+  "title": "Chiricahua National Park Act",
+  "step": "Passed House",
+  "area": "Public Lands and Natural Resources",
+  "summary": "Chiricahua National Park Act This bill redesignates the Chiricahua National Monument in Arizona as the Chiricahua National Park. The bill directs the National Park Service (NPS) to (1) ensure the protection of traditional cultural and religious sites in the park, and (2) provide access to those site",
+  "c": {
+   "dir": "Restrictive",
+   "base": "Restrictive",
+   "conf": "Medium",
+   "split": false,
+   "cues": {
+    "s": [],
+    "r": [
+     "limit"
+    ]
+   },
+   "targets": []
+  }
+ },
+ {
+  "title": "Bankruptcy Threshold Adjustment Act",
+  "step": "Law",
+  "area": "Finance and Financial Sector",
+  "summary": "Bankruptcy Threshold Adjustment Act This act restores changes that expired in 2024 applicable to debt limits for Subchapter V (small business reorganization) and Chapter 13 (the wage earner's plan) bankruptcies. Specifically, the act increases the debt limit under Subchapter V from approximately $3.",
+  "c": {
+   "dir": "Restrictive",
+   "base": "Restrictive",
+   "conf": "Medium",
+   "split": false,
+   "cues": {
+    "s": [],
+    "r": [
+     "limit"
+    ]
+   },
+   "targets": [
+    {
+     "ind": "banks",
+     "fund": "KBE",
+     "dir": "Restrictive"
     },
     {
      "ind": "brokers",
      "fund": "IAI",
+     "dir": "Restrictive"
+    }
+   ]
+  }
+ },
+ {
+  "title": "Gateway Partnership Act",
+  "step": "Passed House",
+  "area": "Public Lands and Natural Resources",
+  "summary": "Gateway Partnership Act This bill authorizes the National Park Service (NPS) to enter into a one-time agreement with the Gateway Arch Park Foundation to host private events at the Gateway Arch National Park and its buildings for a period of up to five years. The NPS manages the park, located in St. ",
+  "c": {
+   "dir": "Restrictive",
+   "base": "Restrictive",
+   "conf": "Medium",
+   "split": false,
+   "cues": {
+    "s": [],
+    "r": [
+     "fee"
+    ]
+   },
+   "targets": []
+  }
+ },
+ {
+  "title": "Critical Infrastructure Manufacturing Feasibility Act",
+  "step": "Law",
+  "area": "Commerce",
+  "summary": "Critical Infrastructure Manufacturing Feasibility Act This bill requires the Department of Commerce to study and report on products that are in high demand across the critical infrastructure sectors. Critical infrastructure sectors are those whose assets, systems, and networks are vital to national ",
+  "c": {
+   "dir": "Unclear",
+   "base": "Unclear",
+   "conf": "Low",
+   "split": false,
+   "cues": {
+    "s": [],
+    "r": []
+   },
+   "targets": [
+    {
+     "ind": "retail",
+     "fund": "XRT",
      "dir": "Unclear"
+    }
+   ]
+  }
+ },
+ {
+  "title": "Southcentral Foundation Land Transfer Act of 2025",
+  "step": "Reported",
+  "area": "Public Lands and Natural Resources",
+  "summary": "Southcentral Foundation Land Transfer Act of 2025 This bill directs the Department of Health and Human Services (HHS) to convey approximately 3.4 acres in Anchorage, Alaska, to the Southcentral Foundation (SCF) for use in connection with health and social services programs. The conveyance must be ma",
+  "c": {
+   "dir": "Restrictive",
+   "base": "Restrictive",
+   "conf": "Medium",
+   "split": false,
+   "cues": {
+    "s": [],
+    "r": [
+     "prohibit"
+    ]
+   },
+   "targets": [
+    {
+     "ind": "chemicals",
+     "fund": "XLB",
+     "dir": "Restrictive"
+    }
+   ]
+  }
+ },
+ {
+  "title": "License to Drill Act",
+  "step": "Passed Senate",
+  "area": "Energy",
+  "summary": "License to Drill Act This act extends through FY2037 the Bureau of Land Management\u2019s (BLM\u2019s) authority to collect oil and gas permit processing fees. For each new permit application, BLM collects a fee that is transferred to the BLM Permit Processing Improvement Fund. (Under current law, the fees ar",
+  "c": {
+   "dir": "Restrictive",
+   "base": "Restrictive",
+   "conf": "Medium",
+   "split": false,
+   "cues": {
+    "s": [],
+    "r": [
+     "fees"
+    ]
+   },
+   "targets": [
+    {
+     "ind": "oilgas",
+     "fund": "XOP",
+     "dir": "Restrictive"
+    },
+    {
+     "ind": "coal",
+     "fund": "XME",
+     "dir": "Restrictive"
+    }
+   ]
+  }
+ },
+ {
+  "title": "To provide for the transfer of administrative jurisdiction over certain Federal land in the State of California, and for other purposes.",
+  "step": "Reported",
+  "area": "Public Lands and Natural Resources",
+  "summary": "This bill exchanges administrative jurisdiction over specified parcels of federal land between Yosemite National Park and Stanislaus National Forest in California. By way of background, cattle are grazing on the land currently managed by the National Park Service. However, grazing on federal lands p",
+  "c": {
+   "dir": "Unclear",
+   "base": "Unclear",
+   "conf": "Low",
+   "split": false,
+   "cues": {
+    "s": [],
+    "r": []
+   },
+   "targets": [
+    {
+     "ind": "chemicals",
+     "fund": "XLB",
+     "dir": "Unclear"
+    }
+   ]
+  }
+ },
+ {
+  "title": "Enhancing Detection of Human Trafficking Act",
+  "step": "Reported",
+  "area": "Crime and Law Enforcement",
+  "summary": "Enhancing Detection of Human Trafficking Act This act requires the Department of Labor to provide training and education to its employees on how to effectively assist law enforcement in detecting human trafficking. The act directs Labor to determine which employees should receive the training and ed",
+  "c": {
+   "dir": "Mixed",
+   "base": "Mixed",
+   "conf": "Low",
+   "split": false,
+   "cues": {
+    "s": [
+     "appropriat"
+    ],
+    "r": [
+     "enforcement"
+    ]
+   },
+   "targets": []
+  }
+ },
+ {
+  "title": "Enhancing Detection of Human Trafficking Act",
+  "step": "Law",
+  "area": "Crime and Law Enforcement",
+  "summary": "Enhancing Detection of Human Trafficking Act This act requires the Department of Labor to provide training and education to its employees on how to effectively assist law enforcement in detecting human trafficking. The act directs Labor to determine which employees should receive the training and ed",
+  "c": {
+   "dir": "Mixed",
+   "base": "Mixed",
+   "conf": "Low",
+   "split": false,
+   "cues": {
+    "s": [
+     "appropriat"
+    ],
+    "r": [
+     "enforcement"
+    ]
+   },
+   "targets": []
+  }
+ },
+ {
+  "title": "Accelerating Access to Critical Therapies for ALS Reauthorization Act of 2026",
+  "step": "Passed House",
+  "area": "Health",
+  "summary": "Accelerating Access to Critical Therapies for ALS Reauthorization Act of 2026 This act reauthorizes through FY2031 and revises programs that support research and development of drugs and other therapies to address amyotrophic lateral sclerosis (also known as ALS or Lou Gehrig's disease) and other ne",
+  "c": {
+   "dir": "Stimulus",
+   "base": "Stimulus",
+   "conf": "Medium",
+   "split": false,
+   "cues": {
+    "s": [
+     "accelerat",
+     "grants",
+     "reauthoriz"
+    ],
+    "r": [
+     "investigat"
+    ]
+   },
+   "targets": [
+    {
+     "ind": "pharma",
+     "fund": "XPH",
+     "dir": "Stimulus"
+    },
+    {
+     "ind": "food",
+     "fund": "PBJ",
+     "dir": "Stimulus"
+    },
+    {
+     "ind": "internet",
+     "fund": "FDN",
+     "dir": "Stimulus"
+    }
+   ]
+  }
+ },
+ {
+  "title": "Romance Scam Prevention Act",
+  "step": "Reported",
+  "area": "Commerce",
+  "summary": "Romance Scam Prevention Act This act requires online dating service providers (i.e., mobile applications or websites) to provide users with a fraud ban notification if the user has established an account with the service and received a message through the service from a banned user of the service. T",
+  "c": {
+   "dir": "Restrictive",
+   "base": "Restrictive",
+   "conf": "High",
+   "split": false,
+   "cues": {
+    "s": [],
+    "r": [
+     "ban",
+     "disclos",
+     "enforcement"
+    ]
+   },
+   "targets": [
+    {
+     "ind": "internet",
+     "fund": "FDN",
+     "dir": "Restrictive"
+    }
+   ]
+  }
+ },
+ {
+  "title": "Claiming Age Clarity Act",
+  "step": "Passed House",
+  "area": "Social Welfare",
+  "summary": "Claiming Age Clarity Act This bill changes certain terms that are used by the Social Security Administration (SSA) to describe the ages at which a worker may claim Social Security retirement benefits. First, the SSA must use minimum monthly benefit age instead of early eligibility age . This refers ",
+  "c": {
+   "dir": "Stimulus",
+   "base": "Stimulus",
+   "conf": "Medium",
+   "split": false,
+   "cues": {
+    "s": [
+     "credits",
+     "delay"
+    ],
+    "r": [
+     "standard"
+    ]
+   },
+   "targets": []
+  }
+ },
+ {
+  "title": "Reversionary Interest Conveyance Act",
+  "step": "Passed House",
+  "area": "Public Lands and Natural Resources",
+  "summary": "Reversionary Interest Conveyance Act This bill directs the Bureau of Land Management (BLM) to offer to sell the reversionary interest of the United States in approximately 8.43 acres of land in Sacramento, California, as generally depicted on a specified map dated November 7, 2022. Within two years ",
+  "c": {
+   "dir": "Unclear",
+   "base": "Unclear",
+   "conf": "Low",
+   "split": false,
+   "cues": {
+    "s": [],
+    "r": []
+   },
+   "targets": []
+  }
+ },
+ {
+  "title": "Clergy Act",
+  "step": "Passed House",
+  "area": "Social Welfare",
+  "summary": "Clergy Act This act establishes a two-year window for members of the clergy who have opted out of Social Security and Medicare taxes (and are thus ineligible for benefits under those programs) to opt back in. Under current law, certain ministers, members of religious orders, and Christian Science pr",
+  "c": {
+   "dir": "Stimulus",
+   "base": "Stimulus",
+   "conf": "Medium",
+   "split": false,
+   "cues": {
+    "s": [
+     "credits",
+     "exempt"
+    ],
+    "r": [
+     "revok"
+    ]
+   },
+   "targets": []
+  }
+ },
+ {
+  "title": "Romance Scam Prevention Act",
+  "step": "Passed House",
+  "area": "Commerce",
+  "summary": "Romance Scam Prevention Act This act requires online dating service providers (i.e., mobile applications or websites) to provide users with a fraud ban notification if the user has established an account with the service and received a message through the service from a banned user of the service. T",
+  "c": {
+   "dir": "Restrictive",
+   "base": "Restrictive",
+   "conf": "High",
+   "split": false,
+   "cues": {
+    "s": [],
+    "r": [
+     "ban",
+     "disclos",
+     "enforcement"
+    ]
+   },
+   "targets": [
+    {
+     "ind": "internet",
+     "fund": "FDN",
+     "dir": "Restrictive"
+    }
+   ]
+  }
+ },
+ {
+  "title": "To require the Secretary of Agriculture to convey the Pleasant Valley Ranger District Administrative Site to Gila County, Arizona.",
+  "step": "Passed Senate",
+  "area": "Public Lands and Natural Resources",
+  "summary": "This bill directs the Forest Service to convey specified property to Gila County, Arizona, upon the county's submission of a written request for such conveyance. The property, identified as the Gila County Area, consists of approximately 232.9 acres of National Forest System land located in the Tont",
+  "c": {
+   "dir": "Restrictive",
+   "base": "Restrictive",
+   "conf": "Medium",
+   "split": false,
+   "cues": {
+    "s": [],
+    "r": [
+     "require"
+    ]
+   },
+   "targets": [
+    {
+     "ind": "agri",
+     "fund": "MOO",
+     "dir": "Restrictive"
+    }
+   ]
+  }
+ },
+ {
+  "title": "Claiming Age Clarity Act",
+  "step": "Reported",
+  "area": "Social Welfare",
+  "summary": "Claiming Age Clarity Act This bill changes certain terms that are used by the Social Security Administration (SSA) to describe the ages at which a worker may claim Social Security retirement benefits. First, the SSA must use minimum monthly benefit age instead of early eligibility age . This refers ",
+  "c": {
+   "dir": "Stimulus",
+   "base": "Stimulus",
+   "conf": "Medium",
+   "split": false,
+   "cues": {
+    "s": [
+     "credits",
+     "delay"
+    ],
+    "r": [
+     "standard"
+    ]
+   },
+   "targets": []
+  }
+ },
+ {
+  "title": "Romance Scam Prevention Act",
+  "step": "Law",
+  "area": "Commerce",
+  "summary": "Romance Scam Prevention Act This act requires online dating service providers (i.e., mobile applications or websites) to provide users with a fraud ban notification if the user has established an account with the service and received a message through the service from a banned user of the service. T",
+  "c": {
+   "dir": "Restrictive",
+   "base": "Restrictive",
+   "conf": "High",
+   "split": false,
+   "cues": {
+    "s": [],
+    "r": [
+     "ban",
+     "disclos",
+     "enforcement"
+    ]
+   },
+   "targets": [
+    {
+     "ind": "internet",
+     "fund": "FDN",
+     "dir": "Restrictive"
+    }
+   ]
+  }
+ },
+ {
+  "title": "Pit River Land Transfer Act of 2026",
+  "step": "Passed House",
+  "area": "Native Americans",
+  "summary": "Pit River Land Transfer Act of 2026 This bill takes approximately 557 acres of specified federal land in Shasta County, California, into trust for the benefit of the Pit River Tribe. The land, known as the Four Corners Property, is currently administered and managed by the Forest Service. Administra",
+  "c": {
+   "dir": "Restrictive",
+   "base": "Restrictive",
+   "conf": "Medium",
+   "split": false,
+   "cues": {
+    "s": [],
+    "r": [
+     "prohibit"
+    ]
+   },
+   "targets": []
+  }
+ },
+ {
+  "title": "Vicksburg National Military Park Boundary Modification Act",
+  "step": "Reported",
+  "area": "Public Lands and Natural Resources",
+  "summary": "Vicksburg National Military Park Boundary Modification Act This bill directs the Department of the Interior to convey approximately 7 acres of specified land (in two parcels) within the Vicksburg National Military Park to Mississippi for an interpretive center. The conveyed land must facilitate publ",
+  "c": {
+   "dir": "Mixed",
+   "base": "Mixed",
+   "conf": "Low",
+   "split": false,
+   "cues": {
+    "s": [
+     "appropriat"
+    ],
+    "r": [
+     "restrict"
+    ]
+   },
+   "targets": [
+    {
+     "ind": "defense",
+     "fund": "ITA",
+     "dir": "Mixed"
+    }
+   ]
+  }
+ },
+ {
+  "title": "Shingle Springs Band of Miwok Indians Land Transfer Act of 2025",
+  "step": "Reported",
+  "area": "Native Americans",
+  "summary": "Shingle Springs Band of Miwok Indians Land Transfer Act of 2025 This bill takes approximately 204.14 acres of specified lands in El Dorado County, California, into trust for the benefit of the Shingle Springs Band of Miwok Indians. The bill revokes a specified public land order and administratively ",
+  "c": {
+   "dir": "Restrictive",
+   "base": "Restrictive",
+   "conf": "High",
+   "split": false,
+   "cues": {
+    "s": [],
+    "r": [
+     "fee",
+     "prohibit",
+     "revok"
+    ]
+   },
+   "targets": []
+  }
+ },
+ {
+  "title": "Choices for Increased Mobility Act of 2026",
+  "step": "Law",
+  "area": "Health",
+  "summary": "Choices for Increased Mobility Act of 2026 This act requires the Centers for Medicare & Medicaid Services (CMS) to establish specific billing codes under Medicare for certain materials used in ultralightweight manual wheelchairs. Specifically, the CMS must establish at least two billing codes for th",
+  "c": {
+   "dir": "Unclear",
+   "base": "Unclear",
+   "conf": "Low",
+   "split": false,
+   "cues": {
+    "s": [],
+    "r": []
+   },
+   "targets": [
+    {
+     "ind": "providers",
+     "fund": "IHF",
+     "dir": "Unclear"
+    },
+    {
+     "ind": "pharma",
+     "fund": "XPH",
+     "dir": "Unclear"
+    },
+    {
+     "ind": "cleanenergy",
+     "fund": "ICLN",
+     "dir": "Unclear"
+    }
+   ]
+  }
+ },
+ {
+  "title": "Gateway Partnership Act",
+  "step": "Law",
+  "area": "Public Lands and Natural Resources",
+  "summary": "Gateway Partnership Act This bill authorizes the National Park Service (NPS) to enter into a one-time agreement with the Gateway Arch Park Foundation to host private events at the Gateway Arch National Park and its buildings for a period of up to five years. The NPS manages the park, located in St. ",
+  "c": {
+   "dir": "Restrictive",
+   "base": "Restrictive",
+   "conf": "Medium",
+   "split": false,
+   "cues": {
+    "s": [],
+    "r": [
+     "fee"
+    ]
+   },
+   "targets": []
+  }
+ },
+ {
+  "title": "National Taxpayer Advocate Enhancement Act of 2025",
+  "step": "Law",
+  "area": "Taxation",
+  "summary": "National Taxpayer Advocate Enhancement Act of 2025 This act authorizes the National Taxpayer Advocate to appoint legal counsel within the Taxpayer Advocate Service (TAS) to report directly to the National Taxpayer Advocate. The act also expands the authority of the National Taxpayer Advocate to take",
+  "c": {
+   "dir": "Mixed",
+   "base": "Mixed",
+   "conf": "Low",
+   "split": false,
+   "cues": {
+    "s": [
+     "expand"
+    ],
+    "r": [
+     "limit"
+    ]
+   },
+   "targets": []
+  }
+ },
+ {
+  "title": "Pit River Land Transfer Act of 2026",
+  "step": "Law",
+  "area": "Native Americans",
+  "summary": "Pit River Land Transfer Act of 2026 This bill takes approximately 557 acres of specified federal land in Shasta County, California, into trust for the benefit of the Pit River Tribe. The land, known as the Four Corners Property, is currently administered and managed by the Forest Service. Administra",
+  "c": {
+   "dir": "Restrictive",
+   "base": "Restrictive",
+   "conf": "Medium",
+   "split": false,
+   "cues": {
+    "s": [],
+    "r": [
+     "prohibit"
+    ]
+   },
+   "targets": []
+  }
+ },
+ {
+  "title": "Lower Elwha Klallam Tribe Project Lands Restoration Act",
+  "step": "Passed Senate",
+  "area": "Native Americans",
+  "summary": "Lower Elwha Klallam Tribe Project Lands Restoration Act This bill takes approximately 1,082.63 acres of specified lands in Washington into trust for the benefit of the Lower Elwha Klallam Tribe. Land taken into trust shall be part of the tribe's reservation. Further, the bill prohibits gaming on the",
+  "c": {
+   "dir": "Restrictive",
+   "base": "Restrictive",
+   "conf": "Medium",
+   "split": false,
+   "cues": {
+    "s": [],
+    "r": [
+     "prohibit"
+    ]
+   },
+   "targets": []
+  }
+ },
+ {
+  "title": "Safe Cloud Storage Act",
+  "step": "Reported",
+  "area": "Crime and Law Enforcement",
+  "summary": "Safe Cloud Storage Act This bill limits the civil and criminal liability of vendors that contract with law enforcement agencies to provide digital storage services (e.g., cloud-based storage) for storing, maintaining, and processing child sexual abuse material (CSAM) in investigations of online chil",
+  "c": {
+   "dir": "Restrictive",
+   "base": "Restrictive",
+   "conf": "High",
+   "split": false,
+   "cues": {
+    "s": [],
+    "r": [
+     "enforcement",
+     "investigat",
+     "limit",
+     "prohibit"
+    ]
+   },
+   "targets": [
+    {
+     "ind": "software",
+     "fund": "IGV",
+     "dir": "Restrictive"
+    }
+   ]
+  }
+ },
+ {
+  "title": "Illegal Red Snapper and Tuna Enforcement Act",
+  "step": "Reported",
+  "area": "Public Lands and Natural Resources",
+  "summary": "Illegal Red Snapper and Tuna Enforcement Act This act directs the National Oceanic and Atmospheric Administration (NOAA) and the National Institute of Standards and Technology (NIST) to jointly develop a standard methodology for identifying the country of origin of seafood to support enforcement aga",
+  "c": {
+   "dir": "Restrictive",
+   "base": "Restrictive",
+   "conf": "Medium",
+   "split": false,
+   "cues": {
+    "s": [
+     "appropriat"
+    ],
+    "r": [
+     "enforcement",
+     "standards"
+    ]
+   },
+   "targets": [
+    {
+     "ind": "food",
+     "fund": "PBJ",
+     "dir": "Restrictive"
+    }
+   ]
+  }
+ },
+ {
+  "title": "America's National Churchill Museum National Historic Landmark Act",
+  "step": "Law",
+  "area": "Public Lands and Natural Resources",
+  "summary": "America's National Churchill Museum National Historic Landmark Act This bill designates the America\u2019s National Churchill Museum, including the Winston Churchill Memorial, located at Westminster College in Fulton, Missouri, as the America\u2019s National Churchill Museum National Historic Landmark. (Forme",
+  "c": {
+   "dir": "Unclear",
+   "base": "Unclear",
+   "conf": "Low",
+   "split": false,
+   "cues": {
+    "s": [],
+    "r": []
+   },
+   "targets": []
+  }
+ },
+ {
+  "title": "Shingle Springs Band of Miwok Indians Land Transfer Act of 2025",
+  "step": "Law",
+  "area": "Native Americans",
+  "summary": "Shingle Springs Band of Miwok Indians Land Transfer Act of 2025 This bill takes approximately 204.14 acres of specified lands in El Dorado County, California, into trust for the benefit of the Shingle Springs Band of Miwok Indians. The bill revokes a specified public land order and administratively ",
+  "c": {
+   "dir": "Restrictive",
+   "base": "Restrictive",
+   "conf": "High",
+   "split": false,
+   "cues": {
+    "s": [],
+    "r": [
+     "fee",
+     "prohibit",
+     "revok"
+    ]
+   },
+   "targets": []
+  }
+ },
+ {
+  "title": "To require the Secretary of Agriculture to convey the Pleasant Valley Ranger District Administrative Site to Gila County, Arizona.",
+  "step": "Passed House",
+  "area": "Public Lands and Natural Resources",
+  "summary": "This bill directs the Forest Service to convey specified property to Gila County, Arizona, upon the county's submission of a written request for such conveyance. The property, identified as the Gila County Area, consists of approximately 232.9 acres of National Forest System land located in the Tont",
+  "c": {
+   "dir": "Restrictive",
+   "base": "Restrictive",
+   "conf": "Medium",
+   "split": false,
+   "cues": {
+    "s": [],
+    "r": [
+     "require"
+    ]
+   },
+   "targets": [
+    {
+     "ind": "agri",
+     "fund": "MOO",
+     "dir": "Restrictive"
+    }
+   ]
+  }
+ },
+ {
+  "title": "License to Drill Act",
+  "step": "Reported",
+  "area": "Energy",
+  "summary": "License to Drill Act This act extends through FY2037 the Bureau of Land Management\u2019s (BLM\u2019s) authority to collect oil and gas permit processing fees. For each new permit application, BLM collects a fee that is transferred to the BLM Permit Processing Improvement Fund. (Under current law, the fees ar",
+  "c": {
+   "dir": "Restrictive",
+   "base": "Restrictive",
+   "conf": "Medium",
+   "split": false,
+   "cues": {
+    "s": [],
+    "r": [
+     "fees"
+    ]
+   },
+   "targets": [
+    {
+     "ind": "oilgas",
+     "fund": "XOP",
+     "dir": "Restrictive"
+    },
+    {
+     "ind": "coal",
+     "fund": "XME",
+     "dir": "Restrictive"
+    }
+   ]
+  }
+ },
+ {
+  "title": "Critical Infrastructure Manufacturing Feasibility Act",
+  "step": "Passed House",
+  "area": "Commerce",
+  "summary": "Critical Infrastructure Manufacturing Feasibility Act This bill requires the Department of Commerce to study and report on products that are in high demand across the critical infrastructure sectors. Critical infrastructure sectors are those whose assets, systems, and networks are vital to national ",
+  "c": {
+   "dir": "Unclear",
+   "base": "Unclear",
+   "conf": "Low",
+   "split": false,
+   "cues": {
+    "s": [],
+    "r": []
+   },
+   "targets": [
+    {
+     "ind": "retail",
+     "fund": "XRT",
+     "dir": "Unclear"
+    }
+   ]
+  }
+ },
+ {
+  "title": "Pit River Land Transfer Act of 2026",
+  "step": "Reported",
+  "area": "Native Americans",
+  "summary": "Pit River Land Transfer Act of 2026 This bill takes approximately 557 acres of specified federal land in Shasta County, California, into trust for the benefit of the Pit River Tribe. The land, known as the Four Corners Property, is currently administered and managed by the Forest Service. Administra",
+  "c": {
+   "dir": "Restrictive",
+   "base": "Restrictive",
+   "conf": "Medium",
+   "split": false,
+   "cues": {
+    "s": [],
+    "r": [
+     "prohibit"
+    ]
+   },
+   "targets": []
+  }
+ },
+ {
+  "title": "National Taxpayer Advocate Enhancement Act of 2025",
+  "step": "Reported",
+  "area": "Taxation",
+  "summary": "National Taxpayer Advocate Enhancement Act of 2025 This act authorizes the National Taxpayer Advocate to appoint legal counsel within the Taxpayer Advocate Service (TAS) to report directly to the National Taxpayer Advocate. The act also expands the authority of the National Taxpayer Advocate to take",
+  "c": {
+   "dir": "Mixed",
+   "base": "Mixed",
+   "conf": "Low",
+   "split": false,
+   "cues": {
+    "s": [
+     "expand"
+    ],
+    "r": [
+     "limit"
+    ]
+   },
+   "targets": []
+  }
+ },
+ {
+  "title": "Bipartisan American Affordability and Jobs Act of 2026",
+  "step": "Reported",
+  "area": "Environmental Protection",
+  "summary": "Bipartisan American Affordability and Jobs Act of 2026 This bill modifies federal permitting processes to expedite a wide range of projects. It also excludes from federal income tax certain damages from lawsuits relating to sexual acts. The bill limits the scope of the National Environmental Policy ",
+  "c": {
+   "dir": "Mixed",
+   "base": "Mixed",
+   "conf": "Low",
+   "split": false,
+   "cues": {
+    "s": [
+     "accelerat",
+     "exempt",
+     "expand"
+    ],
+    "r": [
+     "limit",
+     "pollut"
+    ]
+   },
+   "targets": [
+    {
+     "ind": "oilgas",
+     "fund": "XOP",
+     "dir": "Mixed"
+    },
+    {
+     "ind": "coal",
+     "fund": "XME",
+     "dir": "Mixed"
+    },
+    {
+     "ind": "utilities",
+     "fund": "XLU",
+     "dir": "Mixed"
+    },
+    {
+     "ind": "cleanenergy",
+     "fund": "ICLN",
+     "dir": "Mixed"
+    },
+    {
+     "ind": "nuclear",
+     "fund": "NLR",
+     "dir": "Mixed"
     }
    ]
   }
