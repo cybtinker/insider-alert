@@ -51,7 +51,7 @@ jobs:
           INSIDER_DB: ${{ github.workspace }}/insider.db
         run: |
           pip install --quiet pdfplumber
-          python congress.py
+          python congress.py --history-from 2023
       - name: Collect committee assignments, meetings and industries
         env:
           SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
@@ -81,6 +81,12 @@ jobs:
         env:
           INSIDER_DB: ${{ github.workspace }}/insider.db
         run: python rules.py --years 5
+      - name: Collect stock prices for investor returns
+        # The Returns tab is extra context: never let this step stop the report.
+        continue-on-error: true
+        env:
+          INSIDER_DB: ${{ github.workspace }}/insider.db
+        run: python performance.py --budget 1800 --summary
       - name: Save database
         if: always()
         uses: actions/cache/save@v4
