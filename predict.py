@@ -64,11 +64,22 @@ class Prices:
         self.funds = sorted(t for t in px if t != "SPY")
         self.fi = {f: i for i, f in enumerate(self.funds)}
         P = np.array([[px[f].get(d, np.nan) for d in days] for f in self.funds], dtype=float)
+        # Market beta of each fund (daily returns against SPY). Utilities and staples move about half as much
+        # as the market, so "fund minus SPY" would make them look like they jump whenever the market falls.
+        # The excess return here is fund return minus beta x SPY return.
+        with np.errstate(all="ignore"):
+            rf = P[:, 1:] / P[:, :-1] - 1
+            rm = spy[1:] / spy[:-1] - 1
+            self.beta = np.ones(len(self.funds))
+            for i in range(len(self.funds)):
+                ok = ~np.isnan(rf[i]) & ~np.isnan(rm)
+                if ok.sum() > 120:
+                    self.beta[i] = float(np.cov(rf[i][ok], rm[ok])[0, 1] / np.var(rm[ok], ddof=1))
         self.ex, self.mean, self.lo, self.hi = {}, {}, {}, {}
         for L in sorted({_len(h) for h in H} | {2, 6, 21}):
             e = np.full((len(self.funds), self.T), np.nan)
             if self.T > L:
-                e[:, :self.T - L] = P[:, L:] / P[:, :-L] - (spy[L:] / spy[:-L])
+                e[:, :self.T - L] = (P[:, L:] / P[:, :-L] - 1) - self.beta[:, None] * (spy[L:] / spy[:-L] - 1)
             self.ex[L] = e
             with np.errstate(all="ignore"):
                 self.mean[L] = np.nanmean(e, axis=1)
