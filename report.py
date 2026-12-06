@@ -518,7 +518,45 @@ def load_donations(con) -> list[dict]:
         return []
 
 
-def build_network(trades, holders, congress_rows, donations=(), window: int = NET_WINDOW) -> dict:
+def _cword(s: str) -> set[str]:
+    """Distinctive words of a company name, for comparing it to an employer."""
+    junk = {"INC", "CORP", "CORPORATION", "CO", "COMPANY", "LTD", "LLC", "PLC", "LP", "THE", "HOLDINGS",
+            "HOLDING", "GROUP", "INCORPORATED", "SA", "NV", "AG", "SE", "TRUST", "BANCORP", "AND", "OF"}
+    return {w for w in re.sub(r"[^A-Z0-9 ]", " ", (s or "").upper()).split() if w not in junk and len(w) >= 3}
+
+
+def insider_companies(con, keys, limit: int = 6) -> dict[str, list[dict]]:
+    """Companies where each person filed as an insider (Forms 3, 4 and 5 in
+    the database), newest filing first: {owner_key: [{t, n, r}]} with the
+    ticker, issuer name and the person's role there."""
+    keys = sorted({str(k) for k in keys if k})
+    out: dict[str, list[dict]] = {}
+    con.row_factory = sqlite3.Row
+    for i in range(0, len(keys), 400):
+        chunk = keys[i:i + 400]
+        qs = ",".join("?" * len(chunk))
+        try:
+            rows = con.execute(f"""
+                SELECT COALESCE(o.owner_cik, o.owner_name) AS k, f.ticker, f.issuer_name, f.filed_date,
+                       o.officer_title, o.is_officer, o.is_director, o.is_ten_pct
+                FROM owners o JOIN filings f USING (accession)
+                WHERE COALESCE(o.owner_cik, o.owner_name) IN ({qs})
+                ORDER BY f.filed_date DESC""", chunk).fetchall()
+        except sqlite3.OperationalError:
+            return out
+        for r in rows:
+            lst = out.setdefault(str(r["k"]), [])
+            tk, nm = (r["ticker"] or "").upper(), r["issuer_name"] or ""
+            if tk in ("NONE", "N/A", "NA", "-"):
+                tk = ""
+            if len(lst) >= limit or any((c["t"] and c["t"] == tk) or c["n"] == nm for c in lst):
+                continue
+            lst.append({"t": tk, "n": nm, "r": role_of(r), "last": r["filed_date"]})
+    return out
+
+
+def build_network(trades, holders, congress_rows, donations=(), window: int = NET_WINDOW,
+                  companies: dict | None = None) -> dict:
     """A graph of people and companies linked by public filings.
 
     Nodes are members of Congress, company insiders, 13D filers (funds) and
@@ -645,6 +683,18 @@ def build_network(trades, holders, congress_rows, donations=(), window: int = NE
         e = link(iid, mid, "donation")
         e["ev"].append({"date": d["date"], "amount": d["amount"], "committee": d["committee"],
                         "employer": d["employer"], "occupation": d["occupation"], "url": d["url"]})
+        e.setdefault("issuer", d.get("issuer"))   # the company fec.py matched the employer against
+
+    # Which company each insider is an insider of (Form 4 issuer), so a
+    # donor reads as "CEO of Apple (AAPL)", not just a name.
+    companies = companies or {}
+    for n in nodes.values():
+        if n["kind"] == "insider":
+            cos = companies.get(n["id"][2:])
+            if cos:
+                n["cos"] = cos
+                if not n.get("pkey"):          # donor with no recent trade
+                    n["role"] = cos[0]["r"]
 
     # Keep only companies where Congress meets an insider or fund.
     keep = {n["id"] for n in nodes.values() if n["kind"] == "company"
@@ -655,6 +705,16 @@ def build_network(trades, holders, congress_rows, donations=(), window: int = NE
             continue
         if e["kind"] == "donation":
             e["ev"].sort(key=lambda x: x["date"] or "", reverse=True)
+            # The employer the donor gave the FEC, next to the Form 4 company.
+            emps = []
+            for x in e["ev"]:
+                v = (x.get("employer") or "").strip()
+                if v and v.upper() not in (y.upper() for y in emps):
+                    emps.append(v)
+            e["emp"] = emps[:3]
+            cos = nodes[e["s"] if e["s"].startswith("i:") else e["t"]].get("cos") or []
+            words = set().union(*(_cword(c["n"]) for c in cos)) if cos else _cword(e.get("issuer") or "")
+            e["emp_match"] = bool(emps) and any(_cword(v) & words for v in emps)
             e["w"] = len(e["ev"])
             e["total"] = round(sum(x["amount"] or 0 for x in e["ev"]))
             e["ev"] = e["ev"][:12]
@@ -739,7 +799,9 @@ def main():
     tag_types(con, executive["trades"])
     congress["holdings"] = load_holdings(con)
     signals = cross_signals(trades, holders, congress["trades"], days[-1])
-    network = build_network(trades, holders, congress["trades"], load_donations(con))
+    donations = load_donations(con)
+    network = build_network(trades, holders, congress["trades"], donations,
+                            companies=insider_companies(con, {t["pkey"] for t in trades} | {d["owner_key"] for d in donations}))
     try:
         import rules
         rule_study = rules.study(con)
