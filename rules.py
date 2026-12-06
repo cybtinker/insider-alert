@@ -509,13 +509,8 @@ def main():
     missing = [t for t, c in got.items() if not c]
     if missing:
         print(f"  no prices for {', '.join(missing)} this run (kept any stored ones)")
-    s = study(con)
-    if s:
-        print(f"Study: {s['rules']} rules, {s['events']} sector-days, {s['from']} to {s['to']}")
-        p = s.get("policy")
-        if p:
-            print(f"Patterns: {p['obs']} rule/bill-industry observations, {len(p['groups'])} patterns, "
-                  f"{p['tests']} tests, {p['pass_q10']} pass q<0.10, held up out of sample: {p['held']}")
+    # The study itself runs once, in report.py, which prints its summary.
+
 
 
 if __name__ == "__main__":

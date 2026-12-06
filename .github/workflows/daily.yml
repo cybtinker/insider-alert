@@ -75,14 +75,13 @@ jobs:
           SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
           INSIDER_DB: ${{ github.workspace }}/insider.db
         run: python oge.py --budget 1800
-      - name: Collect bills that moved in Congress (reported, passed, law)
+      - name: Collect bills that moved in Congress (GovInfo bulk Bill Status)
         # Extra context: never let this step stop the report.
         continue-on-error: true
-        timeout-minutes: 50
+        timeout-minutes: 45
         env:
-          CONGRESS_API_KEY: ${{ secrets.CONGRESS_API_KEY }}
           INSIDER_DB: ${{ github.workspace }}/insider.db
-        run: python bills.py --budget 2400 --minutes 40
+        run: python bills.py --minutes 35
       - name: Collect significant federal rules and sector and industry fund prices
         # The Rules tab is extra context: never let this step stop the report.
         continue-on-error: true
