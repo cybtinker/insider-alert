@@ -82,7 +82,7 @@ jobs:
         env:
           CONGRESS_API_KEY: ${{ secrets.CONGRESS_API_KEY }}
           INSIDER_DB: ${{ github.workspace }}/insider.db
-        run: python bills.py --budget 2400
+        run: python bills.py --budget 2400 --minutes 40
       - name: Collect significant federal rules and sector and industry fund prices
         # The Rules tab is extra context: never let this step stop the report.
         continue-on-error: true
