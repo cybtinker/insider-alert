@@ -43,7 +43,9 @@ SECTORS = {
     "XLE": "Energy", "XLI": "Industrials", "XLB": "Materials",
     "XLU": "Utilities", "XLRE": "Real estate",
 }
-FUNDS = ["SPY", *SECTORS]
+import policy
+# SPY, the 11 sector funds, and one fund per industry that rules and bills target.
+FUNDS = ["SPY", *SECTORS, *[f for f in policy.industry_funds() if f not in SECTORS]]
 
 # Agency name (lower case, matched as a substring) -> sector funds it mostly regulates.
 # A rule from several agencies counts for every sector any of them maps to.
@@ -110,9 +112,16 @@ CREATE TABLE IF NOT EXISTS etf_prices (
 """
 
 
+EXTRA_COLS = {"abstract": "TEXT", "action": "TEXT", "topics": "TEXT", "priority": "TEXT"}
+
+
 def connect() -> sqlite3.Connection:
     con = sqlite3.connect(DB_PATH)
     con.executescript(SCHEMA)
+    have = {r[1] for r in con.execute("PRAGMA table_info(fr_rules)")}
+    for c, typ in EXTRA_COLS.items():
+        if c not in have:
+            con.execute(f"ALTER TABLE fr_rules ADD COLUMN {c} {typ}")
     return con
 
 
@@ -162,7 +171,8 @@ def collect_rules(con, start: dt.date, end: dt.date) -> int:
                   ("conditions[publication_date][gte]", lo.isoformat()),
                   ("conditions[publication_date][lte]", hi.isoformat())]
         params += [("fields[]", f) for f in
-                   ("document_number", "publication_date", "type", "title", "agencies", "html_url", "significant")]
+                   ("document_number", "publication_date", "type", "title", "agencies", "html_url", "significant",
+                    "abstract", "action", "topics", "regulation_id_number_info")]
         url = "https://www.federalregister.gov/api/v1/documents.json?" + urlencode(params)
         while url:
             raw = get(url, accept="application/json")
@@ -176,9 +186,14 @@ def collect_rules(con, start: dt.date, end: dt.date) -> int:
                 if not kind:
                     continue
                 names = [a.get("name") or a.get("raw_name") or "" for a in d.get("agencies") or []]
-                con.execute("INSERT OR REPLACE INTO fr_rules VALUES (?,?,?,?,?,?)",
+                rin = d.get("regulation_id_number_info") or {}
+                prio = next((v.get("priority_category") for v in rin.values() if isinstance(v, dict)
+                             and v.get("priority_category")), None)
+                con.execute("""INSERT OR REPLACE INTO fr_rules (doc, pub, kind, title, agencies, url, abstract, action, topics, priority)
+                               VALUES (?,?,?,?,?,?,?,?,?,?)""",
                             (d["document_number"], d["publication_date"], kind, (d.get("title") or "").strip(),
-                             json.dumps([x for x in names if x]), d.get("html_url")))
+                             json.dumps([x for x in names if x]), d.get("html_url"), d.get("abstract"),
+                             d.get("action"), json.dumps(d.get("topics") or []), prio))
                 n += 1
             url = page.get("next_page_url")
         con.commit()
@@ -260,6 +275,7 @@ def study(con) -> dict | None:
         for t, d, c in con.execute("SELECT ticker, day, close FROM etf_prices ORDER BY day"):
             px.setdefault(t, {})[d] = c
         rules = con.execute("SELECT doc, pub, kind, title, agencies, url FROM fr_rules ORDER BY pub").fetchall()
+        texts = {r[0]: r[1:] for r in con.execute("SELECT doc, abstract, topics, priority FROM fr_rules")}
     except sqlite3.OperationalError:
         return None
     if "SPY" not in px or not rules:
@@ -347,11 +363,74 @@ def study(con) -> dict | None:
                         "agencies": json.loads(r[4] or "[]"), "more": len(docs) - 1,
                         "moves": [round(x, 5) if x is not None else None for x in cars]})
 
-    return {"sectors": SECTORS, "horizons": list(HORIZONS), "path_days": list(PATH),
+    try:
+        policy_out = policy_study(con, px, days, rules, texts)
+    except Exception as e:      # the new section must never take the old tables down with it
+        import traceback
+        traceback.print_exc()
+        print(f"Policy pattern study skipped: {e}")
+        policy_out = None
+
+    return {"policy": policy_out, "sectors": SECTORS, "horizons": list(HORIZONS), "path_days": list(PATH),
             "from": rules[0][1], "to": rules[-1][1], "prices_to": days[-1],
             "rules": len(rules), "events": len(events),
             "table": table, "agencies": agencies_out[:40], "biggest": big_out,
             "recent": sorted(recent, key=lambda r: r["date"], reverse=True)[:300]}
+
+
+def classified_events(con, rules, texts) -> list[dict]:
+    """Rules and bill steps, each classified by policy.py (direction, target industries)."""
+    events = []
+    for doc, pub, kind, title, agencies, url in rules:
+        ags = json.loads(agencies or "[]")
+        abstract, topics, prio = texts.get(doc, (None, None, None))
+        cls = policy.classify(title, abstract or "", " ".join(json.loads(topics or "[]")), fallback=sectors_for(ags))
+        events.append({"src": "Rule", "stage": kind, "date": pub, "title": title, "url": url, "who": "; ".join(ags),
+                       "econ": prio == "Economically Significant", "cls": cls, "id": doc})
+    try:
+        import bills
+        for b in bills.events(con):
+            cls = policy.classify(b["title"], b["summary"], " ".join(b["subjects"]), policy_area=b["area"])
+            events.append({"src": "Bill", "stage": b["step"], "date": b["date"], "title": b["title"], "url": b["url"],
+                           "who": b["label"], "econ": False, "cls": cls, "id": b["id"], "area": b["area"]})
+    except Exception as e:
+        print(f"Bills skipped in study: {e}")
+    events.sort(key=lambda e: e["date"])
+    return events
+
+
+def policy_study(con, px, days, rules, texts) -> dict | None:
+    import predict
+    events = classified_events(con, rules, texts)
+    P = predict.Prices(days, px)
+    res = predict.analyze(P, events, days[-1])
+    if not res:
+        return None
+    res["active"] = predict.active(P, events, res, days[-1])
+    # Recent events with per-industry direction and the moves so far.
+    cutoff = (dt.date.fromisoformat(days[-1]) - dt.timedelta(days=150)).isoformat()
+    recent = []
+    for ev in reversed(events):
+        if ev["date"] < cutoff:
+            break
+        s = P.start(ev["date"])
+        c = ev["cls"]
+        recent.append({"src": ev["src"], "stage": ev["stage"], "date": ev["date"], "title": ev["title"], "url": ev["url"],
+                       "who": ev["who"], "econ": ev["econ"], "dir": c["dir"], "conf": c["conf"], "cues": c["cues"],
+                       "t": [{"ind": t["ind"], "fund": t["fund"], "dir": t["dir"],
+                              "m": [predict.round_or_none(P.move(t["fund"], s, h)) for h in (1, 5, 20)]}
+                             for t in c["targets"]]})
+    res["recent"] = recent[:600]
+    mix = {}
+    for ev in events:
+        k = (ev["src"], ev["cls"]["dir"])
+        mix[k] = mix.get(k, 0) + 1
+    res["mix"] = [{"src": a, "dir": b, "n": n} for (a, b), n in sorted(mix.items())]
+    res["n_rules"] = sum(1 for e in events if e["src"] == "Rule")
+    res["n_bill_steps"] = sum(1 for e in events if e["src"] == "Bill")
+    res["n_bills"] = len({e["id"] for e in events if e["src"] == "Bill"})
+    res["prices_to"] = days[-1]
+    return res
 
 
 def main():
@@ -363,7 +442,8 @@ def main():
     start = today - dt.timedelta(days=365 * a.years + 40)
     last = con.execute("SELECT MAX(pub) FROM fr_rules").fetchone()[0]
     first = con.execute("SELECT MIN(pub) FROM fr_rules").fetchone()[0]
-    if last and first and first <= (start + dt.timedelta(days=60)).isoformat():
+    stale = con.execute("SELECT COUNT(*) FROM fr_rules WHERE abstract IS NULL AND action IS NULL").fetchone()[0]
+    if last and first and first <= (start + dt.timedelta(days=60)).isoformat() and not stale:
         rstart = dt.date.fromisoformat(last) - dt.timedelta(days=30)   # refresh the last month
     else:
         rstart = start
@@ -377,6 +457,10 @@ def main():
     s = study(con)
     if s:
         print(f"Study: {s['rules']} rules, {s['events']} sector-days, {s['from']} to {s['to']}")
+        p = s.get("policy")
+        if p:
+            print(f"Patterns: {p['obs']} rule/bill-industry observations, {len(p['groups'])} patterns, "
+                  f"{p['tests']} tests, {p['pass_q10']} pass q<0.10, held up out of sample: {p['held']}")
 
 
 if __name__ == "__main__":

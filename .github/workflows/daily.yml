@@ -75,12 +75,22 @@ jobs:
           SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
           INSIDER_DB: ${{ github.workspace }}/insider.db
         run: python oge.py --budget 1800
-      - name: Collect significant federal rules and sector fund prices
+      - name: Collect bills that moved in Congress (reported, passed, law)
+        # Extra context: never let this step stop the report.
+        continue-on-error: true
+        timeout-minutes: 50
+        env:
+          CONGRESS_API_KEY: ${{ secrets.CONGRESS_API_KEY }}
+          INSIDER_DB: ${{ github.workspace }}/insider.db
+        run: python bills.py --budget 2400
+      - name: Collect significant federal rules and sector and industry fund prices
         # The Rules tab is extra context: never let this step stop the report.
         continue-on-error: true
         env:
           INSIDER_DB: ${{ github.workspace }}/insider.db
-        run: python rules.py --years 5
+        run: |
+          pip install --quiet numpy
+          python rules.py --years 5
       - name: Collect stock prices for investor returns
         # The Returns tab is extra context: never let this step stop the report.
         continue-on-error: true

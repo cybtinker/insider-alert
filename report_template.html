@@ -230,6 +230,13 @@ svg.focus .lk-hit:not(.on) { pointer-events: none; }
 .legend span { display: inline-flex; align-items: center; gap: 6px; }
 .legend svg { overflow: visible; }
 @media (max-width: 640px) { .legend { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 12px; font-size: 12px; } .legend span { align-items: flex-start; } .legend svg { flex: none; margin-top: 3px; } .legend .note { grid-column: 1 / -1; } }
+.chip.dS { background: var(--buy-soft); color: var(--buy); } .chip.dR { background: var(--sell-soft); color: var(--sell); }
+.chip.dM { background: var(--warn-soft); color: var(--warn); } .chip.dU { background: var(--bg); color: var(--muted); border: 1px solid var(--line); font-weight: 500; }
+.chip.lvl-High { background: var(--sell); color: var(--surface); } .chip.lvl-Elevated { background: var(--sell-soft); color: var(--sell); } .chip.lvl-Watch { background: var(--warn-soft); color: var(--warn); }
+.verdict { font-size: 12px; font-weight: 700; white-space: nowrap; } .verdict.ok { color: var(--buy); } .verdict.fade { color: var(--warn); } .verdict.no { color: var(--muted); font-weight: 500; }
+.tgt { display: inline-flex; gap: 4px; align-items: baseline; font-size: 12px; margin: 2px 8px 2px 0; white-space: nowrap; }
+.plain { font-size: 15px; line-height: 1.55; max-width: 860px; }
+.plain b { font-weight: 700; }
 .caveat { border-left: 3px solid var(--warn); background: var(--warn-soft); padding: 10px 14px; border-radius: 6px; font-size: 14px; }
 .ev { display: grid; gap: 6px; }
 .ev .e { border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; display: grid; gap: 4px; font-size: 14px; }
@@ -553,6 +560,48 @@ footer { color: var(--muted); font-size: 12px; }
 </div>
 
 <div class="view" id="v-rules" hidden>
+  <section>
+    <div class="sec-head"><h1>Do rules and bills predict industry moves?</h1><span class="sub" id="p-line"></span></div>
+    <div class="filters">
+      <div class="seg" id="p-h" role="group" aria-label="Horizon"><button type="button" data-ph="5" aria-pressed="false">5 days</button><button type="button" data-ph="20" aria-pressed="true">20 days</button><button type="button" data-ph="60" aria-pressed="false">60 days</button></div>
+      <div class="seg" id="p-src" role="group" aria-label="Source"><button type="button" data-psrc="" aria-pressed="true">Rules and bills</button><button type="button" data-psrc="Rule" aria-pressed="false">Rules</button><button type="button" data-psrc="Bill" aria-pressed="false">Bills</button></div>
+    </div>
+    <div class="tally" id="p-tally"></div>
+    <p class="plain" id="p-head"></p>
+    <p class="caveat">Each rule and bill is labeled <b>Stimulus</b> (funding, approvals, tax credits, relief, deregulation), <b>Restrictive</b> (bans, limits, new requirements, penalties, taxes, tariffs), <b>Mixed</b> (both, or it helps one industry and hurts another) or <b>Unclear</b>, from the words in its title and summary. Each industry it names is measured with a fund that tracks it (banks with KBE, oil and gas with XOP, and so on) as return <b>minus SPY</b>, above or below what that fund normally does. A <b>big move</b> is one beyond the fund's own 5% tails, so 5% each way happens by chance. Every pattern is checked against the same events moved to 300 random dates, found on the first two thirds of the history and then <b>re-checked on the last third</b>. Only patterns that <b>held up</b> are worth watching. Not a forecast or investment advice.</p>
+  </section>
+
+  <section>
+    <div class="sec-head"><h2>Early warnings now</h2><span class="sub">Rules and bills from the last 75 days that belong to a pattern that held up</span></div>
+    <div class="docket" id="p-active"></div>
+  </section>
+
+  <section>
+    <div class="sec-head"><h2>Impact by industry</h2><span class="sub" id="p-indline">Average move versus normal after each kind of rule or bill. Bold: the pattern held up out of sample.</span></div>
+    <div class="tbl"><table>
+      <thead><tr><th>Industry</th><th>Fund</th><th class="r">Stimulus</th><th class="r">Restrictive</th><th class="r">Mixed</th><th class="r">Big drop after restrictive</th><th class="r">Big rise after stimulus</th></tr></thead>
+      <tbody id="p-ind"></tbody>
+    </table></div>
+  </section>
+
+  <section>
+    <div class="sec-head"><h2>Patterns tested</h2>
+      <div class="seg" id="p-show" role="group" aria-label="Show"><button type="button" data-pshow="held" aria-pressed="true">Held up</button><button type="button" data-pshow="sig" aria-pressed="false">Any signal</button><button type="button" data-pshow="all" aria-pressed="false">All</button></div></div>
+    <div class="tbl"><table>
+      <thead><tr><th>Pattern</th><th class="r">Cases</th><th class="r">Avg move</th><th class="r">Went labeled way</th><th class="r">Big drop</th><th class="r">Big rise</th><th class="r">First 2/3 · last 1/3</th><th>Verdict</th></tr></thead>
+      <tbody id="p-pat"></tbody>
+    </table><div class="more" id="p-patmore"></div></div>
+  </section>
+
+  <section>
+    <div class="sec-head"><h2>Recent rules and bills, classified</h2>
+      <div class="seg" id="p-dir" role="group" aria-label="Direction"><button type="button" data-pdir="" aria-pressed="true">All</button><button type="button" data-pdir="Stimulus" aria-pressed="false">Stimulus</button><button type="button" data-pdir="Restrictive" aria-pressed="false">Restrictive</button><button type="button" data-pdir="Mixed" aria-pressed="false">Mixed</button></div></div>
+    <div class="tbl"><table>
+      <thead><tr><th>Date</th><th>Rule or bill</th><th>Stage</th><th>Type</th><th>Industries targeted · move vs SPY so far (5 / 20 days)</th></tr></thead>
+      <tbody id="p-recent"></tbody>
+    </table><div class="more" id="p-recmore"></div></div>
+  </section>
+
   <section class="controls" aria-label="Rule filters">
     <div class="ctl">
       <span class="label">Rule stage</span>
@@ -604,7 +653,7 @@ footer { color: var(--muted); font-size: 12px; }
       <tbody id="r-ag"></tbody>
     </table></div>
   </section>
-  <p class="note">Sources: Federal Register API (significant proposed and final rules) and daily closing prices of SPY and the 11 SPDR sector funds. The agency-to-sector map is a fixed list in rules.py. Not investment advice.</p>
+  <p class="note">Sources: Federal Register API (significant proposed and final rules), Congress.gov API (bills that were reported, passed a chamber or became law, with their CRS subjects and summaries), and daily closing prices of SPY, the 11 SPDR sector funds and one fund per industry. Labels come from the word lists in policy.py; the cue words behind each label show when you hover over it. Not investment advice.</p>
 </div>
 
 <div class="view" id="v-returns" hidden>
@@ -903,6 +952,10 @@ document.addEventListener("pointerdown", e => { if (!e.target.closest(".trackbox
 document.addEventListener("click", e => {
   const rk = e.target.closest("[data-rk]"); if (rk) { R.kind = rk.dataset.rk; R.limit = 60; renderRules(); return; }
   if (e.target.id === "r-showmore") { R.limit += 120; renderRules(); return; }
+  const pb = e.target.closest("[data-ph],[data-psrc],[data-pshow],[data-pdir]");
+  if (pb) { const ds = pb.dataset; if (ds.ph) PZ.h = ds.ph; if ("psrc" in ds) PZ.src = ds.psrc; if (ds.pshow) PZ.show = ds.pshow; if ("pdir" in ds) PZ.dir = ds.pdir; PZ.plim = 40; PZ.rlim = 60; renderPolicy(); return; }
+  if (e.target.id === "p-patshow") { PZ.plim += 80; renderPolicy(); return; }
+  if (e.target.id === "p-recshow") { PZ.rlim += 120; renderPolicy(); return; }
   const tri = e.target.closest("[data-tri]"); if (tri) { pickTrack(TR.items[+tri.dataset.tri]); return; }
   const op = e.target.closest("[data-open]"); if (op) { openTracked(op.dataset.open, op.dataset.key); return; }
   const un = e.target.closest("[data-unf]"); if (un) {
@@ -1501,6 +1554,7 @@ function renderRules() {
   const sel = $("#r-sec");
   if (d && sel.options.length < 2) sel.insertAdjacentHTML("beforeend", Object.entries(d.sectors).map(([k, v]) => `<option value="${k}">${k} · ${esc(v)}</option>`).join(""));
   document.querySelectorAll("#r-kind button").forEach(b => b.setAttribute("aria-pressed", b.dataset.rk === R.kind));
+  renderPolicy();
   if (!d) { $("#r-line").textContent = "No rule data yet. It appears after the next daily run."; ["#r-avg", "#r-recent", "#r-big", "#r-ag"].forEach(s => $(s).innerHTML = ""); return; }
   $("#r-line").textContent = `${d.rules.toLocaleString()} significant rules, ${d.from} to ${d.to}; prices to ${d.prices_to}`;
   const rows = d.table.filter(r => r.kind === R.kind && (!R.sec || r.sector === R.sec));
@@ -1515,9 +1569,116 @@ function renderRules() {
   $("#r-ag").innerHTML = d.agencies.filter(r => !R.sec || r.sector === R.sec)
     .map(r => `<tr><td>${esc(r.agency)}</td><td><b>${r.sector}</b></td><td class="r num">${r.h5?.n ?? 0}</td><td class="r">${stat(r.h5)}</td><td class="r">${stat(r.h20)}</td></tr>`).join("");
 }
+/* ---------- rules and bills: stimulus vs restrictive, by industry, and which patterns predict ---------- */
+const PZ = { h: "20", src: "", show: "held", dir: "", plim: 40, rlim: 60 };
+const DIRC = { Stimulus: "dS", Restrictive: "dR", Mixed: "dM", Unclear: "dU" };
+const dirChip = (d, title) => `<span class="chip ${DIRC[d] || "dU"}"${title ? ` title="${esc(title)}"` : ""}>${esc(d)}</span>`;
+const pctp = x => x == null ? "" : Math.round(x * 100) + "%";
+function indName(p, k) { return p.industries[k]?.name || k; }
+function patLabel(p, k) {
+  const bits = [];
+  if (k.dir) bits.push(dirChip(k.dir));
+  if (k.src) bits.push(`<span class="sub">${k.src === "Rule" ? "Rules" : "Bills"}</span>`);
+  if (k.stage) bits.push(`<span>${esc(k.stage.replace("Rule: ", "").replace("Bill: ", "Bill "))}${k.stage.startsWith("Rule") ? " rule" : ""}</span>`);
+  if (k.ind) bits.push(`<b>${esc(indName(p, k.ind))}</b> <span class="sub num">${esc(p.industries[k.ind]?.fund || "")}</span>`);
+  if (k.econ) bits.push(`<span class="sub">economically significant</span>`);
+  if (k.conf) bits.push(`<span class="sub">clear wording</span>`);
+  return bits.join(" · ");
+}
+const VTXT = { "Held up": ["ok", "Held up"], "Faded": ["fade", "Faded"], "New, unconfirmed": ["fade", "New, unconfirmed"], "No signal": ["no", "No signal"], "Too few": ["no", "Too few cases"] };
+function verdictOf(v) {
+  for (const k of ["pdown", "pup", "p"]) if (v[k] === "Held up") return { cls: "ok", txt: k === "p" ? "Held up" : k === "pdown" ? "Held up: big drops" : "Held up: big rises", rank: 0 };
+  for (const k of ["pdown", "pup", "p"]) if (v[k] === "New, unconfirmed") return { cls: "fade", txt: "New, unconfirmed", rank: 1 };
+  for (const k of ["pdown", "pup", "p"]) if (v[k] === "Faded") return { cls: "fade", txt: "Faded later", rank: 2 };
+  return { cls: "no", txt: v.p === "Too few" ? "Too few cases" : "No signal", rank: 3 };
+}
+function pGroups(p) {
+  return p.groups.filter(g => g.h[PZ.h] && (PZ.src ? g.k.src === PZ.src : !g.k.src));
+}
+function renderPolicy() {
+  const d = R.data, p = d && d.policy;
+  document.querySelectorAll("#p-h button").forEach(b => b.setAttribute("aria-pressed", b.dataset.ph === PZ.h));
+  document.querySelectorAll("#p-src button").forEach(b => b.setAttribute("aria-pressed", b.dataset.psrc === PZ.src));
+  document.querySelectorAll("#p-show button").forEach(b => b.setAttribute("aria-pressed", b.dataset.pshow === PZ.show));
+  document.querySelectorAll("#p-dir button").forEach(b => b.setAttribute("aria-pressed", b.dataset.pdir === PZ.dir));
+  if (!p) { $("#p-line").textContent = d ? "The pattern study appears after the next daily run." : ""; ["#p-tally", "#p-head", "#p-active", "#p-ind", "#p-pat", "#p-recent", "#p-patmore", "#p-recmore"].forEach(s => $(s).innerHTML = ""); return; }
+  const h = PZ.h;
+  $("#p-line").textContent = `${p.n_rules.toLocaleString()} rules and ${p.n_bill_steps.toLocaleString()} bill steps (${p.n_bills.toLocaleString()} bills); prices to ${p.prices_to}; re-check period from ${p.split}`;
+  const gs = pGroups(p);
+  const held = gs.filter(g => verdictOf(g.h[h].v).rank === 0);
+  const tails = held.filter(g => ["pdown", "pup"].some(k => g.h[h].v[k] === "Held up"));
+  const hd = (p.headline[PZ.src] || {})[h];
+  $("#p-tally").innerHTML = `<div><span class="label">Patterns tested</span><span class="v">${gs.length}</span><span class="n">${h} trading days after</span></div>`
+    + `<div><span class="label">Held up out of sample</span><span class="v ${held.length ? "buy" : ""}">${held.length}</span><span class="n">${tails.length} of them flag big moves</span></div>`
+    + `<div><span class="label">Label called direction</span><span class="v">${hd ? pctp(hd.all.hit) : "–"}</span><span class="n">a coin flip is 50%${hd && hd.late ? ` · last third ${pctp(hd.late.hit)}` : ""}</span></div>`
+    + `<div><span class="label">Survive many-tests check</span><span class="v">${p.pass_q10}</span><span class="n">of ${p.tests.toLocaleString()} tests, all horizons (q < 0.10)</span></div>`;
+  let txt = "";
+  if (hd && hd.all) {
+    const works = hd.all.psigned < 0.05 && hd.late && hd.late.psigned < 0.10 && hd.late.hit > 0.5;
+    const weak = !works && hd.all.psigned < 0.10;
+    txt = works ? `<b>The stimulus / restrictive label does carry signal at ${h} days, but it is small:</b> the targeted industry moved the labeled way ${pctp(hd.all.hit)} of the time (first two thirds ${pctp(hd.early?.hit)}, last third ${pctp(hd.late.hit)}), and the placebo test rarely matches it (p = ${hd.all.psigned}).`
+      : weak ? `<b>The stimulus / restrictive label alone is a weak predictor at ${h} days.</b> The targeted industry moved the labeled way ${pctp(hd.all.hit)} of the time; it did not hold up clearly in the last third (${pctp(hd.late?.hit)}).`
+      : `<b>On its own, the stimulus / restrictive label does not predict which way the industry moves at ${h} days.</b> It moved the labeled way ${pctp(hd.all.hit)} of the time, about a coin flip, and random dates do as well (p = ${hd.all.psigned}).`;
+    txt += held.length ? ` What does better is the narrower combinations below: <b>${held.length}</b> pattern${held.length > 1 ? "s" : ""} (direction × stage × industry) held up when re-checked on the last third, ${tails.length} of them with more big moves than normal. Those are the ones the early warnings use.`
+      : ` No narrower pattern held up when re-checked on the last third at this horizon either, so treat every average below as noise until more history accumulates.`;
+  }
+  $("#p-head").innerHTML = txt;
+  // Early warnings now
+  const act = (p.active || []).filter(a => !PZ.src || a.src === PZ.src);
+  $("#p-active").innerHTML = act.slice(0, 12).map(a => {
+    const down = a.hist.v.pdown === "Held up", up = a.hist.v.pup === "Held up";
+    const what = down ? `Big drop in <b>${pctp(a.hist.down)}</b> of ${a.hist.n} past cases (normal 5%)` : up ? `Big rise in <b>${pctp(a.hist.up)}</b> of ${a.hist.n} past cases (normal 5%)`
+      : `Average ${a.hist.avg > 0 ? "rise" : "drop"} of ${pct(a.hist.avg)} versus normal over ${a.hist.n} past cases`;
+    return `<div class="item${down || a.hist.avg < 0 ? " s" : ""}"><div class="top"><span class="tk">${esc(a.fund)}</span><span class="chip lvl-${a.level}">${a.level}</span></div>`
+      + `<div class="who"><a href="${esc(a.url)}" target="_blank" rel="noopener">${esc(a.title)}</a><div class="sub">${a.date} · ${esc(a.src === "Bill" ? a.who + " · " + a.stage : a.stage + " rule")}</div></div>`
+      + `<div class="why">${dirChip(a.dir)} for <b>${esc(indName(p, a.ind))}</b>. ${what} within 20 trading days.</div>`
+      + `<div class="meta"><span>So far: 5 days ${pct(a.so_far[1]) || "–"} · 20 days ${pct(a.so_far[2]) || "–"}</span><span>Pattern: ${esc([a.pattern.dir, a.pattern.stage, a.pattern.ind && indName(p, a.pattern.ind)].filter(Boolean).join(" · "))}</span></div></div>`;
+  }).join("") || `<div class="empty">No recent rule or bill matches a pattern that held up${PZ.src ? " for this source" : ""}. That is the honest answer most days.</div>`;
+  // Impact by industry
+  const by = {};
+  for (const g of gs) if (g.k.dir && g.k.ind && !g.k.stage && Object.keys(g.k).length === (PZ.src ? 3 : 2)) (by[g.k.ind] ||= {})[g.k.dir] = g;
+  const cell = g => { if (!g) return `<td class="r sub">–</td>`; const a = g.h[h].all, ok = verdictOf(g.h[h].v).rank === 0;
+    return `<td class="r"><span title="${a.n} cases · placebo p ${a.p} · went labeled way ${pctp(a.hit)}">${pct(a.avg, ok)}</span> <span class="sub num">${a.n}</span></td>`; };
+  const tail = (g, k) => { if (!g) return `<td class="r sub">–</td>`; const a = g.h[h].all, ok = g.h[h].v[k === "down" ? "pdown" : "pup"] === "Held up";
+    return `<td class="r num" title="normal is 5%">${ok ? "<b>" : ""}${pctp(a[k])}${ok ? "</b>" : ""}</td>`; };
+  const inds = Object.keys(by).sort((a, b) => indName(p, a).localeCompare(indName(p, b)));
+  $("#p-ind").innerHTML = inds.map(k => `<tr><td><b>${esc(indName(p, k))}</b></td><td class="num">${esc(p.industries[k]?.fund || "")}</td>${cell(by[k].Stimulus)}${cell(by[k].Restrictive)}${cell(by[k].Mixed)}${tail(by[k].Restrictive, "down")}${tail(by[k].Stimulus, "up")}</tr>`).join("")
+    || `<tr><td colspan="7" class="sub">Not enough cases yet for this choice.</td></tr>`;
+  // Patterns tested
+  let pats = gs.map(g => ({ g, a: g.h[h], v: verdictOf(g.h[h].v) }));
+  if (PZ.show === "held") pats = pats.filter(x => x.v.rank === 0);
+  else if (PZ.show === "sig") pats = pats.filter(x => x.v.rank <= 2);
+  pats.sort((x, y) => x.v.rank - y.v.rank || Math.min(x.a.all.p, x.a.all.pdown, x.a.all.pup) - Math.min(y.a.all.p, y.a.all.pdown, y.a.all.pup));
+  $("#p-pat").innerHTML = pats.slice(0, PZ.plim).map(({ g, a, v }) => `<tr><td style="white-space:normal;min-width:240px">${patLabel(p, g.k)}</td><td class="r num">${a.all.n}</td>`
+    + `<td class="r"><span title="placebo p ${a.all.p} · q ${a.all.q}">${pct(a.all.avg, a.all.p < 0.05)}</span></td><td class="r num">${a.all.hit == null ? "–" : pctp(a.all.hit)}</td>`
+    + `<td class="r num" title="placebo p ${a.all.pdown}">${pctp(a.all.down)}</td><td class="r num" title="placebo p ${a.all.pup}">${pctp(a.all.up)}</td>`
+    + `<td class="r">${a.early ? pct(a.early.avg) : "–"} · ${a.late ? pct(a.late.avg) : "–"}</td><td><span class="verdict ${v.cls}">${v.txt}</span></td></tr>`).join("")
+    || `<tr><td colspan="8" class="sub">${PZ.show === "held" ? "No pattern held up out of sample at this horizon. Try another horizon, or show all." : "No patterns for this choice."}</td></tr>`;
+  $("#p-patmore").innerHTML = pats.length > PZ.plim ? `<span>${pats.length} patterns</span><button class="btn" type="button" id="p-patshow">Show more</button>` : `<span>${pats.length} pattern${pats.length === 1 ? "" : "s"}</span>`;
+  // Recent, classified
+  const rec = pRecent();
+  $("#p-recent").innerHTML = rec.slice(0, PZ.rlim).map(r => {
+    const cues = [r.cues.s.length ? "stimulus words: " + r.cues.s.join(", ") : "", r.cues.r.length ? "restrictive words: " + r.cues.r.join(", ") : ""].filter(Boolean).join(" · ") || "no cue words found";
+    const tg = r.t.map(t => `<span class="tgt"><span class="chip ${DIRC[t.dir] || "dU"}" style="font-size:11px;padding:0 6px">${t.dir === "Stimulus" ? "▲" : t.dir === "Restrictive" ? "▼" : "◆"}</span><b>${esc(indName(p, t.ind))}</b> <span class="sub num">${esc(t.fund)}</span> ${pct(t.m[1]) || "<span class='sub'>–</span>"} / ${pct(t.m[2]) || "<span class='sub'>–</span>"}</span>`).join("");
+    return `<tr><td class="num">${r.date}</td><td style="min-width:260px;white-space:normal"><a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.title)}</a><div class="sub">${esc(r.who)}${r.econ ? " · economically significant" : ""}</div></td>`
+      + `<td>${esc(r.src === "Bill" ? r.stage : r.stage + " rule")}</td><td>${dirChip(r.dir, cues + " · confidence " + r.conf)}</td><td style="white-space:normal;min-width:260px">${tg}</td></tr>`;
+  }).join("") || `<tr><td colspan="5" class="sub">Nothing recent for this choice.</td></tr>`;
+  $("#p-recmore").innerHTML = rec.length > PZ.rlim ? `<button class="btn" type="button" id="p-recshow">Show more (${rec.length - PZ.rlim} left)</button>` : "";
+}
+function pRecent() {
+  const p = R.data?.policy; if (!p) return [];
+  return p.recent.filter(r => (!PZ.src || r.src === PZ.src) && (!PZ.dir || r.dir === PZ.dir) && (!R.sec || r.t.some(t => t.fund === R.sec || p.industries[t.ind]?.fund === R.sec)));
+}
 function rulesCsv() {
   const q = v => { const s = String(v ?? ""); return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
   const f = x => x == null ? "" : (x * 100).toFixed(3);
+  if (R.data?.policy) {
+    const p = R.data.policy, rows = [];
+    for (const r of pRecent()) for (const x of r.t) rows.push([r.date, r.src, r.stage, r.title, r.who, r.dir, r.conf, r.cues.s.join("; "), r.cues.r.join("; "),
+      indName(p, x.ind), x.fund, x.dir, f(x.m[0]), f(x.m[1]), f(x.m[2]), r.url].map(q).join(","));
+    return ["date,source,stage,title,agency_or_bill,overall_type,confidence,stimulus_words,restrictive_words,industry,fund,type_for_industry,excess_1d_pct,excess_5d_pct,excess_20d_pct,link"]
+      .concat(rows).join("\n");
+  }
   return ["published,agencies,rule,stage,fund,excess_1d_pct,excess_5d_pct,excess_20d_pct,federal_register_link"]
     .concat(rRecent().map(r => [r.date, r.agencies.join("; "), r.title, r.kind, r.fund, f(r.m[0]), f(r.m[1]), f(r.m[2]), r.url].map(q).join(","))).join("\n");
 }
