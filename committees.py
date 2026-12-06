@@ -193,6 +193,10 @@ def load_industries(con) -> None:
     con.row_factory = None
     wanted = {r[0] for r in con.execute(
         "SELECT DISTINCT ticker FROM congress_trades WHERE ticker IS NOT NULL AND ticker != ''")}
+    # Companies insiders bought or sold on the open market: the Rules tab checks who traded an industry ahead of a rule.
+    wanted |= {r[0] for r in con.execute(
+        """SELECT DISTINCT f.ticker FROM filings f JOIN transactions t ON t.accession = f.accession
+           WHERE t.code IN ('P', 'S') AND t.is_derivative = 0 AND f.ticker IS NOT NULL AND f.ticker != ''""")}
     for table in ("exec_trades", "congress_holdings"):   # filled by oge.py / congress.py, if they've run
         try:
             wanted |= {r[0] for r in con.execute(f"SELECT DISTINCT ticker FROM {table} WHERE ticker IS NOT NULL AND ticker != ''")}

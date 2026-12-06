@@ -225,3 +225,34 @@ SECTOR_NAMES = {
     "XLU": "Utilities", "XLRE": "Real estate",
 }
 INDUSTRY_FUND_NAMES = {**SECTOR_NAMES, **{v[1]: v[0] for v in INDUSTRIES.values() if v[1] not in SECTOR_NAMES}}
+
+
+# SEC SIC code ranges -> industry key, to place the companies insiders and officials trade.
+SIC_RANGES = [
+    ((100, 999), "agri"), ((1000, 1099), "coal"), ((1220, 1241), "coal"), ((1311, 1389), "oilgas"), ((1400, 1499), "coal"),
+    ((1520, 1531), "homebuild"), ((2000, 2079), "food"), ((2080, 2085), "tobacco"), ((2086, 2099), "food"),
+    ((2100, 2199), "tobacco"), ((2800, 2829), "chemicals"), ((2833, 2834), "pharma"), ((2835, 2836), "biotech"),
+    ((2840, 2869), "chemicals"), ((2870, 2879), "agri"), ((2880, 2899), "chemicals"), ((2900, 2999), "oilgas"),
+    ((3310, 3399), "steel"), ((3480, 3489), "defense"), ((3570, 3579), "software"), ((3661, 3669), "telecom"),
+    ((3672, 3679), "semis"), ((3711, 3716), "autos"), ((3720, 3729), "defense"), ((3760, 3769), "defense"),
+    ((3812, 3812), "defense"), ((3826, 3826), "devices"), ((3841, 3851), "devices"), ((4011, 4499), "transport"),
+    ((4512, 4522), "airlines"), ((4600, 4619), "oilgas"), ((4700, 4799), "transport"), ((4800, 4832), "telecom"),
+    ((4833, 4841), "media"), ((4842, 4899), "telecom"), ((4900, 4921), "utilities"), ((4922, 4925), "oilgas"),
+    ((4926, 4999), "utilities"), ((5200, 5811), "retail"), ((5812, 5813), "gaming"), ((5814, 5999), "retail"),
+    ((6020, 6099), "banks"), ((6141, 6159), "banks"), ((6162, 6163), "mortgage"), ((6200, 6299), "brokers"),
+    ((6311, 6323), "insurance"), ((6324, 6324), "providers"), ((6325, 6411), "insurance"), ((6500, 6553), "reits"),
+    ((6798, 6798), "reits"), ((7011, 7011), "gaming"), ((7370, 7371), "internet"), ((7372, 7373), "software"),
+    ((7374, 7374), "internet"), ((7375, 7379), "software"), ((7990, 7999), "gaming"), ((8000, 8099), "providers"),
+    ((8731, 8731), "biotech"),
+]
+
+
+def sic_industry(sic) -> str | None:
+    try:
+        sic = int(sic)
+    except (TypeError, ValueError):
+        return None
+    for (lo, hi), key in SIC_RANGES:
+        if lo <= sic <= hi:
+            return key
+    return None

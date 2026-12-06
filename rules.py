@@ -415,12 +415,27 @@ def policy_study(con, px, days, rules, texts) -> dict | None:
             break
         s = P.start(ev["date"])
         c = ev["cls"]
-        recent.append({"src": ev["src"], "stage": ev["stage"], "date": ev["date"], "title": ev["title"], "url": ev["url"],
+        recent.append({"id": ev["id"], "src": ev["src"], "stage": ev["stage"], "date": ev["date"], "title": ev["title"], "url": ev["url"],
                        "who": ev["who"], "econ": ev["econ"], "dir": c["dir"], "conf": c["conf"], "cues": c["cues"],
                        "t": [{"ind": t["ind"], "fund": t["fund"], "dir": t["dir"],
                               "m": [predict.round_or_none(P.move(t["fund"], s, h)) for h in (1, 5, 20)]}
                              for t in c["targets"]]})
     res["recent"] = recent[:600]
+    try:
+        import ahead
+        pre = ahead.study(events, ahead.load_trades(con), days[-1])
+    except Exception as e:      # extra context: never let it take the rest down
+        import traceback
+        traceback.print_exc()
+        print(f"Trading-ahead study skipped: {e}")
+        pre = None
+    if pre:
+        ex = pre.pop("examples", {})
+        for r in res["recent"]:
+            got = ex.get(r["id"])
+            if got:
+                r["ahead"] = got
+    res["ahead"] = pre
     mix = {}
     for ev in events:
         k = (ev["src"], ev["cls"]["dir"])

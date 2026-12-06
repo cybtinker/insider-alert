@@ -36,13 +36,22 @@ import numpy as np
 
 import policy
 
-H = (5, 20, 60)
+H = (-60, -20, 5, 20, 60)     # negative: the run-up BEFORE the event (to two days before it)
 TAIL = 0.05
 SHIFTS = 300
 MIN_UNITS = 15
 RNG = np.random.default_rng(12866)
 STAGE_ORDER = ["Rule: Proposed", "Rule: Final", "Bill: Reported", "Bill: Passed House", "Bill: Passed Senate",
                "Bill: Law", "Bill: Vetoed"]
+
+
+def _len(h: int) -> int:
+    """Window length in trading days: after = from 2 days before to h days after; before = the |h| days up to that start."""
+    return h + 1 if h > 0 else -h
+
+
+def _off(h: int) -> int:
+    return 0 if h > 0 else h
 
 
 class Prices:
@@ -56,7 +65,7 @@ class Prices:
         self.fi = {f: i for i, f in enumerate(self.funds)}
         P = np.array([[px[f].get(d, np.nan) for d in days] for f in self.funds], dtype=float)
         self.ex, self.mean, self.lo, self.hi = {}, {}, {}, {}
-        for L in sorted({h + 1 for h in H} | {2, 6, 21}):
+        for L in sorted({_len(h) for h in H} | {2, 6, 21}):
             e = np.full((len(self.funds), self.T), np.nan)
             if self.T > L:
                 e[:, :self.T - L] = P[:, L:] / P[:, :-L] - (spy[L:] / spy[:-L])
@@ -70,7 +79,7 @@ class Prices:
         return bisect.bisect_left(self.days, date) - 2
 
     def move(self, fund: str, s: int, h: int):
-        L = h + 1
+        L, s = _len(h), s + _off(h)
         if fund not in self.fi or s < 0 or s + L >= self.T:
             return None
         x = self.ex[L][self.fi[fund], s]
@@ -79,13 +88,14 @@ class Prices:
 
 def _stats(P: Prices, f: np.ndarray, s: np.ndarray, sign: np.ndarray, h: int, shifts: np.ndarray | None):
     """Observed stats for units (fund index f, start s), and placebo p-values from shifted starts."""
-    L = h + 1
+    L, off = _len(h), _off(h)
     valid_n = P.T - L - 1
     if valid_n < 50:
         return None
 
     def measure(ss):
-        x = P.ex[L][f, ss]
+        ss = ss + off
+        x = np.where(ss >= 0, P.ex[L][f, np.clip(ss, 0, P.T - 1)], np.nan)
         ok = ~np.isnan(x)
         if ok.sum() < 5:
             return None
@@ -104,7 +114,7 @@ def _stats(P: Prices, f: np.ndarray, s: np.ndarray, sign: np.ndarray, h: int, sh
     if shifts is not None:
         pa, pd, pu, ps = 1, 1, 1, 1
         for k in shifts:
-            m = measure((s + k) % valid_n)
+            m = measure((s + k) % valid_n + (-off))
             if m is None:
                 continue
             pa += abs(m[0]) >= abs(avg)
