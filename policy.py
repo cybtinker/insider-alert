@@ -76,7 +76,7 @@ INDUSTRIES = {
 STIMULUS = [
     r"dereg", r"rescind|rescission", r"\brepeal", r"withdraw", r"\bdelay", r"postpone", r"extension of (the )?(compliance|deadline)",
     r"exempt", r"\brelief\b", r"streamlin", r"reduc\w* (the )?(regulatory )?burden", r"flexib", r"moderniz", r"unleash", r"accelerat",
-    r"\bapprov(al|e[ds]?) (of|for) (new |the )?(drug|device|product|application|pipeline|project|merger|lease)", r"authoriz\w* (the )?(use|sale|marketing|construction)", r"\bgrants?\b", r"\bloans?\b", r"loan guarantee", r"subsid",
+    r"design certification", r"\bapproval of\b", r"\bapprov(al|e[ds]?) (of|for) (new |the )?(drug|device|product|application|pipeline|project|merger|lease)", r"authoriz\w* (the )?(use|sale|marketing|construction)", r"\bgrants?\b", r"\bloans?\b", r"loan guarantee", r"subsid",
     r"tax credit", r"\bcredits?\b", r"incentive", r"\bfunding\b", r"appropriat", r"reauthoriz", r"\bexpand", r"expansion",
     r"increase\w* (in )?(payment|reimbursement|rate|volume|access|supply|production)", r"payment update", r"\bpromot", r"lease sale",
     r"leasing program", r"permit(ting)? reform", r"remov\w* (barrier|restriction|requirement)", r"\bsafe harbor",
@@ -96,8 +96,8 @@ RESTRICTIVE = [
 ]
 # Verbs that undo a rule. "Rescission of emission standards" is stimulus for the regulated
 # industry; "repeal of tax credits" is restrictive for the industry that got them.
-UNDO = re.compile(r"\b(rescind|rescission|repeal|withdraw|withdrawal|rollback|roll back|remov|eliminat|terminat|delay|postpone|"
-                  r"exempt|suspend|suspension|(revis|exten)\w* .{0,25}(deadline|compliance)|reconsider|sunset|phase.?out|end(ing)?)\b")
+UNDO = re.compile(r"\b(rescind\w*|rescission|repeal\w*|withdraw\w*|rollback|roll back|remov\w*|eliminat\w*|terminat\w*|delay\w*|"
+                  r"postpone\w*|exempt\w*|suspen\w*|(revis|exten)\w* .{0,25}(deadline|compliance)|reconsider\w*|sunset|phase.?out|end(ing)?)\b")
 BENEFIT = re.compile(r"tax credit|\bcredits?\b|subsid|incentive|\bgrants?\b|funding|loan guarantee|rebate")
 _S = [re.compile(p) for p in STIMULUS]
 _R = [re.compile(p) for p in RESTRICTIVE]
