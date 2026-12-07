@@ -15,7 +15,7 @@
   --buy: #0f7a4a;  --buy-soft: #e2f3ea;
   --sell: #b42c2c; --sell-soft: #f8e5e3;
   --warn: #9a6200; --warn-soft: #fbf0d9;
-  --k-ins: #1f4fd1; --k-mem: #a2367f; --k-fund: #c26a00; --k-co: #5d6877;   /* network node kinds (validated, CVD-safe) */
+  --k-ins: #1f4fd1; --k-mem: #a2367f; --k-adm: #0e7c6b; --k-fund: #c26a00; --k-co: #5d6877;   /* network node kinds (validated, CVD-safe) */
   --f-display: "Archivo", "Helvetica Neue", Arial, sans-serif;
   --f-body: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
   --f-mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
@@ -25,13 +25,13 @@
   --accent: #7ea2ff; --accent-soft: #1c2a4a;
   --buy: #4cc98b; --buy-soft: #12301f; --sell: #ff7b72; --sell-soft: #3a1a1a;
   --warn: #e7b04a; --warn-soft: #362810;
-  --k-ins: #6189ef; --k-mem: #cc62a8; --k-fund: #c98222; --k-co: #96a1b0; color-scheme: dark; } }
+  --k-ins: #6189ef; --k-mem: #cc62a8; --k-adm: #3db39e; --k-fund: #c98222; --k-co: #96a1b0; color-scheme: dark; } }
 :root[data-theme="dark"] {
   --bg: #0f141b; --surface: #161d27; --ink: #e5e9ef; --muted: #96a1b0; --line: #273141;
   --accent: #7ea2ff; --accent-soft: #1c2a4a;
   --buy: #4cc98b; --buy-soft: #12301f; --sell: #ff7b72; --sell-soft: #3a1a1a;
   --warn: #e7b04a; --warn-soft: #362810;
-  --k-ins: #6189ef; --k-mem: #cc62a8; --k-fund: #c98222; --k-co: #96a1b0; color-scheme: dark; }
+  --k-ins: #6189ef; --k-mem: #cc62a8; --k-adm: #3db39e; --k-fund: #c98222; --k-co: #96a1b0; color-scheme: dark; }
 
 * { box-sizing: border-box; }
 body { background: var(--bg); color: var(--ink); font: 15px/1.5 var(--f-body); }
@@ -219,7 +219,7 @@ td .issuer { color: var(--muted); font-size: 12px; max-width: 220px; overflow: h
 .lk.overlap { stroke: var(--ink); stroke-opacity: .7; stroke-dasharray: 8 4; }
 .lk.donation { stroke: var(--accent); stroke-opacity: .85; }
 .nd path { stroke: var(--surface); stroke-width: 2; cursor: pointer; }
-.nd.insider path { fill: var(--k-ins); } .nd.member path { fill: var(--k-mem); } .nd.fund path { fill: var(--k-fund); } .nd.company path { fill: var(--k-co); }
+.nd.insider path { fill: var(--k-ins); } .nd.member path { fill: var(--k-mem); } .nd.member.admin path { fill: var(--k-adm); } .nd.fund path { fill: var(--k-fund); } .nd.company path { fill: var(--k-co); }
 .nd text { font: 600 11px/1 var(--f-body); fill: var(--ink); paint-order: stroke; stroke: var(--surface); stroke-width: 3px; pointer-events: none; }
 .nd.company text { font-family: var(--f-mono); }
 .nd.hl path { stroke: var(--ink); }
@@ -505,6 +505,11 @@ footer { color: var(--muted); font-size: 12px; }
           <button type="button" data-nm="all" aria-pressed="true">Everything</button>
           <button type="button" data-nm="overlap" aria-pressed="false">Person-to-person only</button>
         </div>
+        <div class="seg" id="n-who" role="group" aria-label="Which officials">
+          <button type="button" data-nw="all" aria-pressed="true">All officials</button>
+          <button type="button" data-nw="congress" aria-pressed="false">Congress</button>
+          <button type="button" data-nw="admin" aria-pressed="false">Administration</button>
+        </div>
         <div class="seg" id="n-side" role="group" aria-label="Trade direction">
           <button type="button" data-ns="all" aria-pressed="true">All</button>
           <button type="button" data-ns="buy" aria-pressed="false">Buys</button>
@@ -520,13 +525,13 @@ footer { color: var(--muted); font-size: 12px; }
 
   <section>
     <div class="sec-head"><h1>Who trades alongside whom</h1><span class="sub" id="n-line"></span></div>
-    <p class="caveat">Lines come from public filings: two people traded the same stock in the same direction within <b id="n-win">30</b> days, a member traded a company their committee oversees, or an insider gave to a member's campaign (FEC records). They show overlap in the record, <b>not</b> that these people know or talk to each other.</p>
+    <p class="caveat">Lines come from public filings (Administration officials from their OGE 278-T reports): two people traded the same stock in the same direction within <b id="n-win">30</b> days, a member traded a company their committee oversees, or an insider gave to a member's campaign (FEC records). They show overlap in the record, <b>not</b> that these people know or talk to each other.</p>
   </section>
 
   <section>
     <div class="legend" id="n-legend" style="margin-bottom:10px"></div>
     <div class="net-box">
-      <svg id="n-svg" role="img" aria-label="Network of members of Congress, company insiders, funds and the companies they traded"></svg>
+      <svg id="n-svg" role="img" aria-label="Network of members of Congress, Administration officials, company insiders, funds and the companies they traded"></svg>
       <div class="net-tools"><button type="button" id="n-zin" aria-label="Zoom in">+</button><button type="button" id="n-zout" aria-label="Zoom out">−</button><button type="button" id="n-fit" aria-label="Fit to screen">⤢</button></div>
       <div class="net-tip" id="n-tip" hidden></div>
       <div class="net-empty" id="n-empty" hidden></div>
@@ -933,7 +938,7 @@ function renderSugg() {
   TR.items = trackMatches(q); TR.sel = Math.min(TR.sel, Math.max(0, TR.items.length - 1));
   const kindName = { t: "Ticker", p: "Insider", m: "Congress" };
   box.innerHTML = TR.items.length ? TR.items.map((it, i) => `<button type="button" role="option" data-tri="${i}" aria-selected="${i === TR.sel}">
-      <span class="kind ${it.kind}">${kindName[it.kind]}</span><span class="nm">${esc(it.label)}<small>${esc(it.sub || "")}</small></span><span class="add">${isFollowing(it) ? "Following ✓" : "+ Follow"}</span></button>`).join("")
+      <span class="kind ${it.kind}">${it.kind === "m" && it.key.startsWith("x:") ? "Admin" : kindName[it.kind]}</span><span class="nm">${esc(it.label)}<small>${esc(it.sub || "")}</small></span><span class="add">${isFollowing(it) ? "Following ✓" : "+ Follow"}</span></button>`).join("")
     : `<div class="none">${NAMES.loading && !NAMES.t ? "Loading names…" : "No ticker or person matches. Try a last name or a ticker symbol."}</div>`;
   box.hidden = false; $("#tr-in").setAttribute("aria-expanded", "true");
 }
@@ -1739,7 +1744,7 @@ function rulesPdf() {
   save("sector-moves-after-rules.pdf", doc.output("arraybuffer"));
 }
 /* ---------- network: people and companies linked by public filings ---------- */
-const N = { data: null, loading: null, mode: "all", side: "all", cmte: false, mine: false, focus: null, limit: 25, sim: null, zoom: null, g: null, shown: null };
+const N = { data: null, loading: null, mode: "all", who: "all", side: "all", cmte: false, mine: false, focus: null, limit: 25, sim: null, zoom: null, g: null, shown: null };
 // Companies a person is an insider of (Form 4 issuers), newest first.
 function coHtml(n, max = 2) {
   const cos = n?.cos || [];
@@ -1767,7 +1772,11 @@ function loadNetwork() {
 }
 const sideOk = x => N.side === "all" || x.side === N.side;
 const tkOf = id => id.startsWith("c:") ? id.slice(2) : null;
-const nlabel = n => n.kind === "member" ? (n.chamber === "Senate" ? "Sen. " : "Rep. ") + n.label + (n.state ? ` (${n.state})` : "") : n.label;
+const isAdm = n => n.kind === "member" && n.chamber === "Executive";
+const nlabel = n => isAdm(n) ? n.label + (n.title && n.title.length <= 28 ? ` (${n.title})` : " (Admin)")
+  : n.kind === "member" ? (n.chamber === "Senate" ? "Sen. " : "Rep. ") + n.label + (n.state ? ` (${n.state})` : "") : n.label;
+const kindName = n => isAdm(n) ? "Administration official" : KIND[n.kind];
+const shapeOf = n => d3[isAdm(n) ? "symbolStar" : SHAPE[n.kind]];
 
 /* Apply the filters and return the nodes and links to draw. */
 function netGraph() {
@@ -1775,7 +1784,8 @@ function netGraph() {
   const byId = new Map(d.nodes.map(n => [n.id, n]));
   const symSet = N.mine && S.syms.length ? new Set(S.syms) : null;
   const cmteMembers = new Set(d.links.filter(e => e.kind === "oversees").map(e => e.s));
-  const memberOk = id => !id.startsWith("m:") || !N.cmte || cmteMembers.has(id);
+  const memberOk = id => !id.startsWith("m:") || ((!N.cmte || cmteMembers.has(id))
+    && (N.who === "admin" ? id.startsWith("m:x:") : N.who === "congress" ? !id.startsWith("m:x:") : true));
   let links = [];
   for (const e of d.links) {
     if (!memberOk(e.s) || !memberOk(e.t)) continue;
@@ -1814,7 +1824,7 @@ function netLegend() {
   const sym = k => `<svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><path class="" d="${d3.symbol(d3[SHAPE[k]], 70)()}" style="fill:var(--k-${{insider:"ins",member:"mem",fund:"fund",company:"co"}[k]})"/></svg>`;
   const line = (cls, extra = "") => `<svg width="26" height="10" aria-hidden="true"><line class="lk ${cls}" x1="2" y1="5" x2="24" y2="5" stroke-width="2.5" ${extra}/></svg>`;
   $("#n-legend").innerHTML = `
-    <span>${sym("member")} Member of Congress</span><span>${sym("insider")} Company insider</span>
+    <span>${sym("member")} Member of Congress</span><span><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><path d="${d3.symbol(d3.symbolStar, 70)()}" style="fill:var(--k-adm)"/></svg> Administration official</span><span>${sym("insider")} Company insider</span>
     <span>${sym("fund")} Fund (13D)</span><span>${sym("company")} Company</span>
     <span>${line("trade buy")} Bought</span><span>${line("trade sell")} Sold</span><span>${line("trade mixed")} Bought and sold</span>
     <span>${line("overlap")} Same stock, same direction, within ${N.data?.window || 30} days</span>
@@ -1827,6 +1837,7 @@ function renderNetwork() {
   if (view() !== "network") return;
   document.querySelectorAll("[data-nm]").forEach(b => b.setAttribute("aria-pressed", b.dataset.nm === N.mode));
   document.querySelectorAll("[data-ns]").forEach(b => b.setAttribute("aria-pressed", b.dataset.ns === N.side));
+  document.querySelectorAll("[data-nw]").forEach(b => b.setAttribute("aria-pressed", b.dataset.nw === (N.who || "all")));
   $("#n-mine-wrap").hidden = !S.syms.length;
   if (!window.d3) { $("#n-empty").hidden = false; $("#n-empty").textContent = "The graph library didn't load. Check your connection and reload."; return; }
   if (!N.data) { $("#n-empty").hidden = false; $("#n-empty").textContent = N.loading ? "Loading…" : "No network data yet."; return; }
@@ -1834,8 +1845,8 @@ function renderNetwork() {
   netLegend();
   const G = netGraph(); N.shown = G;
   const people = G.nodes.filter(n => n.kind !== "company");
-  $("#n-line").textContent = `${G.nodes.filter(n => n.kind === "member").length} members · ${G.nodes.filter(n => n.kind === "insider").length} insiders · ${G.nodes.filter(n => n.kind === "fund").length} funds · ${G.nodes.filter(n => n.kind === "company").length} companies`;
-  $("#n-names").innerHTML = G.nodes.map(n => `<option value="${esc(n.kind === "company" ? n.label : nlabel(n))}">${esc(n.kind === "company" ? n.name || "" : KIND[n.kind])}</option>`).join("");
+  $("#n-line").textContent = `${G.nodes.filter(n => n.kind === "member" && !isAdm(n)).length} members of Congress · ${G.nodes.filter(isAdm).length} Administration officials · ${G.nodes.filter(n => n.kind === "insider").length} insiders · ${G.nodes.filter(n => n.kind === "fund").length} funds · ${G.nodes.filter(n => n.kind === "company").length} companies`;
+  $("#n-names").innerHTML = G.nodes.map(n => `<option value="${esc(n.kind === "company" ? n.label : nlabel(n))}">${esc(n.kind === "company" ? n.name || "" : kindName(n))}</option>`).join("");
   $("#n-empty").hidden = !!G.nodes.length;
   $("#n-empty").textContent = "No connections match these filters.";
   drawNetwork(G);
@@ -1867,9 +1878,9 @@ function drawNetwork(G) {
     .on("mouseenter", (ev, e) => lineTip(ev, e)).on("mousemove", (ev, e) => lineTip(ev, e)).on("mouseleave", () => { if (!N.tipPinned) $("#n-tip").hidden = true; })
     .on("click", (ev, e) => { ev.stopPropagation(); N.tipPinned = true; lineTip(ev, e); });
   const node = g.append("g").selectAll("g").data(G.nodes, n => n.id).join("g")
-    .attr("class", n => "nd " + n.kind).attr("tabindex", 0).attr("role", "button")
-    .attr("aria-label", n => `${nlabel(n)}, ${KIND[n.kind]}`);
-  node.append("path").attr("d", n => d3.symbol(d3[SHAPE[n.kind]], Math.min(size(n), 1400))());
+    .attr("class", n => "nd " + n.kind + (isAdm(n) ? " admin" : "")).attr("tabindex", 0).attr("role", "button")
+    .attr("aria-label", n => `${nlabel(n)}, ${kindName(n)}`);
+  node.append("path").attr("d", n => d3.symbol(shapeOf(n), Math.min(size(n), 1400))());
   node.append("text").attr("dy", n => -radius(n) - 5).attr("text-anchor", "middle")
     .text(n => n.kind === "company" || busy.has(n.id) ? (n.kind === "company" ? n.label : short(n)) : "");
   node.on("mouseenter", (ev, n) => netTip(ev, n)).on("mousemove", (ev, n) => netTip(ev, n)).on("mouseleave", () => { if (!N.tipPinned) $("#n-tip").hidden = true; })
@@ -1912,7 +1923,7 @@ function lineText(e) {
   if (e.kind === "overlap") {
     const m = a.kind === "member" ? a : b, i = m === a ? b : a, x = [...e.ev].sort((p, q) => Math.abs(p.gap) - Math.abs(q.gap))[0];
     const more = e.w > 1 ? ` They also overlapped in ${e.w - 1} more stock${e.w > 2 ? "s" : ""}.` : "";
-    return `<b>${esc(nm(m))}</b> and <b>${esc(nm(i))}</b> both ${x.side === "buy" ? "bought" : "sold"} <b>${esc(x.ticker)}</b>, ${Math.abs(x.gap)} day${Math.abs(x.gap) === 1 ? "" : "s"} apart (member ${d(x.mdate)}, insider ${d(x.idate)}).${more}`;
+    return `<b>${esc(nm(m))}</b> and <b>${esc(nm(i))}</b> both ${x.side === "buy" ? "bought" : "sold"} <b>${esc(x.ticker)}</b>, ${Math.abs(x.gap)} day${Math.abs(x.gap) === 1 ? "" : "s"} apart (${isAdm(m) ? "official" : "member"} ${d(x.mdate)}, insider ${d(x.idate)}).${more}`;
   }
   if (e.kind === "oversees") {
     const m = a.kind === "member" ? a : b, c = m === a ? b : a;
@@ -1938,7 +1949,7 @@ function netTip(ev, n) {
   const over = ties.filter(e => e.kind === "overlap").length, gifts = ties.filter(e => e.kind === "donation");
   const bits = n.kind === "company"
     ? [`${n.name || ""}`, `${ties.filter(e => e.kind === "trade").length} people traded it`]
-    : [n.cos?.length ? coText(n) : KIND[n.kind] + (n.role ? " · " + n.role : ""), `${n.buy} buy${n.buy === 1 ? "" : "s"}, ${n.sell} sale${n.sell === 1 ? "" : "s"}`, over ? `${over} direct overlap${over > 1 ? "s" : ""}` : "", gifts.length ? `Campaign donations: ${money(gifts.reduce((a, e) => a + (e.total || 0), 0))}` : ""];
+    : [n.cos?.length ? coText(n) : kindName(n) + (n.role ? " · " + n.role : ""), `${n.buy} buy${n.buy === 1 ? "" : "s"}, ${n.sell} sale${n.sell === 1 ? "" : "s"}`, over ? `${over} direct overlap${over > 1 ? "s" : ""}` : "", gifts.length ? `Campaign donations: ${money(gifts.reduce((a, e) => a + (e.total || 0), 0))}` : ""];
   tip.innerHTML = `<b>${esc(nlabel(n))}</b><br>${bits.filter(Boolean).map(esc).join("<br>")}`;
   tip.hidden = false;
   const x = ev.clientX - box.left + 14, y = ev.clientY - box.top + 14;
@@ -2009,7 +2020,7 @@ function timelineRows(id) {
   if (n.kind === "company") {
     for (const e of ties.filter(e => e.kind === "trade")) {
       const o = other(e);
-      rows.push({ label: who(o), sub: kindName[o.kind] + (o.role ? " · " + o.role : ""), kind: o.kind, pts: e.ev.map(x => ({ d: x.date || x.filed, side: x.pct != null ? "buy" : x.side, txt: `${who(o)} ${x.pct != null ? "filed a 13D stake in" : x.side === "buy" ? "bought" : "sold"} ${n.label} on ${shortD(x.date || x.filed, true)}${x.value ? ", " + money(x.value) : x.lo != null ? ", " + amt(x) : ""}`, url: x.url })) });
+      rows.push({ label: who(o), sub: (isAdm(o) ? "Administration" : kindName[o.kind]) + (o.role ? " · " + o.role : ""), kind: o.kind, pts: e.ev.map(x => ({ d: x.date || x.filed, side: x.pct != null ? "buy" : x.side, txt: `${who(o)} ${x.pct != null ? "filed a 13D stake in" : x.side === "buy" ? "bought" : "sold"} ${n.label} on ${shortD(x.date || x.filed, true)}${x.value ? ", " + money(x.value) : x.lo != null ? ", " + amt(x) : ""}`, url: x.url })) });
     }
   } else {
     for (const e of ties.filter(e => e.kind === "trade")) {
@@ -2021,7 +2032,7 @@ function timelineRows(id) {
       const seen = new Set();
       const pts = e.ev.filter(x => { const k = x.ticker + x[theirs]; if (seen.has(k)) return false; seen.add(k); return true; })
         .map(x => ({ d: x[theirs], side: x.side, txt: `${who(o)} ${x.side === "buy" ? "bought" : "sold"} ${x.ticker} on ${shortD(x[theirs], true)}, ${Math.abs(x.gap)} days ${(n.kind === "member" ? x.gap > 0 : x.gap < 0) ? "after" : "before"} ${short(n)} (${shortD(x[mine], true)})`, url: n.kind === "member" ? x.iurl : x.murl }));
-      rows.push({ label: who(o), sub: `${kindName[o.kind]} · same-direction trades in ${[...new Set(e.ev.map(x => x.ticker))].join(", ")}`, kind: o.kind, pts });
+      rows.push({ label: who(o), sub: `${isAdm(o) ? "Administration" : kindName[o.kind]} · same-direction trades in ${[...new Set(e.ev.map(x => x.ticker))].join(", ")}`, kind: o.kind, pts });
     }
     for (const e of ties.filter(e => e.kind === "donation")) {
       const o = other(e);
@@ -2097,12 +2108,13 @@ function openNode(id) {
   const gHtml = gifts.map(e => { const o = other(e); return `<div class="e"><div class="t">${go(o)}<span class="num">${money(e.total)}</span></div>${o.kind === "insider" ? `<div class="sub">${coHtml(o)}</div>` : ""}${e.ev.slice(0, 5).map(x => `<div>${x.date ? shortD(x.date, true) : "date not given"} · ${money(x.amount)} to ${esc(x.committee || "campaign")} · <a href="${esc(x.url)}" target="_blank" rel="noopener">FEC record</a></div>`).join("")}${e.emp?.length ? `<div>${empHtml(e)}${e.ev[0]?.occupation ? `<span class="sub">, ${esc(e.ev[0].occupation)}</span>` : ""}</div>` : e.ev[0]?.employer ? `<div class="sub">FEC employer: ${esc(e.ev[0].employer)}</div>` : ""}</div>`; }).join("");
   const sec = (title, body) => body ? `<section><h3 class="label" style="margin:0 0 8px">${title}</h3><div class="ev">${body}</div></section>` : "";
   const ovHtml = overlaps.map(e => { const o = other(e); return `<div class="e"><div class="t">${go(o)}<span class="sub">${e.w} stock${e.w > 1 ? "s" : ""} in common</span></div>
-      ${e.ev.slice(0, 5).map(x => `<div><span class="pill ${x.side === "buy" ? "P" : "S"}">${x.side === "buy" ? "Both bought" : "Both sold"}</span> <b class="num">${esc(x.ticker)}</b> · member ${shortD(x.mdate, true)}, insider ${shortD(x.idate, true)} (${Math.abs(x.gap)} day${Math.abs(x.gap) === 1 ? "" : "s"} apart) · <a href="${esc(x.murl)}" target="_blank" rel="noopener">member filing</a> · <a href="${esc(x.iurl)}" target="_blank" rel="noopener">Form 4</a></div>`).join("")}</div>`; }).join("");
-  const trHtml = trades.sort((a, b) => b.w - a.w).map(e => { const o = other(e); return `<div class="e"><div class="t">${go(o)}<span class="sub">${o.kind === "company" ? "" : KIND[o.kind]}</span></div>${e.ev.slice(0, 4).map(x => `<div>${evTrade(x)}</div>`).join("")}${e.ev.length > 4 ? `<div class="sub">+${e.ev.length - 4} more</div>` : ""}</div>`; }).join("");
+      ${e.ev.slice(0, 5).map(x => `<div><span class="pill ${x.side === "buy" ? "P" : "S"}">${x.side === "buy" ? "Both bought" : "Both sold"}</span> <b class="num">${esc(x.ticker)}</b> · ${isAdm(n.kind === "member" ? n : o) ? "official" : "member"} ${shortD(x.mdate, true)}, insider ${shortD(x.idate, true)} (${Math.abs(x.gap)} day${Math.abs(x.gap) === 1 ? "" : "s"} apart) · <a href="${esc(x.murl)}" target="_blank" rel="noopener">${isAdm(n.kind === "member" ? n : o) ? "OGE report" : "member filing"}</a> · <a href="${esc(x.iurl)}" target="_blank" rel="noopener">Form 4</a></div>`).join("")}</div>`; }).join("");
+  const trHtml = trades.sort((a, b) => b.w - a.w).map(e => { const o = other(e); return `<div class="e"><div class="t">${go(o)}<span class="sub">${o.kind === "company" ? "" : kindName(o)}</span></div>${e.ev.slice(0, 4).map(x => `<div>${evTrade(x)}</div>`).join("")}${e.ev.length > 4 ? `<div class="sub">+${e.ev.length - 4} more</div>` : ""}</div>`; }).join("");
   const osHtml = oversees.map(e => { const o = other(e); return `<div class="e"><div class="t">${go(o)}<span class="sub">${esc(e.ind || "")}</span></div><div>Committee: ${esc((e.cmte || []).join(", "))}</div>${(e.meet || []).slice(0, 3).map(m => `<div class="sub">${esc(m.cmte)} ${esc(m.type.toLowerCase())} on ${shortD(m.date, true)}: ${m.url ? `<a href="${esc(m.url)}" target="_blank" rel="noopener">${esc(m.title)}</a>` : esc(m.title)}</div>`).join("")}</div>`; }).join("");
-  const title = n.kind === "company" ? `${esc(n.label)} <span class="sub">${esc(n.name || "")}</span>` : `${esc(nlabel(n))} <span class="sub">${esc(KIND[n.kind])}${n.role && !n.cos?.length ? " · " + esc(n.role) : ""}</span>`;
+  const title = n.kind === "company" ? `${esc(n.label)} <span class="sub">${esc(n.name || "")}</span>` : `${esc(nlabel(n))} <span class="sub">${esc(kindName(n))}${n.role && !n.cos?.length ? " · " + esc(n.role) : ""}</span>`;
   const coSec = n.kind === "insider" && n.cos?.length ? n.cos.map(c => `<div class="e"><div class="t">${c.t ? `<button class="linkbtn num" type="button" data-t="${esc(c.t)}">${esc(c.t)}</button>` : ""}<span>${esc(c.n)}</span></div><div class="sub">${esc(c.r || "Insider")} · latest SEC filing ${shortD(c.last, true)}</div></div>`).join("") : "";
   const extra = n.kind === "company" ? `<button class="btn" type="button" data-t="${esc(n.label)}">All insider trades in ${esc(n.label)}</button>`
+    : isAdm(n) ? `<button class="btn" type="button" data-x="${esc(n.mkey)}">All trades by this official</button>`
     : n.kind === "member" && n.mkey ? `<button class="btn" type="button" data-m="${esc(n.mkey)}">All trades by this member</button>`
     : n.kind === "insider" && n.pkey ? `<button class="btn" type="button" data-p="${esc(n.pkey)}">All trades by this insider</button>` : "";
   const root = $("#drawer-root");
@@ -2195,6 +2207,7 @@ document.addEventListener("click", e => {
   if (e.target.id === "c-nmore") { C.nlimit += 12; renderCongress(); return; }
   const nn = e.target.closest("[data-nn]"); if (nn) { closeDrawer(); setFocus(nn.dataset.nn); openNode(nn.dataset.nn); return; }
   const nm = e.target.closest("[data-nm]"); if (nm) { N.mode = nm.dataset.nm; renderNetwork(); return; }
+  const nw = e.target.closest("[data-nw]"); if (nw) { N.who = nw.dataset.nw; renderNetwork(); return; }
   const ns = e.target.closest("[data-ns]"); if (ns) { N.side = ns.dataset.ns; renderNetwork(); return; }
   if (e.target.id === "n-showmore") { N.limit += 100; renderOverlaps(); return; }
   if (e.target.id === "n-fit") { fitNetwork(); return; }
