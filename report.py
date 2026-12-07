@@ -559,7 +559,8 @@ def build_network(trades, holders, congress_rows, donations=(), window: int = NE
                   companies: dict | None = None) -> dict:
     """A graph of people and companies linked by public filings.
 
-    Nodes are members of Congress, company insiders, 13D filers (funds) and
+    Nodes are members of Congress and Administration officials (OGE 278-T
+    rows, chamber "Executive", mkey "x:..."), company insiders, 13D filers (funds) and
     the companies they traded. Only companies that a member of Congress
     traded *and* an insider or fund also traded are kept, because those are
     the only places where the two groups meet.
@@ -625,6 +626,8 @@ def build_network(trades, holders, congress_rows, donations=(), window: int = NE
         for r in rows:
             m = node("m:" + r["mkey"], "member", r["member"], chamber=r["chamber"],
                      state=(r.get("state") or "")[:2], mkey=r["mkey"])
+            if r["chamber"] == "Executive":     # Administration official (OGE 278-T)
+                m["title"] = r.get("title") or ""
             m["n"] += 1; c["n"] += 1
             m[r["side"]] += 1
             e = link(m["id"], c["id"], "trade")
@@ -800,7 +803,7 @@ def main():
     congress["holdings"] = load_holdings(con)
     signals = cross_signals(trades, holders, congress["trades"], days[-1])
     donations = load_donations(con)
-    network = build_network(trades, holders, congress["trades"], donations,
+    network = build_network(trades, holders, congress["trades"] + executive["trades"], donations,
                             companies=insider_companies(con, {t["pkey"] for t in trades} | {d["owner_key"] for d in donations}))
     try:
         import rules
