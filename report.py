@@ -805,6 +805,10 @@ def main():
     try:
         import rules
         rule_study = rules.study(con)
+        p = (rule_study or {}).get("policy")
+        if p:
+            print(f"Rules and bills: {p['obs']} observations, {len(p['groups'])} patterns, held up: {p['held']}, "
+                  f"by chance: {(p.get('chance') or {}).get('held')}")
     except Exception as e:  # the Rules tab is extra: never let it stop the report
         print(f"Rules study skipped: {e}")
         rule_study = None

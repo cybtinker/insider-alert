@@ -563,12 +563,18 @@ footer { color: var(--muted); font-size: 12px; }
   <section>
     <div class="sec-head"><h1>Do rules and bills predict industry moves?</h1><span class="sub" id="p-line"></span></div>
     <div class="filters">
-      <div class="seg" id="p-h" role="group" aria-label="Horizon"><button type="button" data-ph="5" aria-pressed="false">5 days</button><button type="button" data-ph="20" aria-pressed="true">20 days</button><button type="button" data-ph="60" aria-pressed="false">60 days</button></div>
+      <div class="seg" id="p-h" role="group" aria-label="Horizon"><button type="button" data-ph="-60" aria-pressed="false">60 days before</button><button type="button" data-ph="-20" aria-pressed="false">20 days before</button><button type="button" data-ph="5" aria-pressed="false">5 days after</button><button type="button" data-ph="20" aria-pressed="true">20 after</button><button type="button" data-ph="60" aria-pressed="false">60 after</button></div>
       <div class="seg" id="p-src" role="group" aria-label="Source"><button type="button" data-psrc="" aria-pressed="true">Rules and bills</button><button type="button" data-psrc="Rule" aria-pressed="false">Rules</button><button type="button" data-psrc="Bill" aria-pressed="false">Bills</button></div>
     </div>
     <div class="tally" id="p-tally"></div>
     <p class="plain" id="p-head"></p>
-    <p class="caveat">Each rule and bill is labeled <b>Stimulus</b> (funding, approvals, tax credits, relief, deregulation), <b>Restrictive</b> (bans, limits, new requirements, penalties, taxes, tariffs), <b>Mixed</b> (both, or it helps one industry and hurts another) or <b>Unclear</b>, from the words in its title and summary. Each industry it names is measured with a fund that tracks it (banks with KBE, oil and gas with XOP, and so on) as return <b>minus SPY</b>, above or below what that fund normally does. A <b>big move</b> is one beyond the fund's own 5% tails, so 5% each way happens by chance. Every pattern is checked against the same events moved to 300 random dates, found on the first two thirds of the history and then <b>re-checked on the last third</b>. Only patterns that <b>held up</b> are worth watching. Not a forecast or investment advice.</p>
+    <p class="caveat">Each rule and bill is labeled <b>Stimulus</b> (funding, approvals, tax credits, relief, deregulation), <b>Restrictive</b> (bans, limits, new requirements, penalties, taxes, tariffs), <b>Mixed</b> (both, or it helps one industry and hurts another) or <b>Unclear</b>, from the words in its title and summary. Each industry it names is measured with a fund that tracks it (banks with KBE, oil and gas with XOP, and so on) against <b>its own behavior over the previous 60 trading days</b>: the move minus the fund's recent trend, in units of its recent volatility (σ). So a +1σ move is one standard-deviation bigger than the fund's recent pattern. The same tests also run with a market-beta baseline as a cross-check, and patterns that hold under both say so. Moves shown on individual rules are percentages versus the market (minus SPY times the fund's beta). A <b>big move</b> is one beyond the fund's own 5% tails, so 5% each way happens by chance. Every pattern is checked against the same events moved to 300 random dates, found on the first two thirds of the history and then <b>re-checked on the last third</b>. Only patterns that <b>held up</b> are worth watching. Not a forecast or investment advice.</p>
+  </section>
+
+  <section>
+    <div class="sec-head"><h2>Did anyone get ahead of it?</h2><span class="sub">Before a draft, a final rule or a vote: the industry fund's run-up, and who traded the industry in the 30 days before</span></div>
+    <div class="board" id="p-ahead"></div>
+    <p class="note" id="p-aheadnote"></p>
   </section>
 
   <section>
@@ -1572,6 +1578,9 @@ function renderRules() {
     .map(r => `<tr><td>${esc(r.agency)}</td><td><b>${r.sector}</b></td><td class="r num">${r.h5?.n ?? 0}</td><td class="r">${stat(r.h5)}</td><td class="r">${stat(r.h20)}</td></tr>`).join("");
 }
 /* ---------- rules and bills: stimulus vs restrictive, by industry, and which patterns predict ---------- */
+const zf = (x, bold) => x == null ? "" : `<span class="num" style="color:var(${x < 0 ? "--sell" : "--buy"});${bold ? "font-weight:700" : ""}">${x > 0 ? "+" : ""}${x.toFixed(2)}σ</span>`;
+const avgf = (x, bold) => (R.data?.policy?.unit === "z" ? zf : pct)(x, bold);
+const BASEN = { own60: "own 60-day trend", beta60: "60-day market link", beta: "market beta" };
 const PZ = { h: "20", src: "", show: "held", dir: "", plim: 40, rlim: 60 };
 const DIRC = { Stimulus: "dS", Restrictive: "dR", Mixed: "dM", Unclear: "dU" };
 const dirChip = (d, title) => `<span class="chip ${DIRC[d] || "dU"}"${title ? ` title="${esc(title)}"` : ""}>${esc(d)}</span>`;
@@ -1610,27 +1619,46 @@ function renderPolicy() {
   const held = gs.filter(g => verdictOf(g.h[h].v).rank === 0);
   const tails = held.filter(g => ["pdown", "pup"].some(k => g.h[h].v[k] === "Held up"));
   const hd = (p.headline[PZ.src] || {})[h];
-  $("#p-tally").innerHTML = `<div><span class="label">Patterns tested</span><span class="v">${gs.length}</span><span class="n">${h} trading days after</span></div>`
+  const pre = +h < 0, hw = pre ? `in the ${-h} trading days before` : `${h} trading days after`;
+  $("#p-tally").innerHTML = `<div><span class="label">Patterns tested</span><span class="v">${gs.length}</span><span class="n">${hw}</span></div>`
     + `<div><span class="label">Held up out of sample</span><span class="v ${held.length ? "buy" : ""}">${held.length}</span><span class="n">${tails.length} of them flag big moves</span></div>`
-    + `<div><span class="label">Label called direction</span><span class="v">${hd ? pctp(hd.all.hit) : "–"}</span><span class="n">a coin flip is 50%${hd && hd.late ? ` · last third ${pctp(hd.late.hit)}` : ""}</span></div>`
+    + `<div><span class="label">${pre ? "Moved the labeled way beforehand" : "Label called direction"}</span><span class="v">${hd ? pctp(hd.all.hit) : "–"}</span><span class="n">a coin flip is 50%${hd && hd.late ? ` · last third ${pctp(hd.late.hit)}` : ""}</span></div>`
     + `<div><span class="label">Survive many-tests check</span><span class="v">${p.pass_q10}</span><span class="n">of ${p.tests.toLocaleString()} tests, all horizons (q < 0.10)</span></div>`;
   let txt = "";
   if (hd && hd.all) {
     const works = hd.all.psigned < 0.05 && hd.late && hd.late.psigned < 0.10 && hd.late.hit > 0.5;
     const weak = !works && hd.all.psigned < 0.10;
-    txt = works ? `<b>The stimulus / restrictive label does carry signal at ${h} days, but it is small:</b> the targeted industry moved the labeled way ${pctp(hd.all.hit)} of the time (first two thirds ${pctp(hd.early?.hit)}, last third ${pctp(hd.late.hit)}), and the placebo test rarely matches it (p = ${hd.all.psigned}).`
+    if (pre) txt = works ? `<b>Yes, there is a run-up before the event:</b> ${hw}, the targeted industry already moved the way the label implies ${pctp(hd.all.hit)} of the time (last third ${pctp(hd.late.hit)}), more than random dates (p = ${hd.all.psigned}). Some of the move happens before the public text.`
+      : weak ? `<b>There may be a small run-up before the event</b>: ${hw}, the industry moved the labeled way ${pctp(hd.all.hit)} of the time, but it did not clearly hold in the last third (${pctp(hd.late?.hit)}).`
+      : `<b>No general run-up:</b> ${hw}, the targeted industry moved the labeled way ${pctp(hd.all.hit)} of the time, about a coin flip (p = ${hd.all.psigned}). Look at the narrower patterns below for specific cases.`;
+    else txt = works ? `<b>The stimulus / restrictive label does carry signal at ${h} days, but it is small:</b> the targeted industry moved the labeled way ${pctp(hd.all.hit)} of the time (first two thirds ${pctp(hd.early?.hit)}, last third ${pctp(hd.late.hit)}), and the placebo test rarely matches it (p = ${hd.all.psigned}).`
       : weak ? `<b>The stimulus / restrictive label alone is a weak predictor at ${h} days.</b> The targeted industry moved the labeled way ${pctp(hd.all.hit)} of the time; it did not hold up clearly in the last third (${pctp(hd.late?.hit)}).`
       : `<b>On its own, the stimulus / restrictive label does not predict which way the industry moves at ${h} days.</b> It moved the labeled way ${pctp(hd.all.hit)} of the time, about a coin flip, and random dates do as well (p = ${hd.all.psigned}).`;
-    txt += held.length ? ` What does better is the narrower combinations below: <b>${held.length}</b> pattern${held.length > 1 ? "s" : ""} (direction × stage × industry) held up when re-checked on the last third, ${tails.length} of them with more big moves than normal. Those are the ones the early warnings use.`
+    txt += pre ? (held.length ? ` <b>${held.length}</b> narrower pattern${held.length > 1 ? "s" : ""} (direction × stage × industry) showed a run-up that held when re-checked on the last third.` : ` No narrower pattern showed a run-up that held when re-checked on the last third.`)
+      : held.length ? ` What does better is the narrower combinations below: <b>${held.length}</b> pattern${held.length > 1 ? "s" : ""} (direction × stage × industry) held up when re-checked on the last third, ${tails.length} of them with more big moves than normal. Those are the ones the early warnings use.`
       : ` No narrower pattern held up when re-checked on the last third at this horizon either, so treat every average below as noise until more history accumulates.`;
   }
+  const ch = p.chance?.held?.[h], bl = p.baselines || {};
+  if (ch != null) txt += ` <span class="sub">For scale: the same search on random dates found ${ch} "held up" pattern${ch === 1 ? "" : "s"} at this horizon by luck alone.`
+    + Object.entries(bl).filter(([m]) => m !== p.baseline).map(([m, b]) => ` With ${BASEN[m]} as "normal" instead, ${b.held?.[h] ?? 0} held up.`).join("") + `</span>`;
   $("#p-head").innerHTML = txt;
+  // Did anyone get ahead of it?
+  const ah = p.ahead, card = (g, x) => {
+    if (!x || !x.by) return `<div class="person"><div class="top"><b>${g === "Insiders" ? "Company insiders" : "Members of Congress and officials"}</b></div><div class="sub">${x ? `Only ${x.n} events fall inside the trade history we have (${x.from} to ${x.to}). The answer appears as history builds up.` : "No trade history for this group yet."}</div></div>`;
+    const rows = ["all", "Restrictive", "Stimulus"].filter(k => x.by[k]).map(k => { const b = x.by[k]; const sig = b.p_share < 0.05;
+      return `<tr><td>${k === "all" ? "All labeled" : dirChip(k)}</td><td class="r num">${b.n}</td><td class="r num">${sig ? "<b>" : ""}${pctp(b.share)}${sig ? "</b>" : ""}</td><td class="r num">${pctp(b.normal_share)}</td><td class="r num">${b.p_share}</td></tr>`; }).join("");
+    const a = x.by.all, verdict = a && a.p_share < 0.05 ? `<b>More of their trades pointed the right way before events than in ordinary weeks.</b>` : `No sign they traded the right way ahead of events more than usual.`;
+    return `<div class="person"><div class="top"><b>${g === "Insiders" ? "Company insiders" : "Members of Congress and officials"}</b><span class="sub">${x.from} to ${x.to}</span></div><div class="sub">${verdict}</div>`
+      + `<div class="tbl"><table><thead><tr><th></th><th class="r">Events</th><th class="r">Right way</th><th class="r">Normal</th><th class="r">p</th></tr></thead><tbody>${rows}</tbody></table></div></div>`;
+  };
+  $("#p-ahead").innerHTML = ah ? card("Insiders", ah.groups.Insiders) + card("Officials", ah.groups.Officials) : `<div class="empty">Trading-ahead check appears after the next daily run.</div>`;
+  $("#p-aheadnote").textContent = `"The right way" means selling the industry's stocks before a restrictive rule or bill, or buying before a stimulus one, in the ${ah?.window || 30} days before it. "Normally" is the same share in random 30-day windows for the same industries. Use the "before" buttons above for the price run-up. Recent cases with names are in the table at the bottom.`;
   // Early warnings now
   const act = (p.active || []).filter(a => !PZ.src || a.src === PZ.src);
   $("#p-active").innerHTML = act.slice(0, 12).map(a => {
     const down = a.hist.v.pdown === "Held up", up = a.hist.v.pup === "Held up";
     const what = down ? `Big drop in <b>${pctp(a.hist.down)}</b> of ${a.hist.n} past cases (normal 5%)` : up ? `Big rise in <b>${pctp(a.hist.up)}</b> of ${a.hist.n} past cases (normal 5%)`
-      : `Average ${a.hist.avg > 0 ? "rise" : "drop"} of ${pct(a.hist.avg)} versus normal over ${a.hist.n} past cases`;
+      : `Average ${a.hist.avg > 0 ? "rise" : "drop"} of ${avgf(a.hist.avg)} versus normal over ${a.hist.n} past cases`;
     return `<div class="item${down || a.hist.avg < 0 ? " s" : ""}"><div class="top"><span class="tk">${esc(a.fund)}</span><span class="chip lvl-${a.level}">${a.level}</span></div>`
       + `<div class="who"><a href="${esc(a.url)}" target="_blank" rel="noopener">${esc(a.title)}</a><div class="sub">${a.date} · ${esc(a.src === "Bill" ? a.who + " · " + a.stage : a.stage + " rule")}</div></div>`
       + `<div class="why">${dirChip(a.dir)} for <b>${esc(indName(p, a.ind))}</b>. ${what} within 20 trading days.</div>`
@@ -1640,7 +1668,7 @@ function renderPolicy() {
   const by = {};
   for (const g of gs) if (g.k.dir && g.k.ind && !g.k.stage && Object.keys(g.k).length === (PZ.src ? 3 : 2)) (by[g.k.ind] ||= {})[g.k.dir] = g;
   const cell = g => { if (!g) return `<td class="r sub">–</td>`; const a = g.h[h].all, ok = verdictOf(g.h[h].v).rank === 0;
-    return `<td class="r"><span title="${a.n} cases · placebo p ${a.p} · went labeled way ${pctp(a.hit)}">${pct(a.avg, ok)}</span> <span class="sub num">${a.n}</span></td>`; };
+    return `<td class="r"><span title="${a.n} cases · placebo p ${a.p} · went labeled way ${pctp(a.hit)}">${avgf(a.avg, ok)}</span> <span class="sub num">${a.n}</span></td>`; };
   const tail = (g, k) => { if (!g) return `<td class="r sub">–</td>`; const a = g.h[h].all, ok = g.h[h].v[k === "down" ? "pdown" : "pup"] === "Held up";
     return `<td class="r num" title="normal is 5%">${ok ? "<b>" : ""}${pctp(a[k])}${ok ? "</b>" : ""}</td>`; };
   const inds = Object.keys(by).sort((a, b) => indName(p, a).localeCompare(indName(p, b)));
@@ -1652,9 +1680,9 @@ function renderPolicy() {
   else if (PZ.show === "sig") pats = pats.filter(x => x.v.rank <= 2);
   pats.sort((x, y) => x.v.rank - y.v.rank || Math.min(x.a.all.p, x.a.all.pdown, x.a.all.pup) - Math.min(y.a.all.p, y.a.all.pdown, y.a.all.pup));
   $("#p-pat").innerHTML = pats.slice(0, PZ.plim).map(({ g, a, v }) => `<tr><td style="white-space:normal;min-width:240px">${patLabel(p, g.k)}</td><td class="r num">${a.all.n}</td>`
-    + `<td class="r"><span title="placebo p ${a.all.p} · q ${a.all.q}">${pct(a.all.avg, a.all.p < 0.05)}</span></td><td class="r num">${a.all.hit == null ? "–" : pctp(a.all.hit)}</td>`
+    + `<td class="r"><span title="placebo p ${a.all.p} · q ${a.all.q}">${avgf(a.all.avg, a.all.p < 0.05)}</span></td><td class="r num">${a.all.hit == null ? "–" : pctp(a.all.hit)}</td>`
     + `<td class="r num" title="placebo p ${a.all.pdown}">${pctp(a.all.down)}</td><td class="r num" title="placebo p ${a.all.pup}">${pctp(a.all.up)}</td>`
-    + `<td class="r">${a.early ? pct(a.early.avg) : "–"} · ${a.late ? pct(a.late.avg) : "–"}</td><td><span class="verdict ${v.cls}">${v.txt}</span></td></tr>`).join("")
+    + `<td class="r">${a.early ? avgf(a.early.avg) : "–"} · ${a.late ? avgf(a.late.avg) : "–"}</td><td><span class="verdict ${v.cls}">${v.txt}</span>${a.also?.length ? `<div class="sub" style="font-size:11px">also with ${a.also.map(m => BASEN[m]).join(", ")}</div>` : ""}</td></tr>`).join("")
     || `<tr><td colspan="8" class="sub">${PZ.show === "held" ? "No pattern held up out of sample at this horizon. Try another horizon, or show all." : "No patterns for this choice."}</td></tr>`;
   $("#p-patmore").innerHTML = pats.length > PZ.plim ? `<span>${pats.length} patterns</span><button class="btn" type="button" id="p-patshow">Show more</button>` : `<span>${pats.length} pattern${pats.length === 1 ? "" : "s"}</span>`;
   // Recent, classified
@@ -1663,9 +1691,19 @@ function renderPolicy() {
     const cues = [r.cues.s.length ? "stimulus words: " + r.cues.s.join(", ") : "", r.cues.r.length ? "restrictive words: " + r.cues.r.join(", ") : ""].filter(Boolean).join(" · ") || "no cue words found";
     const tg = r.t.map(t => `<span class="tgt"><span class="chip ${DIRC[t.dir] || "dU"}" style="font-size:11px;padding:0 6px">${t.dir === "Stimulus" ? "▲" : t.dir === "Restrictive" ? "▼" : "◆"}</span><b>${esc(indName(p, t.ind))}</b> <span class="sub num">${esc(t.fund)}</span> ${pct(t.m[1]) || "<span class='sub'>–</span>"} / ${pct(t.m[2]) || "<span class='sub'>–</span>"}</span>`).join("");
     return `<tr><td class="num">${r.date}</td><td style="min-width:260px;white-space:normal"><a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.title)}</a><div class="sub">${esc(r.who)}${r.econ ? " · economically significant" : ""}</div></td>`
-      + `<td>${esc(r.src === "Bill" ? r.stage : r.stage + " rule")}</td><td>${dirChip(r.dir, cues + " · confidence " + r.conf)}</td><td style="white-space:normal;min-width:260px">${tg}</td></tr>`;
+      + `<td>${esc(r.src === "Bill" ? r.stage : r.stage + " rule")}</td><td>${dirChip(r.dir, cues + " · confidence " + r.conf)}</td><td style="white-space:normal;min-width:260px">${tg}${aheadLine(r)}</td></tr>`;
   }).join("") || `<tr><td colspan="5" class="sub">Nothing recent for this choice.</td></tr>`;
   $("#p-recmore").innerHTML = rec.length > PZ.rlim ? `<button class="btn" type="button" id="p-recshow">Show more (${rec.length - PZ.rlim} left)</button>` : "";
+}
+function aheadLine(r) {
+  if (!r.ahead) return "";
+  const xs = r.ahead.filter(a => !a.more), more = r.ahead.filter(a => a.more).reduce((n, a) => n + a.more, 0);
+  const off = xs.filter(a => a.g === "Officials"), ins = xs.filter(a => a.g === "Insiders");
+  const fmt = a => `${esc(a.who)} ${a.side === "Buy" ? "bought" : "sold"} ${esc(a.tk)} ${a.d.slice(5)}`;
+  const parts = [];
+  if (off.length) parts.push(`<b>Officials:</b> ${off.slice(0, 3).map(fmt).join("; ")}${off.length > 3 ? ` +${off.length - 3}` : ""}`);
+  if (ins.length) parts.push(`<b>Insiders:</b> ${ins.slice(0, 3).map(fmt).join("; ")}${ins.length > 3 || more ? ` +${ins.length - 3 + more > 0 ? ins.length - Math.min(3, ins.length) + more : ""}` : ""}`);
+  return `<div class="sub" style="margin-top:4px;font-size:12px" title="Trades in the 30 days before that would have paid off if the label was right">Traded the right way ahead · ${parts.join(" · ")}</div>`;
 }
 function pRecent() {
   const p = R.data?.policy; if (!p) return [];

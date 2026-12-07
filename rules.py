@@ -402,11 +402,51 @@ def classified_events(con, rules, texts) -> list[dict]:
 def policy_study(con, px, days, rules, texts) -> dict | None:
     import predict
     events = classified_events(con, rules, texts)
-    P = predict.Prices(days, px)
+    MAIN = "own60"      # Yong's choice to test: judge each fund against its own recent behavior, not the S&P
+    P = predict.Prices(days, px, MAIN)
     res = predict.analyze(P, events, days[-1])
     if not res:
         return None
     res["active"] = predict.active(P, events, res, days[-1])
+    # Robustness: the same tests with two other ideas of "normal" (the fund's own recent trend,
+    # and a market link re-estimated over the recent past). A pattern that holds under all three is sturdier.
+    res["baseline"] = MAIN
+    res["unit"] = "z" if MAIN != "beta" else "pct"
+    res["baselines"] = {MAIN: {"desc": predict.BASELINES[MAIN], "pass_q10": res["pass_q10"], "held": res["held"]}}
+    key = lambda g: tuple(sorted(g["k"].items()))
+    main = {key(g): g for g in res["groups"]}
+    for mode in [m for m in predict.BASELINES if m != MAIN]:
+        try:
+            r2 = predict.analyze(predict.Prices(days, px, mode), events, days[-1])
+        except Exception as e:
+            print(f"Baseline {mode} skipped: {e}")
+            continue
+        held = []
+        for g in r2.get("groups", []):
+            for h, a in g["h"].items():
+                kinds = [k for k, v in a["v"].items() if v == "Held up"]
+                if not kinds:
+                    continue
+                held.append({"k": g["k"], "h": h, "kinds": kinds, "n": a["all"]["n"], "down": a["all"]["down"],
+                             "up": a["all"]["up"], "hit": a["all"]["hit"]})
+                m = main.get(key(g))
+                if m and h in m["h"]:
+                    m["h"][h].setdefault("also", []).append(mode)
+        hd = (r2.get("headline") or {}).get("", {})
+        res["baselines"][mode] = {"desc": predict.BASELINES[mode], "pass_q10": r2.get("pass_q10"), "held": r2.get("held"),
+                                  "patterns": held, "hit": {h: (v.get("all") or {}).get("hit") for h, v in hd.items()}}
+    # Chance level: the whole search again with every event moved to a random date. Any "held up"
+    # patterns found there are luck, which is how many to expect from noise alone.
+    try:
+        import random
+        rnd = random.Random(7)
+        lo_d, hi_d = dt.date.fromisoformat(days[60]), dt.date.fromisoformat(days[-30])
+        span = (hi_d - lo_d).days
+        fake = [{**ev, "date": (lo_d + dt.timedelta(days=rnd.randrange(span))).isoformat()} for ev in events]
+        rc = predict.analyze(P, sorted(fake, key=lambda e: e["date"]), days[-1])
+        res["chance"] = {"held": rc.get("held"), "pass_q10": rc.get("pass_q10")}
+    except Exception as e:
+        print(f"Chance run skipped: {e}")
     # Recent events with per-industry direction and the moves so far.
     cutoff = (dt.date.fromisoformat(days[-1]) - dt.timedelta(days=150)).isoformat()
     recent = []
@@ -415,12 +455,27 @@ def policy_study(con, px, days, rules, texts) -> dict | None:
             break
         s = P.start(ev["date"])
         c = ev["cls"]
-        recent.append({"src": ev["src"], "stage": ev["stage"], "date": ev["date"], "title": ev["title"], "url": ev["url"],
+        recent.append({"id": ev["id"], "src": ev["src"], "stage": ev["stage"], "date": ev["date"], "title": ev["title"], "url": ev["url"],
                        "who": ev["who"], "econ": ev["econ"], "dir": c["dir"], "conf": c["conf"], "cues": c["cues"],
                        "t": [{"ind": t["ind"], "fund": t["fund"], "dir": t["dir"],
                               "m": [predict.round_or_none(P.move(t["fund"], s, h)) for h in (1, 5, 20)]}
                              for t in c["targets"]]})
     res["recent"] = recent[:600]
+    try:
+        import ahead
+        pre = ahead.study(events, ahead.load_trades(con), days[-1])
+    except Exception as e:      # extra context: never let it take the rest down
+        import traceback
+        traceback.print_exc()
+        print(f"Trading-ahead study skipped: {e}")
+        pre = None
+    if pre:
+        ex = pre.pop("examples", {})
+        for r in res["recent"]:
+            got = ex.get(r["id"])
+            if got:
+                r["ahead"] = got
+    res["ahead"] = pre
     mix = {}
     for ev in events:
         k = (ev["src"], ev["cls"]["dir"])
@@ -454,13 +509,8 @@ def main():
     missing = [t for t, c in got.items() if not c]
     if missing:
         print(f"  no prices for {', '.join(missing)} this run (kept any stored ones)")
-    s = study(con)
-    if s:
-        print(f"Study: {s['rules']} rules, {s['events']} sector-days, {s['from']} to {s['to']}")
-        p = s.get("policy")
-        if p:
-            print(f"Patterns: {p['obs']} rule/bill-industry observations, {len(p['groups'])} patterns, "
-                  f"{p['tests']} tests, {p['pass_q10']} pass q<0.10, held up out of sample: {p['held']}")
+    # The study itself runs once, in report.py, which prints its summary.
+
 
 
 if __name__ == "__main__":

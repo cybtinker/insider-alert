@@ -25,7 +25,7 @@ INDUSTRIES = {
     "banks": ("Banks", "KBE", "XLF", [r"\bbank(s|ing)?\b(?! secrecy)", r"depository institution", r"savings association",
                                       r"credit union", r"capital requirement", r"stress test", r"overdraft", r"basel"]),
     "insurance": ("Insurance", "KIE", "XLF", [r"insurance (company|companies|industry|regulation)", r"\binsurers?\b", r"reinsur"]),
-    "brokers": ("Brokers & asset managers", "IAI", "XLF", [r"broker-?dealer", r"investment advis", r"\bsecurities\b", r"\bexchanges?\b(?! act)",
+    "brokers": ("Brokers & asset managers", "IAI", "XLF", [r"broker-?dealer", r"investment advis", r"\bsecurities (exchange|market|offering|regulation)", r"stock exchange", r"national securities",
                                                           r"\bfunds?\b.*(investment|money market)", r"private fund", r"fiduciary", r"swap"]),
     "crypto": ("Crypto", "BITO", "XLF", [r"crypto", r"digital asset", r"stablecoin", r"blockchain", r"digital currenc"]),
     "mortgage": ("Mortgage & housing finance", "REM", "XLRE", [r"mortgage", r"fannie mae", r"freddie mac", r"housing finance", r"home loan"]),
@@ -60,7 +60,7 @@ INDUSTRIES = {
     "transport": ("Rail, trucking & shipping", "IYT", "XLI", [r"railroad", r"\brail\b", r"truck", r"motor carrier", r"shipping", r"maritime",
                                                             r"vessel", r"freight", r"hazardous materials"]),
     "defense": ("Defense & aerospace", "ITA", "XLI", [r"defense", r"military", r"armed forces", r"national defense authorization", r"missile",
-                                                     r"weapons?", r"acquisition regulation", r"\bspace\b"]),
+                                                     r"weapons?", r"defense contractor", r"munitions"]),
     "retail": ("Retail", "XRT", "XLY", [r"retail", r"consumer product", r"e-commerce", r"junk fee", r"price gouging", r"de minimis"]),
     "food": ("Food & beverages", "PBJ", "XLP", [r"\bfood\b", r"beverage", r"\bmeat\b", r"poultry", r"\bdairy\b", r"nutrition", r"\bsnap\b",
                                                r"school lunch", r"infant formula", r"\bsugar\b"]),
@@ -76,17 +76,17 @@ INDUSTRIES = {
 STIMULUS = [
     r"dereg", r"rescind|rescission", r"\brepeal", r"withdraw", r"\bdelay", r"postpone", r"extension of (the )?(compliance|deadline)",
     r"exempt", r"\brelief\b", r"streamlin", r"reduc\w* (the )?(regulatory )?burden", r"flexib", r"moderniz", r"unleash", r"accelerat",
-    r"\bapprov", r"authoriz\w* (the )?(use|sale|marketing|construction)", r"\bgrants?\b", r"\bloans?\b", r"loan guarantee", r"subsid",
+    r"design certification", r"\bapproval of\b", r"\bapprov(al|e[ds]?) (of|for) (new |the )?(drug|device|product|application|pipeline|project|merger|lease)", r"authoriz\w* (the )?(use|sale|marketing|construction)", r"\bgrants?\b", r"\bloans?\b", r"loan guarantee", r"subsid",
     r"tax credit", r"\bcredits?\b", r"incentive", r"\bfunding\b", r"appropriat", r"reauthoriz", r"\bexpand", r"expansion",
     r"increase\w* (in )?(payment|reimbursement|rate|volume|access|supply|production)", r"payment update", r"\bpromot", r"lease sale",
-    r"leasing program", r"opening", r"permit(ting)? reform", r"remov\w* (barrier|restriction|requirement)", r"\bsafe harbor",
-    r"investment", r"domestic (production|manufacturing)", r"made in america", r"buy american", r"\bboost", r"\bsupport\b",
+    r"leasing program", r"permit(ting)? reform", r"remov\w* (barrier|restriction|requirement)", r"\bsafe harbor",
+    r"domestic (production|manufacturing)", r"made in america", r"buy american", r"\bboost",
     r"rollback|roll back", r"rate increase", r"lower\w* (cost|tax)", r"tax cut", r"deduction",
 ]
 RESTRICTIVE = [
     r"prohibit", r"\bbans?\b|\bbanned\b|\bbanning\b", r"restrict", r"\blimit", r"\bcaps?\b(?!ital)", r"emission", r"pollut", r"greenhouse",
     r"standards? of performance", r"performance standard", r"safety standard", r"\brequire", r"mandat", r"disclos", r"reporting requirement",
-    r"recordkeeping", r"penalt", r"enforcement", r"\bfees?\b(?! schedule)", r"\btariffs?\b", r"(customs|import|antidumping|countervailing) dut", r"antidumping|countervailing",
+    r"recordkeeping", r"penalt", r"enforcement", r"\bfees?\b(?! schedule)", r"\btariffs?\b", r"(customs|import|antidumping|countervailing) dut", r"antidumping",
     r"\bstandards?\b", r"regulatory capital", r"\bcontrols?\b",
     r"sanction", r"export control", r"entity list", r"price negotiation", r"maximum fair price", r"capital requirement",
     r"liquidity", r"stress capital", r"\bclimate\b", r"fiduciary", r"junk fee", r"overdraft", r"late fee", r"net neutrality",
@@ -96,8 +96,8 @@ RESTRICTIVE = [
 ]
 # Verbs that undo a rule. "Rescission of emission standards" is stimulus for the regulated
 # industry; "repeal of tax credits" is restrictive for the industry that got them.
-UNDO = re.compile(r"\b(rescind|rescission|repeal|withdraw|withdrawal|rollback|roll back|remov|eliminat|terminat|delay|postpone|"
-                  r"exempt|suspend|suspension|(revis|exten)\w* .{0,25}(deadline|compliance)|reconsider|sunset|phase.?out|end(ing)?)\b")
+UNDO = re.compile(r"\b(rescind\w*|rescission|repeal\w*|withdraw\w*|rollback|roll back|remov\w*|eliminat\w*|terminat\w*|delay\w*|"
+                  r"postpone\w*|exempt\w*|suspen\w*|(revis|exten)\w* .{0,25}(deadline|compliance)|reconsider\w*|sunset|phase.?out|end(ing)?)\b")
 BENEFIT = re.compile(r"tax credit|\bcredits?\b|subsid|incentive|\bgrants?\b|funding|loan guarantee|rebate")
 _S = [re.compile(p) for p in STIMULUS]
 _R = [re.compile(p) for p in RESTRICTIVE]
@@ -109,7 +109,7 @@ CROSS = [
     (r"emission|greenhouse|methane|carbon|clean air|air pollution|fuel economy|\bcafe\b",
      {"oilgas": 1, "autos": 1, "coal": 1, "cleanenergy": -1}),
     (r"renewable fuel|biofuel|ethanol", {"agri": -1, "oilgas": 1}),
-    (r"\btariffs?\b|antidumping|countervailing|section 232|section 301|(customs|import) dut",
+    (r"\btariffs?\b|antidumping|countervailing dut|section 232|section 301|(customs|import) dut",
      {"steel": -1, "retail": 1, "autos": 1}),
     (r"export control|entity list|advanced computing", {"semis": 1}),
     (r"lease sale|leasing program|outer continental shelf|drilling", {"oilgas": 1}),
@@ -155,7 +155,7 @@ def classify(title: str, body: str = "", extra: str = "", fallback: list[str] | 
     """
     t, b = (title or "").lower(), (body or "").lower()
     s_t, s_b = _hits(_S, t), _hits(_S, b)
-    r_t, r_b = _hits(_R, t), _hits(_R, b)
+    r_t, r_b = _hits(_R, t), [w for w in _hits(_R, b) if not w.startswith("require")]   # almost every rule "requires"
     s = 2 * len(s_t) + len(set(s_b) - set(s_t))
     r = 2 * len(r_t) + len(set(r_b) - set(r_t))
     undo = UNDO.search(t)
@@ -177,8 +177,14 @@ def classify(title: str, body: str = "", extra: str = "", fallback: list[str] | 
     conf = "High" if direction in ("Stimulus", "Restrictive") and win >= 3 and lose == 0 \
         else "Medium" if direction in ("Stimulus", "Restrictive") else "Low"
 
-    text = f"{t}\n{b}\n{(extra or '').lower()}"
-    found = {k for k, pats in _IND.items() if any(p.search(text) for p in pats)}
+    head = f"{t}\n{(extra or '').lower()}"
+    sectors = set(fallback or [])
+    found = set()
+    for k, pats in _IND.items():
+        if any(p.search(head) for p in pats):
+            found.add(k)                       # named in the title, topics or subjects
+        elif b and (sum(1 for p in pats if p.search(b)) >= 2 or (INDUSTRIES[k][2] in sectors and any(p.search(b) for p in pats))):
+            found.add(k)                       # named in the summary more than in passing, or by its own regulator
     if len(found) > 6:            # omnibus / appropriations text names everything: keep title matches only
         found = {k for k, pats in _IND.items() if any(p.search(t) for p in pats)}
     if not found and policy_area in POLICY_AREAS:
@@ -198,10 +204,11 @@ def classify(title: str, body: str = "", extra: str = "", fallback: list[str] | 
     for k, sg in targets.items():
         label, fund, sector, _ = INDUSTRIES[k]
         out.append({"ind": k, "fund": fund, "dir": "Stimulus" if sg > 0 else "Restrictive" if sg < 0 else direction})
-    if not out:
+    if not found:            # nothing named directly: the regulator's own sectors carry the base direction
         for f in fallback or []:
             out.append({"ind": "sector:" + f, "fund": f, "dir": direction})
     dirs = {o["dir"] for o in out}
+    # (when only the benefiting side was named, the regulated sectors above make the split visible)
     by_industry = "Stimulus" in dirs and "Restrictive" in dirs
     return {"dir": "Mixed" if by_industry and direction != "Unclear" else direction,
             "base": direction, "conf": conf, "split": by_industry,
@@ -225,3 +232,34 @@ SECTOR_NAMES = {
     "XLU": "Utilities", "XLRE": "Real estate",
 }
 INDUSTRY_FUND_NAMES = {**SECTOR_NAMES, **{v[1]: v[0] for v in INDUSTRIES.values() if v[1] not in SECTOR_NAMES}}
+
+
+# SEC SIC code ranges -> industry key, to place the companies insiders and officials trade.
+SIC_RANGES = [
+    ((100, 999), "agri"), ((1000, 1099), "coal"), ((1220, 1241), "coal"), ((1311, 1389), "oilgas"), ((1400, 1499), "coal"),
+    ((1520, 1531), "homebuild"), ((2000, 2079), "food"), ((2080, 2085), "tobacco"), ((2086, 2099), "food"),
+    ((2100, 2199), "tobacco"), ((2800, 2829), "chemicals"), ((2833, 2834), "pharma"), ((2835, 2836), "biotech"),
+    ((2840, 2869), "chemicals"), ((2870, 2879), "agri"), ((2880, 2899), "chemicals"), ((2900, 2999), "oilgas"),
+    ((3310, 3399), "steel"), ((3480, 3489), "defense"), ((3570, 3579), "software"), ((3661, 3669), "telecom"),
+    ((3672, 3679), "semis"), ((3711, 3716), "autos"), ((3720, 3729), "defense"), ((3760, 3769), "defense"),
+    ((3812, 3812), "defense"), ((3826, 3826), "devices"), ((3841, 3851), "devices"), ((4011, 4499), "transport"),
+    ((4512, 4522), "airlines"), ((4600, 4619), "oilgas"), ((4700, 4799), "transport"), ((4800, 4832), "telecom"),
+    ((4833, 4841), "media"), ((4842, 4899), "telecom"), ((4900, 4921), "utilities"), ((4922, 4925), "oilgas"),
+    ((4926, 4999), "utilities"), ((5200, 5811), "retail"), ((5812, 5813), "gaming"), ((5814, 5999), "retail"),
+    ((6020, 6099), "banks"), ((6141, 6159), "banks"), ((6162, 6163), "mortgage"), ((6200, 6299), "brokers"),
+    ((6311, 6323), "insurance"), ((6324, 6324), "providers"), ((6325, 6411), "insurance"), ((6500, 6553), "reits"),
+    ((6798, 6798), "reits"), ((7011, 7011), "gaming"), ((7370, 7371), "internet"), ((7372, 7373), "software"),
+    ((7374, 7374), "internet"), ((7375, 7379), "software"), ((7990, 7999), "gaming"), ((8000, 8099), "providers"),
+    ((8731, 8731), "biotech"),
+]
+
+
+def sic_industry(sic) -> str | None:
+    try:
+        sic = int(sic)
+    except (TypeError, ValueError):
+        return None
+    for (lo, hi), key in SIC_RANGES:
+        if lo <= sic <= hi:
+            return key
+    return None
