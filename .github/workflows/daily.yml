@@ -90,6 +90,16 @@ jobs:
         run: |
           pip install --quiet numpy
           python rules.py --years 5
+      - name: Collect macro data (Treasury yields, fed funds, CPI, PPI, oil, gasoline, rents) and long fund prices
+        # The Macro tab is extra context: never let this step stop the report.
+        continue-on-error: true
+        timeout-minutes: 20
+        env:
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
+          INSIDER_DB: ${{ github.workspace }}/insider.db
+        run: |
+          pip install --quiet numpy
+          python macro.py
       - name: Collect stock prices for investor returns
         # The Returns tab is extra context: never let this step stop the report.
         continue-on-error: true
